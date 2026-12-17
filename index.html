@@ -1,0 +1,1907 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>数学大冒险 · 四年级</title><style>
+*{box-sizing:border-box}body{margin:0;background:#6acaff;color:#292344;font:700 18px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;--ink:#292344;--yellow:#ffca3b;--paper:#fffae7;--blue:#46aff9}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;touch-action:manipulation}button{border:none;background:none;padding:0;transition:transform .12s,filter .12s}button:hover{transform:translateY(-3px);filter:brightness(1.06)}button:active{transform:translateY(3px)}button:focus-visible{outline:4px solid #ff5642;outline-offset:4px}img,canvas{image-rendering:pixelated}img{vertical-align:middle;object-fit:contain}#world{position:fixed;inset:0;width:100%;height:100%;z-index:-2}#app{height:100dvh;overflow:auto}#app:not(.home){background:#18326066;display:flex;padding:16px;flex-direction:column}
+.pixel,.btn{--fill:var(--paper);--edge:#d3bd9f;position:relative;background:var(--fill);border:3px solid var(--ink);box-shadow:inset 0 4px #ffffff99,inset 0 -5px var(--edge),0 4px var(--ink);border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:10px 18px 14px}
+.gold{--fill:#ffcf3f;--edge:#f49420}.blue{--fill:#56bcff;--edge:#2784df}.green{--fill:#82e193;--edge:#3cba82}.pink{--fill:#ffabaab;--edge:#e16d6b}
+.home{position:relative;isolation:isolate;min-height:550px}.hud{position:absolute;left:3%;right:3%;top:3.8%;display:flex;justify-content:space-between;align-items:center;z-index:2}.tools,.row{display:flex;align-items:center;gap:12px}.tools .btn{width:49px;height:48px;padding:0 0 4px}.profile{background:#283358;color:white;padding:5px 15px 6px 5px;box-shadow:inset 0 3px #525986,0 3px #171d37;border-radius:12px;gap:12px}.face{background:#7bdcff;height:47px;width:47px;border:2px solid #181e38;border-radius:7px;overflow:hidden}.face img{width:43px;margin-top:4px}.xp{height:10px;width:112px;background:#151831;border:2px solid #10172e;margin-top:4px}.xp i{height:100%;background:#9cea58;display:block}.profile small{display:flex;gap:10px;justify-content:space-between;font-size:14px}.profile strong{color:#ffdf57}.score{font:900 20px monospace;gap:7px;border-left:2px solid #536385;padding:0 0 0 12px}
+#hero{text-align:center;position:absolute;top:13%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:clamp(9px,2vh,25px)}
+#logo{width:min(64vw,102vh,1050px);display:block;animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-6px)}}@keyframes shine{0%,100%{opacity:.45;scale:.75}50%{opacity:1;scale:1.15}}@keyframes bounce{0%,75%,100%{translate:0 0}85%{translate:0 -12px}}
+.ribbon{background:#344682;box-shadow:0 3px #202547,inset 0 2px #667ab1;border:3px solid var(--ink);color:white;position:relative;letter-spacing:.14em;font-size:clamp(15px,2.3vh,24px);padding:3px 25px 5px;border-radius:4px}.ribbon:before,.ribbon:after{content:"";width:40px;height:90%;position:absolute;top:25%;background:#2b366b;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,22% 50%);left:-28px;z-index:-1}.ribbon:after{left:auto;right:-28px;scale:-1 1}.ribbon b{color:#ffdb4b;letter-spacing:0}
+#actions{position:absolute;left:50%;top:49%;transform:translateX(-50%);display:grid;gap:clamp(14px,2.3vh,26px);width:clamp(240px,36vh,360px)}#actions button{font-size:clamp(23px,3.5vh,38px);height:clamp(58px,8.8vh,90px);letter-spacing:.13em;border:4px solid var(--ink);box-shadow:inset 0 5px #ffffff82,inset 0 -7px var(--edge),0 5px var(--ink),0 9px #20305544;gap:18px;font-weight:1000;text-shadow:0 2px #ffffff70}#actions .blue{color:white;text-shadow:0 3px #245795;-webkit-text-stroke:.6px #293768}
+.dock{display:flex;position:absolute;bottom:5.6%;left:50%;transform:translateX(-50%);gap:clamp(12px,1.8vw,32px);white-space:nowrap}.dock button{font-size:clamp(16px,2.2vh,24px);padding:10px clamp(14px,1.6vw,26px) 14px;gap:10px}.dock img{width:1.65em}
+.actor,.treasure{position:absolute;bottom:20.5%;transform:translateX(-50%);left:21%;width:min(12vw,20vh);z-index:-1}.actor img,.treasure img{width:100%;animation:bounce 4s infinite;filter:drop-shadow(0 4px #22234235)}.actor:before,.treasure:before{content:"";position:absolute;bottom:-3%;left:0;width:100%;height:10%;border-radius:50%;background:#21612c99}.treasure{left:81%;width:min(10vw,17vh)}.treasure img{animation:none}.spark{position:absolute;width:16%;aspect-ratio:1/1.4;clip-path:polygon(38% 0,63% 0,63% 34%,100% 34%,100% 65%,63% 65%,63% 100%,38% 100%,38% 65%,0 65%,0 34%,38% 34%);background:#fff786;top:-40%;left:56%;animation:shine 2s infinite}.spark+ .spark{left:-9%;top:-6%;animation-delay:.65s}.spark:last-child{left:94%;top:10%;animation-delay:1.2s}
+@media(max-aspect-ratio:1/1){#hero{top:18%}#logo{width:96vw}#actions{top:46%;width:min(54vw,300px)}#actions button{letter-spacing:0;font-size:clamp(18px,4.6vw,26px);gap:10px;height:clamp(55px,8vh,78px)}.actor{width:19vw;left:13%}.treasure{width:16vw;left:87%}.dock button{flex-direction:column;gap:3px;font-size:14px;padding:7px 0 10px;width:26vw}.dock{bottom:4%}.hud{top:2.5%}.tools{gap:6px}.tools .btn{width:38px;height:39px}.tools img{width:18px}.face{width:34px;height:36px}.face img{width:31px}.profile{gap:6px;padding-right:7px}.profile small{font-size:11px}.xp{width:86px}.score{padding-left:5px;font-size:16px}.score img{width:20px}}
+@media(max-height:590px) and (orientation:landscape){.home{min-height:345px}#hero{top:10%;gap:2px}#logo{width:95vh}.ribbon{font-size:12px}#actions{top:46%;width:200px;gap:12px}#actions button{height:12vh;font-size:18px;padding:0 6px 5px}#actions img{width:20px}.dock{bottom:3%}.dock button{font-size:13px;padding:5px 12px 9px}.profile,.tools{scale:.75;transform-origin:left top}.tools{transform-origin:right top}}
+#app:not(.home){background:linear-gradient(#13305d45,#15284a72)}
+.panel{width:min(1050px,100%);margin:auto;background:var(--paper);border:4px solid var(--ink);box-shadow:inset 0 0 0 4px #fff,inset 0 -10px #e8cca1,0 7px var(--ink),0 14px #15274555;border-radius:18px;padding:0 26px 28px}.panel>header{margin:0 -26px 20px;background:#303763;color:white;border-radius:12px 12px 0 0;padding:13px 22px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}.panel>header .btn,.small{font-size:16px;padding:7px 14px 11px;color:var(--ink);letter-spacing:.02em}.panel>header h2{flex:1;text-align:center}h1,h2,h3,p{margin:0}h2{font-size:clamp(20px,2vw,29px)}h3{font-size:22px}p{font-weight:600}.center{text-align:center}.wrap{flex-wrap:wrap;justify-content:center}.spread{justify-content:space-between}.sub{color:#5c6280;font-size:16px}.pad{margin:16px 0}.space{margin:24px auto 6px}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.tile{justify-content:flex-start;text-align:left;gap:14px;padding:15px;--fill:white;--edge:#dbdded}.tile>span{flex:1;min-width:0}.tile small{font-size:14px;color:#616887;display:block}.tile>b{background:#d9efff;border:2px solid var(--ink);border-radius:9px;display:grid;place-items:center;min-width:38px;height:40px}.tile.done{--fill:#d8f6d1;--edge:#a4d897}.tile.current{--fill:#fff0ad;--edge:#ffc646}.tile img+img{margin-left:2px}.dim{filter:grayscale(1);opacity:.27}.island{display:flex;align-items:center;gap:16px}.island img{width:55px}.badge{padding:18px 9px;border:2px solid #d7c7ac;background:#fff;border-radius:14px}.badge img{display:block;margin:0 auto 9px;height:52px}.badge.owned{background:#ffed98;border-color:#90633d}.reading{font-weight:500;line-height:1.9;max-width:780px;margin:auto}.reading h3{margin:16px 0 4px;color:#2168ad}.reading img{margin-right:10px}.search{border:3px solid var(--ink);border-radius:9px;padding:10px 14px;min-width:0;flex:1;width:100%;background:white}.tag{padding:5px 13px;border-radius:7px;background:#e0e3f3;color:#303763;font-size:16px}
+.course{display:grid;grid-template-columns:1fr;gap:14px}.course>div{border-bottom:2px dashed #cec6a7;padding:9px 0 14px}.course h3{margin-bottom:8px;font-size:19px}.course button{padding:6px 11px 9px;margin:2px 6px 7px 0;font-size:16px;border-width:2px}.course button:hover{background:#ffda65}
+.track{position:relative;height:85px;margin:-20px -26px 16px;overflow:hidden;background:linear-gradient(#7bccff,#e0fcff 74%,#bbed47 74%,#7bc841 85%,#247c55 85%);border-bottom:3px solid var(--ink)}
+.track:before{position:absolute;content:"";inset:0;background:radial-gradient(ellipse at 12% 80%,#5ecc8a 0 14%,transparent 14.3%),radial-gradient(ellipse at 83% 85%,#6ed798 0 21%,transparent 21.3%);height:76%}.track img{position:absolute;bottom:20%;transform:translateX(-50%)}.track .player{z-index:1;animation:bounce 2s infinite;transition:left .6s}.track .prize{bottom:36%;animation:float 2.3s infinite}.track .picked{opacity:.18;filter:grayscale(1)}
+.quiz{max-width:940px}.quiz header{margin-bottom:20px}.quiz h2{font-size:21px}.quiz h1{font-size:clamp(23px,2.3vw,32px);line-height:1.55;max-width:900px;margin:15px auto;text-align:center;overflow-wrap:anywhere}.figure{width:min(100%,405px);display:block;margin:10px auto;overflow:visible}.pt{cursor:pointer}.pt:hover{fill:#248ada55}.pt.selected{fill:#1ab37799;stroke:#168255;stroke-width:2}
+.answers{display:flex;align-items:stretch;justify-content:center;gap:14px;margin:22px auto 12px}.answers .btn{flex:1;max-width:360px;padding:14px 13px 18px;font-size:21px;word-break:break-word}.answers .btn b{font-family:monospace;color:#565983}.answers .btn:disabled{cursor:default}.answers .btn:not(.green,.pink){--fill:white;--edge:#dbdded}
+.number{font-size:28px;text-align:center;letter-spacing:.04em;width:min(100%,320px);padding:6px;border-radius:10px;border:3px solid var(--ink);background:#fff;min-width:0}.number:focus{outline:3px solid #55bafb}.controls{margin:18px auto 5px;justify-content:center;flex-wrap:wrap}.controls .btn{min-width:110px}.hint,.response{background:#fff0b6;border:2px dashed #c88d38;border-radius:11px;font-size:18px;padding:12px 16px;margin:16px auto 0;line-height:1.65}.response.correct{background:#d7f7cf;border-color:#32965b}.response.bad{border-color:#cc674b;background:#ffead6}.response strong{font-size:21px}.response p{margin-top:3px}#notice:empty,#hintBox:empty{display:none}.deck{padding:12px 18px;background:#e6f5ff;border:2px solid #adcde4;border-radius:12px;margin:auto;width:min(100%,580px);text-align:center}.deck input[type=range]{width:95%;height:28px;accent-color:#e05232;cursor:pointer}.deck .figure{width:min(100%,360px)}.farm{min-height:50px;font-size:28px;line-height:1.3;letter-spacing:4px;overflow-wrap:anywhere}
+.teach{max-width:1300px}.teach h1{font-size:clamp(26px,2.7vw,42px)}.teach .answers .btn,.teach .response,.teach .hint{font-size:clamp(21px,2vw,30px)}.teach .figure{width:min(100%,480px)}.teach .deck .figure{width:min(100%,400px)}.teach .number{font-size:34px}.familyBar{gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:15px}.familyBar .btn{min-width:39px;padding:5px 10px 9px}.timer{font-variant-numeric:tabular-nums}.ink{position:absolute;inset:0;pointer-events:none;z-index:6;image-rendering:auto}.ink.on{pointer-events:auto;touch-action:none;cursor:crosshair}.quiz{position:relative}.penBar{position:relative;z-index:7}.celebrate{position:fixed;top:-30px;z-index:11;animation:fall 1.8s ease-in forwards;pointer-events:none}@keyframes fall{to{transform:translateY(115vh) rotate(480deg)}}.result{max-width:660px}.result h1{margin:12px 0 6px}.result .award{margin:20px auto}.result .award img{margin:0 6px;animation:float 2s ease-in-out infinite}.result .award img:nth-child(2){width:76px}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{font-size:16px;gap:8px;padding:11px 9px 14px}.tile>b{min-width:31px;height:34px}}
+@media(max-width:700px){body{font-size:16px}#app:not(.home){padding:9px 7px 18px}.panel{padding:0 13px 20px;border-width:3px}.panel>header{margin:0 -13px 15px;padding:10px 9px 12px;gap:6px}.panel>header h2{line-height:1.3;font-size:18px}.panel>header .btn,.small{font-size:14px;padding:6px 9px 10px;gap:4px}.panel>header .row{gap:4px}.tiles,.cols{grid-template-columns:1fr;gap:11px}.medals{grid-template-columns:repeat(2,1fr)}.island{gap:8px}.island img{width:38px}.row:not(.score){gap:7px}.pad{margin:12px auto}.answers{flex-direction:column;gap:9px;margin-top:13px}.answers .btn{width:100%;max-width:none;padding:7px 12px 11px;font-size:18px}.controls .btn{min-width:0;font-size:16px;padding:8px 12px 12px}.number{width:100%;font-size:22px}.quiz h1{font-size:21px;margin:10px auto}.track{margin:-15px -13px 10px;height:73px}.tag,.sub{font-size:14px}.hint,.response{padding:9px;font-size:16px}.response strong{font-size:18px}.teach .answers .btn,.teach .hint,.teach .response{font-size:18px}.familyBar{font-size:14px}.familyBar .btn{font-size:14px;padding:4px 6px 7px}.space{margin-top:17px}.deck{padding:9px}.btn{padding:9px 12px 13px}.reading{font-size:16px}.course button{font-size:15px}.course h3{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.treasure{z-index:0}.treasure:hover,.treasure:active{transform:translateX(-50%) translateY(-4px)}.treasure:focus-visible:after,.treasure:hover:after{content:"数字迷宫";position:absolute;top:-43px;left:50%;translate:-50%;font-size:16px;background:var(--paper);color:var(--ink);white-space:nowrap;border:3px solid var(--ink);padding:4px 10px;border-radius:10px}
+.maze{max-width:600px}.mazeScore{max-width:390px;margin:0 auto 10px;font-size:22px}.mazeScore strong{color:#a04413}#board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;background:#247994;border:4px solid var(--ink);padding:10px;border-radius:12px;width:min(100%,47vh,390px);margin:auto}.cell{display:grid;place-items:center;background:#a4dfdf;box-shadow:inset 0 -5px #79b5be,0 3px #193e62;border:2px solid #214e65;aspect-ratio:1.1;border-radius:9px;font-size:clamp(15px,2.6vh,23px)}.cell img{max-width:75%}.cell:disabled{cursor:default;transform:none;filter:none}.cell.was{background:#669fbc;color:#16405b;box-shadow:none}.cell.here,.cell.suggest{background:#ffe36c;box-shadow:inset 0 -5px #f59931}.here img{animation:bounce 2s infinite}.cell.can{background:#b3f572;box-shadow:inset 0 -5px #67c45d,0 3px #183351}#mazeInfo{margin-top:13px;color:#364279}#mazeBtns{margin-bottom:0}
+@media(max-width:380px){.tools{gap:3px}.tools .btn{width:32px;height:34px}.profile .face{display:none}.profile .score{gap:3px}.small{font-size:13px;padding:6px 7px 9px}.cell{font-size:15px}}
+@media(max-height:650px) and (min-width:800px){.teach .figure{max-height:170px}.quiz h1{font-size:25px;margin:8px auto}.quiz .deck{padding:4px 16px}.quiz .controls{margin-top:9px}.familyBar{margin-bottom:8px}.quiz>.row{font-size:16px}}
+
+.ink{width:100%;height:100%}.sketch{position:relative}.sketch h1{padding-top:1px}.journey{width:min(100%,570px);border-collapse:collapse;margin:auto;text-align:center;font-size:19px}.journey td,.journey th{border:2px solid #405588;padding:6px}.journey th{background:#c1ebff}.journey td{background:white}
+@media(max-width:480px){.journey{font-size:16px}.journey th,.journey td{padding:4px}}
+@media(max-height:800px) and (min-width:850px){.teach .deck .figure{max-height:140px}.teach .deck{padding:5px}.teach h1{margin:10px auto}.teach .controls{margin-top:10px}.teach .hint,.teach .response{line-height:1.4;padding:8px 12px;font-size:22px}.teach .response p{display:inline;margin-left:12px}}
+
+.trip1{background:linear-gradient(#8c9ef9,#ffdaab 74%,#ffd45a 74%,#fca549 85%,#b36338 85%)}.trip1:before{filter:hue-rotate(-70deg)}.trip2{background:linear-gradient(#5dc7e7,#fbfaff 74%,#dcfafa 74%,#8cdafa 85%,#3873b5 85%)}.trip2:before{filter:hue-rotate(55deg)}.trip3{background:linear-gradient(#606abe,#ffd0e9 74%,#efafff 74%,#cd7eee 85%,#7e5c9d 85%)}.trip3:before{filter:hue-rotate(150deg)}.quiz .row.spread>span:last-child{white-space:nowrap}.quiz .tag{padding:5px 9px}
+@media(max-width:375px){.quiz .tag{font-size:12px}.quiz .row.spread{font-size:13px}}
+
+#actions{top:46%;gap:clamp(13px,2vh,24px)}#actions button{height:clamp(53px,8.1vh,90px);font-size:clamp(21px,3.15vh,36px)}#actions .green{--fill:#87ee96;--edge:#35ba75}
+.friend{position:absolute;right:-39%;top:29%;width:39%;animation:float 2s infinite}.friend img{animation:none}
+.parkcount{white-space:nowrap}.rides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.ride{display:grid;grid-template-columns:43% 1fr;align-items:center;border:3px solid var(--ink);border-radius:13px;padding:11px 12px 16px;background:#fff;box-shadow:0 4px #353457;gap:12px}
+.preview canvas{display:block;width:100%;border-radius:6px}.rideText h3{font-size:21px}.rideText p{font-size:15px;line-height:1.44;margin-top:3px}.stages{grid-column:span 2}.stages .btn{flex:1;gap:3px;white-space:nowrap;padding:7px 3px 11px}.rideGame{max-width:936px;user-select:none}.rideGame>header{margin-bottom:14px}
+#quest{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:21px}#quest span{background:#efe1bc;color:#553419;border-radius:6px;padding:4px 10px;white-space:nowrap}
+#run{display:block;width:100%;border:3px solid var(--ink);border-radius:11px;touch-action:none}
+#rideTools{margin:14px auto 12px}#rideNotice{font-size:16px;color:#515875;text-align:center;min-height:24px}.pilot .btn{min-width:82px;min-height:48px;touch-action:none}.pilot .ready{--fill:#ffd840;--edge:#fa8e21;outline:4px solid #fcb82373}
+.wonBox{background:#16163394;position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;overflow:auto}.winCard{background:#fff9e1;padding:24px 16px;border:4px solid var(--ink);border-radius:16px;box-shadow:0 7px var(--ink),inset 0 -7px #ebd1a3;width:min(95%,510px);margin:auto;animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.7)}to{transform:scale(1)}}
+.cannonTools{display:flex;align-items:center;justify-content:center;gap:18px}.cannonTools label{display:grid;grid-template-columns:1fr auto;min-width:0;flex:1}.cannonTools input{margin:0;width:100%;grid-column:span 2;height:28px;accent-color:#ea5733}.cannonTools b{color:#ae4132}
+.blockyard,.easel{display:flex;align-items:center;justify-content:center;gap:28px;padding:20px;background:#aeebf8;border:3px solid var(--ink);border-radius:11px}.easel{background:#c0b9f5}
+#bridge,#mosaic{display:grid;grid-template-columns:repeat(var(--cols),1fr);border:3px solid var(--ink);background:#3c6e88;box-shadow:0 4px #223252}.stone{width:min(8.6vh,10vw,80px);aspect-ratio:1;border:1px solid #265b7d;background:#83c9d6;font-size:22px}.stone:hover,.dotcell:hover{transform:none;filter:brightness(1.06)}.stone.suggested{background:#ffeca2;outline:2px dashed #b55d12;outline-offset:-4px}.stone.ghost{background:#acff75}.stone.illegal{outline:4px solid #e42b44;outline-offset:-5px}.tet{width:100%;height:100%;background:var(--tile);display:grid;place-items:center;box-shadow:inset 0 4px #fff6,inset 0 -4px #0002;border:1px solid #282448b0}.mini{display:grid;pointer-events:none}.dot:after{content:'';height:6px;width:6px;background:white;border:1px solid var(--ink);border-radius:50%}
+#tray{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.piece{border:3px solid #333256;border-radius:8px;background:#fffaee;display:grid;place-items:center;min-width:85px;min-height:82px;touch-action:none}.piece.chosen{background:#ffe892;box-shadow:0 0 0 3px #f69725}.piece:disabled{opacity:.3}.piece:active,.piece:hover{transform:none}
+#mosaic{position:relative;background:#fff}.dotcell{box-shadow:inset 0 0 0 .5px #34436a40;width:min(3.74vh,4.5vw,35px);aspect-ratio:1;touch-action:none}.lit{outline:3px solid #05baff;outline-offset:-3px}#mosaic:after{content:'';position:absolute;top:-5px;left:50%;height:calc(100% + 10px);border-left:3px dashed #16a2d0;pointer-events:none;filter:drop-shadow(1px 0 white)}
+.swatches{display:flex;flex-direction:column;gap:11px}.swatch{width:48px;height:45px;border:3px solid var(--ink);border-radius:9px;font-size:18px}.swatch.active{outline:3px solid white;box-shadow:0 0 0 6px #3d3b99}#mosaic{touch-action:none}
+@media(max-height:760px) and (min-width:880px){.rideGame{max-width:min(920px,112vh)}.rideGame>header{padding:8px 16px 12px}.rideGame .btn{font-size:16px}.park .ride{gap:9px}.park .pad{margin:10px 0}}
+@media(max-width:890px){.rideText h3{font-size:18px}.ride{gap:7px;grid-template-columns:40% 1fr;padding:9px 8px 12px}.stages .btn{font-size:14px}.rideText p{font-size:13px}.pilot .btn{min-width:58px;font-size:16px;padding:7px 10px 11px}}
+@media(max-aspect-ratio:1/1){#actions{top:43%;gap:1.8vh}#actions button{height:clamp(48px,7.3vh,75px);font-size:clamp(17px,4.7vw,25px)}.friend{right:10%;top:-37%;width:57%}}
+@media(max-width:700px){.rides{grid-template-columns:1fr;gap:12px}.park .space{margin-top:13px}.park .pad{margin:8px 0}.rideGame{padding-inline:9px}.rideGame>header{margin-inline:-9px}#quest{font-size:15px;flex-wrap:wrap}#quest span{padding:3px 6px}#rideNotice{font-size:14px}.cannonTools{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}.pilot .btn{padding:6px 11px 10px;min-width:19%;min-height:44px}.pilot .btn.small{min-width:42%;font-size:14px}.blockyard,.easel{flex-direction:column;gap:15px;padding:9px 4px}.stone{width:min(14vw,60px)}#tray{grid-template-columns:repeat(3,1fr);gap:8px}.piece{min-width:75px;min-height:68px}.dotcell{width:5.24vw}.swatches{flex-direction:row;gap:9px}.swatch{width:38px;height:38px;font-size:15px}.rideGame .btn{letter-spacing:0}.rideGame>header h2{font-size:16px}}
+@media(max-height:590px) and (orientation:landscape){#actions{top:43%;gap:10px}#actions button{height:10vh;font-size:17px;min-height:32px}#actions img{max-height:20px}.dock{bottom:2%}.rideGame{max-width:100%;padding:0 12px 14px}.rideGame>header{margin:0 -12px 6px;padding:4px 8px 8px}.rideGame>header h2{font-size:16px}.rideGame>header .btn{padding:3px 7px 6px;font-size:13px}#quest{font-size:14px;margin-bottom:3px}#run{max-width:118vh;margin:auto}#rideTools{margin:8px auto}.pilot .btn{min-height:34px;font-size:14px;padding:4px 9px 8px}#rideNotice{font-size:12px}}
+
+.dotcell{box-shadow:inset 0 0 0 .5px #34436a55}.blockyard{background-color:#82c3df;background-image:linear-gradient(135deg,#fff2 25%,transparent 25%,transparent 75%,#fff2 75%),linear-gradient(45deg,#fff2 25%,transparent 25%,transparent 75%,#fff2 75%);background-size:28px 14px}#bridge{position:relative}.crossing{position:absolute;bottom:32%;left:0;animation:across 1.1s linear forwards;filter:drop-shadow(0 4px #2c245655);pointer-events:none}@keyframes across{0%{left:-4%;translate:0 0}20%,60%{translate:0 -22px}40%,80%{translate:0 0}100%{left:80%}}
+.track .buddy{transition:left .6s;z-index:2;bottom:33%;animation:float 2s infinite}.wing{position:absolute;top:0;left:0}.wonBox .winCard p{max-width:440px}.ribbon{white-space:nowrap}
+@media(max-width:700px){.pilot .btn.small{min-width:31%}.track .buddy{width:20px}.easel .swatch{width:40px;height:40px}#quest{font-size:14px}.pilot .btn{touch-action:none}}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:6/5) and (min-height:750px){#hero{top:12%}#logo{max-width:81vw}}
+
+.dock .revBtn{--fill:#fff1b3;--edge:#edb759}.todo{position:absolute;top:-12px;right:-9px;background:#d74348;color:white;border:2px solid var(--ink);width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font:900 15px/1 sans-serif}.reviewPanel{max-width:680px}.reviewIntro{display:flex;align-items:center;justify-content:center;gap:20px;margin:18px auto}.revList{border:2px solid #cbb88c;border-radius:12px;background:#fff;overflow:hidden}.revList>div{display:flex;align-items:center;gap:12px;padding:10px 14px}.revList>div+div{border-top:2px dashed #ebe0c5}.revList b{min-width:31px;background:#dcf0ff;text-align:center;border:2px solid var(--ink);border-radius:7px}.revList span{flex:1}.revList small{background:#fff0bb;color:#794410;border-radius:6px;padding:4px 9px;white-space:nowrap}
+@media(max-aspect-ratio:1/1),(max-width:760px){.dock{gap:2vw}.dock button{width:21vw;font-size:clamp(12px,3.5vw,16px);padding-inline:0;flex-direction:column;gap:4px}.dock .todo{width:22px;height:22px;right:-6px;top:-10px;font-size:13px}}
+@media(max-width:500px){.reviewIntro{gap:11px}.reviewIntro img{width:43px}.revList>div{gap:8px;padding:9px}.revList small{padding:3px 5px;font-size:12px}.revList b{min-width:26px}.revList span{font-size:15px}}
+@media(max-height:590px) and (orientation:landscape){.dock button{flex-direction:row;font-size:12px;gap:5px}}
+
+.knowledge{width:min(1140px,100%);background:#fffdf2;color:var(--ink);padding-bottom:20px}.knowledge>header{margin-bottom:0}.knowledge>header h2{font-size:clamp(21px,2.25vw,30px)}.knowledge p{font-weight:600;margin:0}.kcIntro,.kcQ,.care{display:flex;align-items:center;gap:15px}.kcIntro{font-size:clamp(18px,1.58vw,24px);line-height:1.65;background:#dceefb;border-bottom:2px solid #b3d3ed;padding:15px 26px;margin:0 -26px;color:#243960}.kcIntro img{width:32px}.kcQ{margin:17px 0 14px;line-height:1.5;font-size:clamp(20px,1.82vw,27px)}.kcQ strong,.care b{flex:none;border:2px solid var(--ink);border-radius:7px;padding:1px 10px 3px;font-size:17px;color:#202044;background:#ffda65;box-shadow:0 2px var(--ink)}
+.kcMain{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr);gap:26px;align-items:stretch}
+.drawing{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:235px;padding:12px;background-color:#fff;background-image:linear-gradient(#e8f1fd 1px,transparent 1px),linear-gradient(90deg,#e8f1fd 1px,transparent 1px);background-size:21px 21px;border:2px solid #b6cee0;border-radius:12px;overflow:hidden}
+.drawing svg.figure{width:100%;margin:0;max-height:265px}.drawing .figureTable{width:100%}.figureTable table{border-collapse:collapse;width:100%;font-size:clamp(16px,1.35vw,21px);text-align:center;background:#fff}.figureTable td{border:2px solid #9eb4ce;padding:8px 5px;line-height:1.55}.figureTable tr:first-child{background:#dbedff;color:#23477a}.figureTable .hotRow{background:#d1f2d8;color:#11543f}.legend{margin-top:8px;font-size:17px;color:#28385d}.legend i{display:inline-block;width:15px;height:15px;background:#387bea;margin-right:6px}.legend i.orange{background:#ff9438}
+.herd{display:grid;gap:10px;width:100%;font-size:17px}.herd>div{border-radius:8px;background:#e9f4ff;display:grid;justify-items:center;padding:7px}.herd>div+div{background:#fff1c8}.herd b{font-size:18px}.critters{margin:6px auto;display:flex;align-items:end;gap:3px;max-width:100%;justify-content:center}.critters img{min-width:0}
+.cubePair{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;width:100%}.cubePair .figure:first-child{transform:scale(1.28);transform-origin:37% 57%}
+.exSteps{padding:0;display:flex;flex-direction:column;justify-content:center;list-style:none;margin:0;gap:0}.exSteps li{display:flex;gap:12px;align-items:baseline;line-height:1.65;padding:12px 0;font-size:clamp(17px,1.53vw,23px);font-weight:600;overflow-wrap:anywhere}.exSteps li+li{border-top:2px dashed #e2dcc7}.exSteps b{flex:none;display:inline-grid;place-items:center;width:29px;height:29px;font-size:17px;color:white;background:#3167aa;border-radius:7px;line-height:1}.exSteps li:last-child b{background:#168368}.exSteps li:last-child span{color:#12614c;font-weight:700}.care{margin-top:15px;padding:11px 14px;background:#ffefd6;border-radius:10px;line-height:1.65;color:#69361b;font-size:clamp(16px,1.35vw,21px)}.care b{background:#ffb784}.cardActions{margin-top:16px}.cardActions .btn{font-size:18px;padding:8px 18px 12px}
+#readCard{position:fixed;margin:auto;width:min(1140px,95vw);max-width:none;max-height:92dvh;overflow:auto;overscroll-behavior:contain}#readCard::backdrop{background:#16234aaa}#readCard>header{position:sticky;z-index:9;top:0;border-radius:0}.detailText .exSteps li{padding:9px 4px}.proof{background:#d2f3da;color:#174739;border:2px solid #85cc95;padding:10px 17px;border-radius:10px;font-size:21px;margin-top:15px}
+@media(min-width:900px) and (max-height:800px){.knowledge>header{padding-block:9px 11px}.kcIntro{padding-block:10px}.kcQ{margin-block:12px}.exSteps li{padding-block:9px}.drawing{min-height:206px}.drawing svg.figure{max-height:225px}.care{padding-block:8px}.cardActions{margin-top:13px}}
+@media(max-width:850px){.kcMain{grid-template-columns:1fr;gap:6px}.drawing{min-height:145px}.drawing svg.figure{max-height:212px}.exSteps li{font-size:17px;padding:8px 0}.exSteps b{width:25px;height:25px;font-size:15px}.figureTable td{padding:6px 3px}.care{margin-top:8px}.kcIntro,.kcQ,.care{gap:10px;align-items:flex-start}.kcQ strong,.care b{font-size:15px;padding-inline:6px}.kcIntro{font-size:17px}.kcIntro img{width:26px}.drawing .cubePair{max-width:430px}.legend{font-size:15px}}
+@media(max-width:700px){.knowledge>header{margin-bottom:0}.kcIntro{margin-inline:-13px;padding:11px 14px;font-size:16px}.kcIntro img{display:none}.kcQ{font-size:18px;margin-block:13px}.care{font-size:15px;padding:9px}.knowledge>header h2{font-size:18px;overflow-wrap:anywhere}.knowledge>header .btn{white-space:nowrap}.exSteps li{font-size:16px;gap:9px}.cardActions .btn{padding:6px 9px 10px;font-size:15px}.figureTable table{font-size:14px}.drawing{padding:8px}.critters img{max-height:38px}.proof{font-size:18px}.herd,.herd b{font-size:15px}}
+
+@media(max-width:700px){.knowledge .herd{gap:5px}.knowledge .herd>div{padding:4px}.knowledge .critters{margin:2px auto}.knowledge .kcQ{margin-block:10px}.knowledge .exSteps li{padding:6px 0;line-height:1.55}.knowledge .cardActions{margin-top:12px}.knowledge .drawing .journey{font-size:14px}}
+
+
+.openLab{cursor:pointer;gap:7px;transition:border-color .16s}.openLab:hover,.openLab:focus-visible{border-color:#1268a4;outline:2px solid #65c4ff}.playLab{display:inline-block;padding:5px 18px 7px;background:#ffdb51;border:2px solid var(--ink);border-radius:8px;box-shadow:0 3px var(--ink),inset 0 -4px #ec9b20;font-size:16px}.openLab:hover .playLab{transform:translateY(-2px)}.openLab svg.figure{max-height:222px}
+.labHead,.labValue{display:flex;align-items:center;justify-content:space-between;gap:9px}.labHead{padding:0 0 12px;border-bottom:2px dashed #dccda5}.labHead strong{color:#166748;font-size:22px}.labGoal{padding:16px 0;font-size:clamp(19px,1.85vw,25px)}.labRow{grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:22px;align-items:stretch}.labRow .livePic{min-height:312px;cursor:pointer;user-select:none;-webkit-user-select:none}.livePic.dragLab{cursor:grab;touch-action:none}.livePic.dragLab:active{cursor:grabbing}.livePic svg.figure{max-height:290px}.labSide{display:flex;flex-direction:column;justify-content:center;gap:22px;min-width:0}.labTools{display:flex;align-items:center;justify-content:center;gap:14px 10px;flex-wrap:wrap}.labTools .btn{min-width:49px;min-height:44px;font-size:18px}.labTools .btn:disabled{opacity:.5;cursor:default;transform:none}.labValue{width:100%;font-size:22px}.labValue button.btn{font-size:24px;padding:0 12px 5px}.labTools input[type=range]{margin:0;width:100%;height:36px;cursor:pointer;accent-color:#1a70bb}.labRead{border-radius:12px;border:2px solid #a7c9eb;background:#e5f3ff;color:#213860;padding:11px 16px;line-height:1.6;font-size:clamp(17px,1.5vw,22px)}.labRead b{font-size:.92em;color:#115a9e}.labRead.success{background:#d5f6df;border-color:#66bc8f;color:#145544}.labRead.success b{color:#166449}.labNote{text-align:center;color:#515576;font-size:16px;padding-top:14px}.swapSet{width:min(100%,420px);display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.swapSet.cars{grid-template-columns:repeat(5,1fr);gap:5px}.swapItem{display:flex;flex-direction:column;justify-content:center;align-items:center;background:#fff1cb;border-radius:10px;border:2px solid #dd9f42;padding:7px 0;gap:4px;font-size:16px}.swapItem span{font-size:14px}.swapItem:hover{border-color:#382f56}.swapItem.second{background:#d7f3ff;border-color:#4a9ed5;color:#1b5380}.swapEq{font-size:21px;padding-top:12px}
+@media(min-width:851px) and (max-height:800px){.openLab svg.figure{max-height:182px}.openLab{padding-block:7px 10px}.labRow .livePic{min-height:270px}.livePic svg.figure{max-height:240px}}
+@media(max-width:850px){.labRow{grid-template-columns:minmax(0,1fr);gap:12px}.labRow .livePic{min-height:185px;padding:8px}.livePic svg.figure{max-height:215px}.labHead{padding-top:12px}.labHead strong{font-size:18px}.labHead .btn,.labTools button.btn{font-size:15px;padding:5px 10px 9px}.labTools .btn{min-height:38px}.labTools .labValue button{font-size:21px}.labGoal{padding:10px 0;font-size:17px}.labValue{font-size:18px}.labSide,.labTools{gap:9px}.labNote{font-size:14px;padding-top:10px}.labRead{font-size:16px;padding:7px 11px}.swapItem img{max-height:34px}.swapItem{font-size:14px;padding:4px 0}.swapItem span{font-size:11px}.openLab svg.figure{max-height:170px}.playLab{font-size:15px}.swapEq{font-size:18px}.labTools button.btn{margin-bottom:3px}}
+.labHead{padding-top:12px}.livePic .swapItem,.livePic .figureTable{touch-action:manipulation}.tryBox .labRow .livePic svg.figure{user-select:none}.labRow .cubePair svg.figure{max-width:100%}
+@media(max-width:700px){.knowledge .tryBox .kcIntro{padding-block:8px}.knowledge .tryBox .kcQ{margin-block:7px}.knowledge .tryBox .exSteps li{padding-block:4px}.knowledge .tryBox .care{padding-block:6px}.knowledge .openLab{padding-block:5px 8px}.knowledge .tryBox .herd>div{padding-block:2px}.knowledge .tryBox .herd{gap:3px}.knowledge .tryBox .critters img{max-height:33px}.knowledge .openLab svg.figure{max-height:157px}}
+</style></head><body><canvas id="world"></canvas><main id="app" class="home"></main><script>
+// 像素绘本。场景由游戏在本地绘制。
+const $=s=>document.querySelector(s), art={}, ink='#292344'
+function canvas(w,h){let c=document.createElement('canvas'); c.width=w;c.height=h;return c}
+function sprite(name,pattern,palette={}){
+ const rows=pattern.trim().split('/'), c=canvas(Math.max(...rows.map(r=>r.length)),rows.length),g=c.getContext('2d')
+ const colors={x:ink,w:'#fffdf1',v:'#c2d3ef',p:'#ff9a88',r:'#ed4b40',d:'#a73243',o:'#f98322',y:'#ffc331',l:'#fff47a',b:'#327ad5',a:'#69dcff',n:'#354882',g:'#68d249',h:'#228665',t:'#a75530',m:'#723846',...palette}
+ rows.forEach((row,i)=>[...row].forEach((ch,j)=>{if(colors[ch]){g.fillStyle=colors[ch];g.fillRect(j,i,1,1)}})); art[name]=c
+}
+sprite('bunny',`........xxxx.......xxxx/.......xwwwx......xwwwx/......xwwwwwx....xwwwwwx/......xwwppwx....xwppwwx/......xwwppwx....xwppwwx/......xvwppwx....xwppwwx/......xvwppwwxxxxwwppwvx/.......xvwwwwwwwwwwwwwx/.......xwwwwwwwwwwwwwwwx/......xwwwwwwwwwwwwwwwwwx/.....xwwwwwwwwwwwwwwwwwwwx/.....xwwwwwwwwwwwwwwwwwwwx/....xvwwwwwwxxwwwwwwwxxwwx/....xvwwwwwwxxwwwwwwwxxwwx/....xvwwwwwwxxwwwwwwwxxwwx/....xvwwwpppwwwwwwwwwwwppx/.....xvwwpppwwwxwwxwwwwwwx/......xvvwwwwwwwxxwwwwwwx/....xxxxvvvvwwwwwwwwvvvx/..xxooxbbbbxxxxxxxxxxbx/.xyyyoxnabbbbaaaaaabbbx/.xyotxnnnbnnnbbbbbbbnnx/.xyttxnbbxxxnnnnnnnnxx/.xotxnbbbxwwxvvvvvwwxwx/.xotxbbnxwwwxwwwwwwwwxx/.xmtxnnxvwwvxwwwwwwwwx/.xmmxxxvxxxvwwwwwwwwwx/..xxxxvvvwwwwwwwwwwwvx/.....xvvvvwwwwwwwwwvvx/.....xvwwwvvvxxxvvwwwx/.....xvwwwwvx...xvwwwx/......xxxxxx.....xxxxx`)
+sprite('star','......xx/.....xllx/.....xwlx/....xwllyx/xxxxlllyyyxxxx/xwlllyyyyyyyox/.xyyyyyyyyyox/..xyyyyyyyox/...xyyyyyyox/...xyyooyyox/..xyyoxxoyyox/..xyox..xoyox/..xxx....xxx')
+sprite('play','xx/xwx/xwwx/xwwwx/xwwwwx/xwwwwwx/xwwwwwwx/xwwwwwx/xwwwwx/xwwwx/xwwx/xwx/xx',{w:ink})
+sprite('sound','......x....x/.....xx..x..x/....xxx...x..x/xxxxxxx.x.x..x/xxxxxxx.x.x..x/xxxxxxx.x.x..x/xxxxxxx.x.x..x/xxxxxxx.x.x..x/....xxx...x..x/.....xx..x..x/......x....x')
+sprite('mute','......x/.....xx/....xxx..x...x/xxxxxxx...x.x/xxxxxxx....x/xxxxxxx...x.x/xxxxxxx..x...x/....xxx/.....xx/......x')
+sprite('full','xxxxx...xxxxx/xxxxx...xxxxx/xx.........xx/xx.........xx/xx.........xx/............./............./............./xx.........xx/xx.........xx/xx.........xx/xxxxx...xxxxx/xxxxx...xxxxx')
+sprite('help','..xxxxxx/.xxxxxxxx/xxx....xxx/xxx....xxx/......xxx/.....xxx/....xxx/....xx/........../....xx/....xx')
+sprite('board','xxxxxxxxxxxxxxxxxx/xyyyyyyyyyyyyyyyyx/xohhhhhhhhhhhhhhtx/xohwwwhhhhwhhhhhtx/xohwhwhhhwhhwwhhtx/xohwwwhhwhhhwwhhtx/xohhhhhwhhhhhhhhtx/xohhhhwhhhhhhhhhtx/xohhhhhhhhhwww hhtx/xyyyyyyyyyyyyyyyyx/xxxxxxxxxxxxxxxxxx/....xtx....xtx/...xtx......xtx/...xxx......xxx'.replace(' ','h'))
+sprite('map','..........xx/....xx..xxlyxx/..xxlyxxllyyyyxx/xxwlllyygggllyyx/xwggllygghglggyx/xlghgllyyyylghyx/xlgglyyrlyylggyx/xlllllyyrrylllyx/xlrrllyyyyrllryx/xlyyllgglyyrryyx/xlllglygghylllyx/xwggllgyyyxxllyx/xlllyyxxyx..xxyx/xlyyxx..x.....xx/xxxx')
+sprite('book','..xxxxxxxxxxxx/.xwwwvvvvvvvxx/xxxxxxxxxxxxvx/xrrxpppppprrxx/xrrxrrrrrrrdxx/xrrxwwwwwwrdxx/xrrxwwwwwwrdxx/xrrxrrrrrrrdxx/xrrxrrrrrrrdxx/xrrxrrrrrrrdxx/xrdxddddddddxx/xxxxxxxxxxxxvx/xvvvvvvvvvvvxx/xxxxxxxxxxxxxx')
+sprite('cup','...xxxxxxxxxx/..xwlllyyyyyyx/xxxwlyyyyyyyoxxx/xlxwlyyyyyyyoxlx/xyxwlyyyyyyyoxyx/.xxxlyyyyyyoxxx/...xoyyyyyyox/....xoyyyyox/.....xxooxx/......xyox/......xyox/....xxlyyoxx/...xxxxxxxxxx/...xttyyyymmx/..xxxxxxxxxxxx')
+sprite('chest','...xxxxxxxxxxxxxxxxxx/..xyllyyyyyyyyyyllyyxx/.xyllyxxxxxxxxxxyllyyox/xyllyxttoooooootxylyyox/xlyyxtrrrrrrrrddxyyxyoox/xlyyxtrrrrrrrrddxyyxyyox/xyyyxddddddddddmxyyxyyox/xyyyxxxxxxxxxxxxyyyxooxx/xlllyyyyyyyyyyyyyyyxyyox/xxxxxxxxylyyxxxxxxxxyyox/xyyxttttyxxyttttxyyxxoox/xoyxrrrroyyorrrdxyyxyyox/xoyxddddxxxxdddmxyoxyoxx/xooxmmmmmmmmmmmmxooxoxx/xlyyyyyyyyyyyyyyyooxxx/.xxxxxxxxxxxxxxxxxxx')
+function icon(name,w=26){return '<img draggable="false" alt="" width="'+w+'" src="'+art[name].toDataURL()+'">'}
+function scene(){
+ const c=$('#world'),aspect=innerWidth/innerHeight,H=Math.round(Math.min(490,Math.max(280,510/aspect))),W=Math.round(H*aspect)
+ c.width=W;c.height=H
+ let g=c.getContext('2d'),seed=481
+ const rand=()=>((seed=seed*16807%2147483647)/2147483647),R=n=>Math.floor(rand()*n),pick=a=>a[R(a.length)]
+ function box(x,y,w,h,col){g.fillStyle=col;g.fillRect(Math.floor(x),Math.floor(y),Math.ceil(w),Math.ceil(h))}
+ function oval(x,y,w,h,col){for(let j=-h;j<=h;j++){let a=Math.round(Math.sqrt(1-j*j/(h*h))*w);box(x-a,y+j,2*a+1,1,col)}}
+ function poly(arr,col){for(let j=0;j<arr.length-1;j++){let [x,y]=arr[j],[x2,y2]=arr[j+1];for(let i=x;i<x2;i++){let f=Math.floor(y+(y2-y)*(i-x)/(x2-x));box(i,f,1,H-f,col)}}}
+ let sky=g.createLinearGradient(0,0,0,H*.64)
+ ;['#4097f4','#5bb7ff','#79d7ff','#b4f4ff','#fffcd4'].forEach((a,i)=>sky.addColorStop(i/4,a));box(0,0,W,H,sky)
+ function cloud(x,y,s){
+ const a=[];for(let i=-5;i<=5;i++){let t=(6-Math.abs(i))*s;a.push([x+i*9*s,y-t*(1+rand()*3),s*(9+R(9)),s*(6+R(8))+t])}
+ for(let [dy,col] of [[4,'#9ad8fa'],[0,'#d4f3ff'],[-5,'#fffef5']]){for(let [X,Y,w,h] of a)oval(X,Y+dy*s,w,Math.floor(h),col);box(x-58*s,y+(dy-5)*s,116*s,8*s,col)}
+ for(let i=0;i<12;i++)box(x+(R(130)-65)*s,y+R(10)*s,3+R(16)*s,1,'#ecffff')
+ }
+ cloud(W*.04,H*.29,1.2);cloud(W*.94,H*.24,1.25)
+ for(let i=0;i<9;i++)cloud(R(W),H*(.41+rand()*.13),.35+rand()*.55)
+ for(let i=0;i<22;i++)box(R(W),R(H*.41),3+R(14),1,'#ffffff55')
+ for(let i=0;i<10;i++){let x=R(W),y=R(H*.39);box(x,y,1,1,'white');if(i%2){box(x-1,y,3,1,'white');box(x,y-2,1,5,'white')}}
+ for(let i=0;i<2;i++){
+ let a=[],y=0;for(let j=-20;j<W+32;j+=2){y=.88*y+R(7)-3;a.push([j,H*(.55+i*.072)+y-14*Math.cos(j/18+i*4)-7*Math.cos(j/8)])}
+ poly(a,['#80c5e9','#54a5d5'][i])
+ for(let [x,f] of a){let h=R(22);box(x,f,2,h,i?'#69b8da':'#9bddf2')}
+ }
+ box(0,H*.661,W,H*.35,'#54cfea')
+ for(let i=0;i<160;i++)box(R(W),H*.66+R(H*.22),2+R(16),1,pick(['#aef6fb','#3db4db','#f1ffff']))
+ function pine(x,y,s,shade){
+ let [k,d,l,b]=shade
+ box(x-s*.06,y-s*.65,s*.14,s*.66,k)
+ for(let i=2;i>=0;i--){let h=Math.round(s*(.34+.04*i)),t=y-s*(1-.18*i);for(let j=0;j<h;j++){
+ let a=Math.round(j*.47*(.82+i*.14)+Math.sin(j)*.6);box(x-a,t+j,2*a+1,2,k);if(j<h*.85)box(x-a+1,t+j,Math.max(1,a*1.8),1,d);if(j<h*.68)box(x-a+1,t+j,Math.max(1,a*(1+Math.sin(j*.8)*.45)),1,l);if(j<h*.55&&j%4<3)box(x-a+1,t+j,a*.48,1,b)
+ }}
+ }
+ const far=['#246085','#277b94','#369ea2','#50bda4'],near=['#193650','#155763','#14836d','#53b943']
+ function cliff(x,y,w,h){
+ for(let i=-w;i<w;i+=3){let t=y+Math.floor((i/w)**2*8)+R(3)
+ box(x+i,t,3,h,pick(['#356393','#3c78a0','#497ba1','#558eb3']));box(x+i,t,3,5+R(10),'#306383');box(x+i,t,3,4+R(6),'#22947d');box(x+i,t,3,2+R(4),'#66cb57');box(x+i,t,3,2,'#c7ed61')}
+ }
+ function tower(x,y,w,h,flag){
+ let r=Math.floor(w*.85)
+ box(x-w/2-1,y-h-1,w+2,h+1,'#385486');box(x-w/2,y-h,w,h,'#ffe5ba');box(x,y-h,w*.5,h,'#b4bfdf');box(x-w/2,y-h,w,4,'#8a91c0')
+ for(let i=0;i<r*2;i++){let a=Math.floor(i*.58);box(x-a-1,y-h-2*r+i,2*a+3,2,'#423861');box(x-a,y-h-2*r+i,2*a+1,1,'#d74249');box(x-a,y-h-2*r+i,a,1,'#ff8050')}
+ for(let j=0;j<h-10;j+=12){box(x-2,y-h+j+6,3,5,'#415489');box(x-1,y-h+j+5,1,1,'#415489')}
+ if(flag){let f=y-h-2*r-10;box(x,f,1,10,'#414776');box(x+1,f,9,5,'#ff503e');box(x+9,f+2,5,4,'#bf323e');box(x+1,f,7,1,'#ffb446')}
+ }
+ let X=Math.floor(W*.802),Y=Math.floor(H*.565)
+ cliff(X,Y,Math.round(W*.124),Math.round(H*.17))
+ for(let i=0;i<42;i++){let x=R(W*.22);pine(X+x-W*.11,Y+6,10+R(19),far)}
+ tower(X-14,Y,11,35,0);tower(X+11,Y,13,32,1);tower(X,Y,16,46,1)
+ box(X-22,Y-16,45,17,'#827fac');box(X-21,Y-15,42,16,'#ffe9c8')
+ for(let i=-20;i<21;i+=6)box(X+i,Y-19,4,5,'#fff0c4')
+ tower(X-21,Y+3,12,23,1);tower(X+20,Y+3,12,21,0)
+ oval(X,Y-7,5,6,'#513f6c');box(X-5,Y-7,11,9,'#513f6c')
+ for(let x of [X-34,X+32]){for(let i=0;i<13;i++)box(x+i,Y+7+R(4),1,H*.19,pick(['#fafefe','#b9fcff','#70ddfa','#8edffa']));for(let j=0;j<15;j++)oval(x+R(19),Y+H*.19+R(4),5,2,'#edffff')}
+ for(let i=0;i<2;i++){
+ for(let j=0;j<W*.37;j+=3){let x=i?W-j:j,t=H*.598+j*.32+Math.sin(j/12)*5;box(x-2,t,5,H-t,'#247f8a');pine(x,t+3,13+R(26),far)}
+ }
+ for(let i=0;i<2;i++){for(let j=W*.17;j>0;j-=9){let t=H*.81-6*Math.cos(j/11);pine(i?W-j:j,t,Math.max(27,Math.floor(H*(.55-j/W*2.4)+R(18))),near)}}
+ function bush(x,y,s){for(let i=0;i<8;i++){let x1=x+R(s*2)-s,y1=y-R(s*.7),a=Math.floor(s*(.35+rand()*.45));oval(x1,y1,a,a,'#195269');oval(x1,y1-2,a-1,a-1,'#279755');oval(x1,y1-4,a-3,a-3,'#6dcb39');for(let j=0;j<a;j++)box(x1+R(a)-a*.6,y1-R(a)-1,2,2,'#b0e749')}}
+ for(let x=0;x<W;x+=18)bush(x,H*(.87-.11*Math.cos(2*Math.PI*x/W)),13+R(9))
+ for(let x=0;x<W;x+=2){
+ let y=H*(.805-.036*Math.cos(2*Math.PI*x/W)) + Math.sin(x/15)*2+R(2)
+ box(x,y,2,H,'#194451');box(x,y+4,2,10+R(14),'#208449');box(x,y+2,2,8+R(9),'#5bbb32');box(x,y+1,2,6+R(7),'#99dc3b');box(x,y,2,3+R(4),'#d0f552')
+ for(let i=0;i<4;i++){let j=y+26+R(55);box(x,j,2+R(4),2,pick(['#1b6250','#184054','#277055']))}
+ }
+ for(let x=0;x<W;x+=4){let y=H*(.81-.036*Math.cos(2*Math.PI*x/W))+R(11);if(rand()<.27){let col=pick(['#fffdeb','#ffe342','#ff7e62','#fffdeb']);box(x,y-3,1,4,'#1a9053');box(x-1,y-5,3,3,col);box(x-2,y-4,5,1,col);box(x,y-4,1,1,'#ff932b')}else box(x,y,2,1,'#f9ff85')}
+ for(let x=0;x<W;x+=19)if(x<W*.33||x>W*.67)bush(x,H+9,15+R(15))
+}
+window.onresize=scene
+function logo(){
+ let c=$('#logo'),g=c.getContext('2d');g.scale(2,2);g.lineJoin="round";g.textAlign="center";g.font='1000 62px "Microsoft YaHei","PingFang SC",sans-serif'
+ function word(d,w,col){[...'数学大冒险'].forEach((l,i)=>{g.save();g.translate(74+i*68,66+Math.abs(i-2)*3+d);g.rotate((i-2)*.034);if(w){g.strokeStyle=col;g.lineWidth=w;g.strokeText(l,0,0)}else{g.fillStyle=col;g.fillText(l,0,0)}g.restore()})}
+ word(6,14,ink);word(1,14,ink);word(4,5,'#a94b27');word(1,3,'#ef8221');word(-1,1.3,'#ffffcc')
+ let grad=g.createLinearGradient(0,-52,0,5);grad.addColorStop(0,'#ffffe2');grad.addColorStop(.43,'#ffeb73');grad.addColorStop(.44,'#ffda3d');grad.addColorStop(1,'#ffb228')
+ word(0,0,grad)
+ g.imageSmoothingEnabled=false
+ for(let x of [1,386]){g.drawImage(art.star,x,28,33,30);for(let [a,b] of [[12,10],[22,70]]){g.fillStyle='#fffed4';g.fillRect(a+x,b,3,11);g.fillRect(a+x-4,b+4,11,3)}}
+}
+sprite('clock','..xxxx....xxxx/.xrrrxx..xxrrrx/xrppxxxxxxxxpprx/xrrxyyyyyyyyxrrx/.xxyywwwwwwyyxx/..xywwwxxwwwyx/.xywwwwxxwwwwyx/.xywwwwxxwwwwyx/.xywwwwxxxxwwyx/.xywwwwwwwwwwyx/..xywwwwwwwwyx/..xoywwwwwwyox/...xoyyyyyyox/..xxbxxxxxxbxx/..xxx......xxx')
+let app=$('#app')
+function btn(txt,act,cls='',attr=''){return '<button class="btn '+cls+'" onclick="'+act+'" '+attr+'>'+txt+'</button>'}
+function tool(n,act,title){return btn(icon(n,22),act,'','title="'+title+'" aria-label="'+title+'"')}
+function home(){
+ stopRide();demoMode=false
+ app.className='home';app.innerHTML=`<header class="hud"><button class="pixel profile" onclick="album()"><div class="face">${icon('bunny')}</div><div><small>小小探险家 <strong>Lv.${1+Math.floor(total()/15)}</strong></small><div class="xp"><i style="width:${total()%15/15*100}%"></i></div></div><span class="score row">${icon('star',27)}${total()}</span></button><div class="tools">${tool(save.sound?'sound':'mute','soundToggle()','开关音效')}${tool('full','full()','切换全屏')}${tool('help','help()','玩法说明')}</div></header>
+ <div id="hero"><canvas id="logo" width="840" height="184" aria-label="数学大冒险"></canvas><div class="ribbon"><b>✦</b> 四年级 · 上下册 <b>✦</b></div></div>
+ <div class="actor">${icon('bunny')}${rabbitPic()}</div><button class="treasure" aria-label="数字迷宫" onclick="maze()">${icon('chest')}<i class="spark"></i><i class="spark"></i><i class="spark"></i></button>
+ <div id="actions">${btn(icon('play',23)+'开始冒险','resume()','gold')}${btn(icon('pad',34)+'游戏乐园','park()','green')}${btn(icon('board',34)+'亲子共学','classroom()','blue')}</div>
+ <nav class="dock">${btn(icon('map')+'关卡地图','mapView()')}${btn(icon('clock')+'<span>错题复习</span>'+(save.wrong.length?'<b class="todo">'+Math.min(5,save.wrong.length)+'</b>':''),'reviewHub()','revBtn')}${btn(icon('book')+'错题本','mistakes()')}${btn(icon('cup')+'勋章册','album()')}</nav>`
+ logo()
+}
+scene()
+
+const units=[],skills=[]
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[r(0,a.length-1)],round=a=>+a.toFixed(5)
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=r(0,i);[a[i],a[j]]=[a[j],a[i]]}return a}
+function unit(name,title){units.push({id:units.length,name,title,list:[]})}
+function skill(name,tip,make){let u=units.at(-1),s={name,tip,make,u:u.id,id:skills.length};skills.push(s);u.list.push(s)}
+const N=(p,a,why,v='',kind='num',data=null)=>({p,a:String(a),why,v,kind,data})
+const C=(p,a,b,c,why,v='')=>({...N(p,a,why,v,'choice'),opts:shuffle([a,b,c].map(String))})
+function svg(s,w=360,h=150){return '<svg class="figure" viewBox="0 0 '+w+' '+h+'">'+s+'</svg>'}
+function label(x,y,t,size=16,col='#292344'){return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+col+'" text-anchor="middle">'+t+'</text>'}
+function line(a,b,x,y,col='#344682',extra=''){return '<path d="M'+a+' '+b+' L'+x+' '+y+'" stroke="'+col+'" stroke-width="3" '+extra+'/>'}
+function angle(n,ticks=false){let s='',a=n*Math.PI/180
+ if(ticks)for(let i=0;i<=180;i+=5){let t=i*Math.PI/180,X=l=>180+l*Math.cos(t),Y=l=>148-l*Math.sin(t);s+=line(X(109),Y(109),X(i%10?104:100),Y(i%10?104:100),'#7792a6');if(!(i%30))s+=label(X(128),Y(128)+4,i,13)}
+ return svg(s+line(180,148,304,148)+line(180,148,180+112*Math.cos(a),148-112*Math.sin(a),'#ec5936')+'<circle cx="180" cy="148" r="4" fill="#292344"/>',360,161)}
+function grid(k,x,y){
+ let s=''
+ for(let i=0;i<=10;i++)s+=line(20+i*30,10,20+i*30,160,'#cee1e2')
+ for(let i=0;i<=5;i++)s+=line(20,10+i*30,320,10+i*30,'#cee1e2')
+ if(k===0)s+=line(170,5,170,166,'#bf5121','stroke-dasharray="6 4"')
+ if(k===2)s+=line(20,130,320,130)
+ if(k===3)s+=line(20,130,110,130)
+ if(k===4)s+='<path d="M50 130 L290 130 L'+(20+30*x)+' 40Z" stroke="#36508a" stroke-width="3" fill="#4571b620"/>'
+ s+='<circle cx="'+(20+30*x)+'" cy="'+(10+30*y)+'" r="6" fill="#f05021"/>'
+ for(let j=0;j<=5;j++)for(let i=0;i<=10;i++)s+='<circle class="pt" cx="'+(20+30*i)+'" cy="'+(10+30*j)+'" r="13" fill="transparent" onclick="point(this,'+i+','+j+')"/>'
+ return svg(s,340,172)}
+function gridQ(p,k,x,y,a,b,why){return N(p,a+','+b,why,grid(k,x,y),'point',[a,b,x,y,k])}
+function chart(a,b,scale=1,horiz=false){
+ let s=''
+ if(horiz){
+ for(let j=0;j<=8;j++)s+=line(54+j*34,10,54+j*34,132,'#d8e4e7')+label(54+j*34,149,j*scale,13)
+ a.forEach((v,i)=>{s+=label(23,30+i*43,['松林','湖边','山谷'][i],13);[v,b[i]].forEach((n,j)=>s+='<rect x="54" y="'+(i*43+j*15+9)+'" height="13" fill="'+['#387bea','#ff9438'][j]+'" width="'+(34*n/scale)+'"/>')})
+ }else{
+ for(let i=0;i<=8;i++)s+=line(39,130-15*i,334,130-15*i,'#dbe5e9')+label(22,135-15*i,i*scale,13)
+ a.forEach((v,i)=>{s+=label(93+i*96,149,['松林','湖边','山谷'][i],14);(b?[v,b[i]]:[v]).forEach((n,j)=>s+='<rect x="'+(78+i*96+(b?-16:0)+32*j)+'" y="'+(130-15*n/scale)+'" width="30" height="'+15*n/scale+'" fill="'+['#387bea','#ff9438'][j]+'"/>')})
+ }
+ return svg(s,360,155)
+}
+const nums='零一二三四五六七八九',places=['个','十','百','千','万','十万','百万','千万','亿','十亿','百亿','千亿']
+function cn(n){let result='',zero=false;for(let i=11;i>=0;i--){let d=Math.floor(n/10**i)%10
+ if(d){if(zero&&result)result+='零';result+=nums[d]+['','十','百','千'][i%4];zero=false}else zero=true
+ if(i>0&&i%4===0&&Math.floor(n/10**i)%10000)result+=i===8?'亿':'万'
+ }return result.replace(/^一十/,'十')||'零'}
+unit('万以上数的认识','星光草原')
+skill('数级与数位','从个位起，每四位分一级，依次是个级、万级、亿级。相邻计数单位间的进率是 10。',i=>{
+ let j=[4,6,9][i]+r(0,1),d=r(2,9),n=d*10**j+r(1001,9999)
+ return i===1?N('10 个'+places[j]+'是多少个万？',10**(j-3),'10 个'+places[j]+'就是 1 个'+places[j+1]+'，也就是 '+10**(j-3)+' 个万。'):C('宝箱编号 '+n+' 中，最左边的 '+d+' 在哪一位？',places[j]+'位',places[j-1]+'位',places[j+1]+'位','从右往左数，它在第 '+(j+1)+' 位，表示 '+d+' 个'+places[j]+'。')})
+skill('大数的读法','先分级，从高位读起。每级末尾的 0 不读，中间连续的 0 只读一个零。',i=>{
+ let n=[r(2,9)*10000+r(1,9)*10,r(2,6)*1000000+r(1,8)*10000+300,r(2,9)*1e8+r(1,9)*10000+8][i]
+ return C('哪把钥匙读对了 '+n+' ？',cn(n),cn(n+1000),cn(n*10),'分级看：'+String(n).replace(/\B(?=(\d{4})+(?!\d))/g,' | ')+'。读作'+cn(n)+'。')})
+skill('大数的写法','先写亿级，再写万级和个级。除了最高级，每一级都要写足四位。',i=>{
+ let n=[r(2,9)*1e4+r(1,9),r(2,9)*1e7+r(1,9)*1e4+16,r(1,9)*1e8+r(2,9)*10][i]
+ return N('把「'+cn(n)+'」写成数字，打开石门。',n,'按级填入 '+String(n).replace(/\B(?=(\d{4})+(?!\d))/g,' | ')+'，空位用 0 补齐。')})
+skill('大小比较与排序','位数多的自然数更大。位数相同时，从最高位开始逐位比较。',i=>{
+ let n=r(2154,9672)*1e4+r(111,950),a=[n,n+[1e8,1000,10][i],n-1]
+ return C('选出'+(i===1?'最小':'最大')+'的星球编号。',...[i===1?a[2]:a[1],n,i===1?a[1]:a[2]],'从小到大是 '+a[2]+' ＜ '+n+' ＜ '+a[1]+'。')})
+skill('改写成万或亿','把整万数末尾的四个 0 换成“万”，把整亿数末尾的八个 0 换成“亿”。',i=>{
+ let n=r(13,988),k=[1e4,1e8,1e4][i]
+ return i===2?N(n+' 万颗种子，写成完整数字是多少？',n*k,'在 '+n+' 末尾添四个 0。'):N(n*k+' 颗星星等于多少'+(i?'亿':'万')+'颗？',n,'从右边去掉 '+(i?8:4)+' 个 0，得到 '+n+(i?' 亿':' 万')+'。')})
+skill('四舍五入求近似数','找到要保留的数位，只看它右边第一位。小于 5 就舍去，大于或等于 5 就进 1。',i=>{
+ let k=i===2?1e8:1e4,n=r(15,756),d=[r(1,4),r(5,9),r(1,9)][i],a=n*k+d*k/10+128
+ return N('星海有 '+a+' 颗星，约有多少'+(i===2?'亿':'万')+'颗？',n+(d>=5?1:0),'看'+(i===2?'千万':'千')+'位上的 '+d+'，'+(d>=5?'向前一位进 1。':'直接舍去尾数。'))})
+skill('自然数与十进制计数','0 也是自然数。在十进制中，满十就向前一位进一。',i=>[
+ C('哪个是最小的自然数？',0,1,10,'自然数从 0 开始，一个接一个，没有最大的自然数。'),
+ N('一千万再添多少个一千万就是一亿？',9,'10 个一千万是一亿，已经有了 1 个。'),
+ N('最大的八位数比最小的九位数少多少？',1,'99999999 再加 1 就是 100000000。')][i])
+skill('算盘与计算器','算盘上一颗上珠表示 5，一颗下珠表示 1，靠梁才算数。计算器的 AC 键可以清零。',i=>{
+ let d=r(1,4);return [N('算盘个位有 1 颗上珠和 '+d+' 颗下珠靠梁。个位是几？',5+d,'上珠算 5，加上 '+d+'。'),C('计算器上哪个键能清除全部计算？','AC','＋','＝','AC 表示全部清除。'),N('发现规律：11 × 11＝121，111 × 111＝12321，1111 × 1111＝？',1234321,'数字从 1 递增到 4，再递减到 1。可以用计算器验证。')][i]})
+skill('1 亿有多大','先测一小组物品，再算一亿里面有多少组。注意最后的单位换算。',i=>{
+ let a=r(2,6);return [N('一亿颗星，每一万颗装一箱，需要几箱？',10000,'一亿里有一万个一万。'),N('100 张纸厚 1 厘米。1 亿张纸摞起来高多少米？',10000,'一共 100 万组，也就是 100 万厘米，合 1 万米。'),N('每 1 万粒米重 '+a+' 百克，1 亿粒米重多少吨？',a,'1 万组共重 '+a*1000000+' 克。100 万克就是 1 吨。')][i]})
+unit('角的度量','风车山坡')
+skill('线、射线与角','线段有两个端点，射线有一个，直线没有端点。两条有公共端点的射线可以组成角。',i=>[C('哪一种线可以量出长度？','线段','射线','直线','线段两端固定，射线和直线可以无限延伸。'),C('手电筒发出的直光束从一点向前无限延伸，可以看作什么？','射线','直线','线段','只有起点，没有终点。'),C('组成角的两条射线画得更长，角的大小会怎样？','不变','变大','变小','角的大小由两条边张开的程度决定。')][i])
+skill('角的分类与旋转','锐角小于 90°，直角等于 90°，钝角大于 90° 且小于 180°。平角 180°，周角 360°。',i=>{
+ let n=[r(2,8)*10,r(10,17)*10,90][i];return i===2?N('风车旋转一周，相当于转过几个直角？',4,'周角 360°，360 ÷ 90＝4。'):C('风车的两根支架形成了什么角？',i?'钝角':'锐角','直角',i?'锐角':'钝角','这个角是 '+n+'°，比 90° '+(i?'大，比 180° 小。':'小。'),angle(n))})
+skill('用量角器量角','中心对顶点，零刻度线对准一条边，从这条边的 0° 开始读另一条边。每小格 5°。',i=>{
+ let n=[r(3,8)*10,r(10,16)*10,r(1,16)*10+5][i];return N('从右边的 0 开始读。红色指针对应多少度？',n,'从右边数 '+n/5+' 个小格，每格 5°，共 '+n+'°。',angle(n,true))})
+skill('动手画角','从右侧蓝边起，拖动红色射线，或用滑块和加减键调整角度。',i=>{
+ let n=[r(3,8)*10,r(10,17)*10,180][i];return N('把红色指针转到 '+n+'°。',n,'蓝边对准 0°，从顶点经过 '+n+'° 的刻度画射线。','','angle')})
+skill('角的计算','直线上的相邻两角合成平角，围绕一点转一圈就是周角。',i=>{
+ let n=r(2,8)*10;return N(['直角被分成两个角，一个是 '+n+'°，另一个是多少度？','平角分成两个角，一个是 '+n+'°，另一个是多少度？','风车已转过 '+(180+n)+'°，再转多少度刚好一周？'][i],[90-n,180-n,180-n][i],['90－'+n,'180－'+n,'360－'+(180+n)][i]+'＝'+[90-n,180-n,180-n][i]+'（度）。')})
+unit('多位数乘两位数','矿石山洞')
+skill('口算与估算','先乘去掉末尾 0 后的数，再把去掉的 0 补回。估算可以取接近的整十或整百数。',i=>{
+ let a=r(11,29),b=r(2,5);return i===2?C('把 298 和 21 分别估成 300 和 20，积约是多少？',6000,600,60000,'300 × 20＝6000。'):N(a*10+' × '+b*(i?10:1)+' ＝ ？',a*b*(i?100:10),'先算 '+a+' × '+b+'＝'+a*b+'，再在末尾补 '+(i+1)+' 个 0。')})
+skill('笔算乘法与进位','先乘个位，再乘十位。用十位去乘时，积的末位和十位对齐，最后相加。',i=>{
+ let a=[r(1,3)*100+12,r(13,49)*10+r(5,9),r(51,98)*10+8][i],b=[21,r(2,6)*10+6,r(4,8)*10+9][i]
+ return N(a+' × '+b+' ＝ ？',a*b,a+' × '+b%10+'＝'+a*(b%10)+'，'+a+' × '+(b-b%10)+'＝'+a*(b-b%10)+'，两次的积相加等于 '+a*b+'。')})
+skill('乘数中间或末尾有 0','中间的 0 占着数位，不能省略。末尾的 0 可以先留到最后处理。',i=>{
+ let a=r(1,8)*100+(i===1?20:r(1,9)),b=[12,30,24][i];return N('有 '+b+' 辆矿车，每辆装 '+a+' 块矿石。共有多少块？',a*b,a+' × '+b+'＝'+a*(b-b%10)+'＋'+a*(b%10)+'＝'+a*b+'。')})
+skill('积的变化规律','一个乘数不变，另一个乘数乘或除以几，积也跟着乘或除以几。',i=>{
+ let a=r(11,28),b=r(3,8),k=r(2,5)
+ return N('已知 '+a+' × '+b*10+'＝'+a*b*10+'，那么 '+[a*k,a,a*10][i]+' × '+[b*10,b,b][i]+' ＝ ？',[a*k*b*10,a*b,a*b*10][i],['第一个乘数扩大到原来的 '+k+' 倍，积也扩大到原来的 '+k+' 倍。','第二个乘数除以 10，积也除以 10。','一个乘数乘 10，另一个除以 10，积不变。'][i])})
+unit('加法模型和乘法模型','集市小镇')
+skill('合并、比较与变化','合并用加法，求相差多少用减法。找一找哪个量是总数，哪个量是其中一部分。',i=>{
+ let a=r(120,300),b=r(31,89);return N(['上午收 '+a+' 枚金币，下午收 '+b+' 枚。全天收几枚？','松鼠收 '+a+' 颗松果，比小兔多 '+b+' 颗。小兔收几颗？','用掉 '+b+' 张票还剩 '+a+' 张。原来有几张？'][i],i===1?a-b:a+b,['两个时段合并。','从较多的数量减去相差数。','用掉的与剩下的相加。'][i]+a+(i===1?'－':'＋')+b+'＝'+(i===1?a-b:a+b)+'。')})
+function model(name,tip,story){skill(name,tip,i=>{let a=r(12,45),b=r(3,12),v=[a,b,a*b];return N(story(a,b,a*b)[i],v[2-i],[a+' × '+b+'＝'+a*b,a*b+' ÷ '+a+'＝'+b,a*b+' ÷ '+b+'＝'+a][i]+'。'+tip)})}
+model('倍数与等量分组','每份数 × 份数＝总数。',(a,b,t)=>['每袋 '+a+' 枚，共 '+b+' 袋。一共有几枚？','橘子有 '+t+' 个，梨有 '+a+' 个。橘子是梨的几倍？','把 '+t+' 颗糖平均装进 '+b+' 个袋子。每袋几颗？'])
+model('单价、数量与总价','单价 × 数量＝总价。',(a,b,t)=>['每瓶药水 '+a+' 元，买 '+b+' 瓶花几元？','每件斗篷 '+a+' 元，'+t+' 元能买几件？','买 '+b+' 张地图花 '+t+' 元。每张几元？'])
+model('速度、时间与路程','速度 × 时间＝路程。',(a,b,t)=>['小船每小时行 '+a+' 千米，'+b+' 小时行几千米？','骑车每小时行 '+a+' 千米，行 '+t+' 千米用几小时？','火车 '+b+' 小时行 '+t+' 千米，平均每小时行几千米？'])
+model('工作效率、时间与总量','工作效率 × 工作时间＝工作总量。',(a,b,t)=>['机器每分钟装 '+a+' 袋，'+b+' 分钟装几袋？','每小时编 '+a+' 个花环，编 '+t+' 个需几小时？',b+' 天做完 '+t+' 件玩具。平均每天做几件？'])
+unit('平行四边形和梯形','积木工坊')
+skill('平行与垂直','同一平面内不相交的两条直线互相平行。相交成直角时，两条直线互相垂直。',i=>{
+ let s=[line(60,38,300,38),line(180,10,180,134),line(60,15,300,130)][i]
+ return C('蓝色和红色直线有什么关系？',...['平行','垂直','相交但不垂直'].sort((a,b)=>0).slice(i).concat(['平行','垂直','相交但不垂直'].slice(0,i)),['两条直线向两边延伸也不会相交。','相交形成的四个角都是直角。','这两条直线相交，没有形成直角。'][i],svg(s+line(32,74,328,74,'#ea5542')))})
+skill('画垂线与点到直线的距离','从直线外一点到直线上各点的连线中，垂直线段最短。用三角尺的一条直角边贴线，另一条过点。',i=>{
+ let x=r(2,8);return i===2?N('两条平行线间，一条垂直线段长 6 厘米。另一条垂直线段长几厘米？',6,'平行线之间的垂直线段长度相等。'):gridQ('点一下蓝线上离红点最近的格点。',2,x,i,x,4,'从红点竖直向下走 '+(4-i)+' 格，正好与蓝线垂直。')})
+skill('画平行线','用直尺固定三角尺，沿直尺平移到指定点，画出与原线平行的直线。',i=>{
+ let y=i+1;return gridQ('从红点向右画一条与蓝线平行、长 '+(4+i)+' 格的线段。点出终点。',3,2,y,6+i,y,'蓝线是水平的，只需从红点向右走 '+(4+i)+' 格，不改变高度。')})
+skill('平行四边形与高','两组对边分别平行的四边形是平行四边形。它容易变形。从底的对边向底作垂线，垂直线段就是高。',i=>{
+ let s=svg('<path d="M46 122H230L310 25H126Z" fill="#c0eef9" stroke="#344682" stroke-width="4"/>'+line(126,25,126,122,'#ed503c','stroke-dasharray="5 4"'))
+ return [C('图中的红色虚线段是平行四边形的什么？','高','底','对角线','它连接两条平行边，且垂直于底。',s),C('哪种框架可以利用容易变形的特点做伸缩门？','平行四边形','三角形','固定圆环','平行四边形的边长不变，角度可以改变。'),N('平行四边形相邻两边长 8 厘米、5 厘米。周长是多少厘米？',26,'两组对边分别相等，（8＋5）× 2＝26。')][i]})
+skill('梯形与四边形分类','只有一组对边平行的四边形叫梯形。平行的两边是底，另外两边是腰。两腰相等的是等腰梯形。',i=>{
+ let v=svg('<path d="M45 120H315L235 24H125Z" fill="#ffe693" stroke="#344682" stroke-width="4"/>')
+ return [C('图中的上底和下底有什么关系？','互相平行','互相垂直','一定相等','梯形只有一组对边平行。',v),C('有一个直角的梯形，一共有几个直角？',2,1,4,'一条腰垂直于两条平行的底，形成两个直角。'),C('下面哪种图形一定是平行四边形？','长方形','等腰梯形','直角梯形','长方形的两组对边分别平行，正方形也是特殊的长方形。')][i]})
+skill('神奇的莫比乌斯带','准备一张纸条，把一端扭转半圈，再把两端粘起来。沿中线画一圈试试。',i=>[C('做莫比乌斯带，粘合前把纸条一端转多少度？',180,90,360,'半圈就是 180°。'),C('沿带面画线，不越过边缘可以走遍几个连续的面？',1,2,4,'沿中线一直走，会到达原来纸条的反面，再回到起点。整个带只有一个面。'),C('用手指沿莫比乌斯带的边一直走，一共有几条连续的边？',1,2,3,'原来纸条的两条长边首尾相接，变成了一条连续的边。')][i])
+unit('条形统计图','彩虹港湾')
+skill('收集数据与选择刻度','先分类计数，再标好项目和单位。每一格表示多少，要结合数据大小来定。',i=>[N('森林投票记录为「正 正 正 丨丨」。一共有几票？',17,'每个“正”字表示 5 票，3 × 5＋2＝17。'),C('图纸竖向有 8 格，最多有 38 人。每格表示几人既装得下又最清楚？',5,2,10,'每格 5 人时能画 40 人，能充分利用空间。'),C('比较三个营地收集的松果数，哪种图能直观看出多少？','条形统计图','路线图','平面图','直条的长度表示数量，可以直接比较。')][i])
+skill('读单式条形统计图','先看每格表示几个，再看直条顶端对着哪个刻度。',i=>{
+ let d=[1,2,5][i],a=[r(2,4)*d,r(5,8)*d,r(1,4)*d];return N(['松林有几只蝴蝶？','湖边比松林多几只蝴蝶？','三地共有几只蝴蝶？'][i],[a[0],a[1]-a[0],a.reduce((x,y)=>x+y)][i],'一格表示 '+d+' 只。松林、湖边和山谷分别有 '+a.join('、')+' 只。',chart(a,null,d))})
+skill('绘制条形统计图','从 0 开始画直条，注意每格代表的数。调整橙色直条，和记录核对。',i=>{
+ let d=[1,2,5][i],n=d*r(2,8);return N('山谷收集了 '+n+' 枚贝壳。请调好山谷的直条。',n/d,'每格 '+d+' 枚，'+n+' ÷ '+d+'＝'+n/d+'（格）。','','bar',d)})
+function paired(i){let d=i+1,a=[6*d,2*d,4*d],b=[3*d,5*d,7*d];return N('蓝色是昨天，橙色是今天。'+['今天山谷有几只鸟？','今天湖边比昨天多几只鸟？','今天三地的鸟一共比昨天多几只？'][i],[7*d,3*d,3*d][i],'昨天各有 '+a.join('、')+' 只，今天各有 '+b.join('、')+' 只。'+['读山谷的橙色条。',5*d+'－'+2*d+'＝'+3*d+'。',15*d+'－'+12*d+'＝'+3*d+'。'][i],chart(a,b,d,i===2))}
+skill('复式条形统计图','先看图例辨认颜色。比较同一地点时，看一组里的两根直条。',paired)
+skill('寻找宝藏','面向地图，上北下南、左西右东。从起点逐段走，转向时要重新判断方向。',i=>{
+ let n=r(2,4);return gridQ('红点出发，向东 '+n+' 格，再向'+(i?'北':'南')+' '+(i||2)+' 格。点出宝藏。',1,3,i?4:1,3+n,i?4-i:3,'向右走 '+n+' 格，再向'+(i?'上':'下')+'走 '+(i||2)+' 格。')})
+skill('八个方向与钟面方向','上北下南、左西右东。东北在右上，西北在左上，东南在右下，西南在左下。面向正前方是 12 点钟方向。',i=>{
+ let j=r(0,3),dir=['东北','西北','东南','西南'][j]
+ if(i===0)return gridQ('红点是营地。点击营地'+dir+'方向的格点，横向和纵向各相距 2 格。',1,5,2,j%2?3:7,j<2?0:4,'先找'+dir[0]+'，再找'+dir[1]+'，横向、纵向各走 2 格。')
+ if(i===1)return C('宝箱在树的'+dir+'方向。从宝箱看，树在哪个方向？',['西南','东南','西北','东北'][j],dir,['东南','西南','东北','西北'][j],'交换观察位置后，东西、南北都要反过来。')
+ let k=r(0,2);return C('面朝北方，队友在你的 '+[3,6,9][k]+' 点钟方向。队友在哪边？',['东','南','西'][k],['西','东','南'][k],'北','把前方当作 12 点，3 点在右，6 点在后，9 点在左。')
+})
+unit('公顷和平方千米','森林农场')
+skill('认识公顷','边长 100 米的正方形面积是 1 公顷，也就是 10000 平方米。',i=>{
+ let n=r(2,8);return [C('一个足球场的面积接近 1 个什么单位？','公顷','平方米','平方千米','1 公顷是 10000 平方米，适合描述大型场地。'),N(n+' 公顷果园有多少平方米？',n*10000,'每公顷有 10000 平方米。'),N('长 '+n*100+' 米，宽 200 米的农场有多少公顷？',n*2,'长乘宽得 '+n*20000+' 平方米，再除以 10000。')][i]})
+skill('平方千米与单位换算','1 平方千米＝1000000 平方米＝100 公顷。',i=>{
+ let n=r(3,15);return [N(n+' 平方千米是多少公顷？',n*100,n+' × 100＝'+n*100+'。'),N(n*1000000+' 平方米是多少平方千米？',n,'每 100 万平方米是 1 平方千米。'),N(n+' 平方千米的森林，种了 50 公顷果树。还有多少公顷空地？',n*100-50,n+' × 100－50＝'+(n*100-50)+'。')][i]})
+unit('除数是两位数的除法','齿轮水坝')
+skill('口算除法与估商','整十数相除可以同时去掉一个末尾的 0。估商时把除数看成接近的整十数。',i=>{
+ let a=r(2,8)*10,b=r(3,9);return i===2?C('估算 243 ÷ 39，最接近几？',6,4,8,'把它看成 240 ÷ 40，约等于 6。'):N(a*b*(i?10:1)+' ÷ '+a+'＝？',b*(i?10:1),'把被除数和除数同时除以 10，再计算。')})
+skill('试商与调商','商乘除数不能超过被除数，余数要比除数小。试商大了调小，小了调大。',i=>[C('192 ÷ 32，试商 6。下一步怎么办？','正好合适','调大','调小','32 × 6＝192，正好除尽。'),C('196 ÷ 24，试商 9。应改成几？',8,7,10,'24 × 9＝216，太大。24 × 8＝192，余 4。'),C('156 ÷ 26，试商 5，余 26。应改成几？',6,4,7,'余数和除数相等，商要增加 1。')][i])
+skill('商的位数与笔算','从高位除起。三位数除以两位数，前两位不够除就看前三位。',i=>{
+ let b=r(20,29),a=[r(5,9),r(11,27),r(1,3)*10][i];return i===0?N(a*b+' ÷ '+b+' 的商有几位？',1,'前两位不够除，所以商是一位数。'):N(a*b+' ÷ '+b+' ＝ ？',a,'先商 '+Math.floor(a/10)+' 个十，再商 '+a%10+' 个一。验算：'+a+' × '+b+'＝'+a*b+'。')})
+skill('余数与实际问题','被除数＝商 × 除数＋余数。装满多少箱与至少需要多少箱，答案可能不同。',i=>{
+ let a=r(4,18),b=r(15,39),m=r(1,13);return N('有 '+(a*b+m)+' 枚齿轮，每盒装 '+b+' 枚。'+['能装满几盒？','装满若干盒后还剩几枚？','全部装走至少用几盒？'][i],[a,m,a+1][i],(a*b+m)+' ÷ '+b+'＝'+a+' 余 '+m+'。'+(i===2?'剩下的还需一盒。':''))})
+skill('商的变化规律','被除数和除数同时乘或除以相同的非零数，商不变。有余数时，余数也要相应变化。',i=>[N('240 ÷ 30＝8，那么 2400 ÷ 300＝？',8,'同时乘 10，商不变。'),N('720 ÷ 18＝40，那么 720 ÷ 36＝？',20,'被除数不变，除数乘 2，商除以 2。'),N('85 ÷ 4＝21 余 1，850 ÷ 40 的余数是多少？',10,'余数也要乘 10。验算：40 × 21＋10＝850。')][i])
+unit('数学广角 · 优化','时光茶馆')
+skill('合理安排时间','能同时做的事可以重叠安排。先找必须依次完成的步骤。',i=>{
+ let a=r(6,10),b=r(2,4);return N('接水 1 分钟，烧水 '+a+' 分钟，泡茶 1 分钟。烧水时可洗杯 '+b+' 分钟'+(i?'、拿茶叶 1 分钟':'')+'。接水后才能烧水，最后泡茶。最快几分钟？',a+2,'趁烧水完成准备，所需时间为 1＋'+a+'＋1＝'+(a+2)+' 分钟。')})
+skill('烙饼策略','一锅最多放两张饼，每张都要烙两面。尽量让锅里每次都有两面在烙。',i=>{
+ let a=[2,3,5][i],b=r(2,5);return N('锅能同时烙 2 张饼，每面 '+b+' 分钟。烙熟 '+a+' 张双面饼最少几分钟？',a*b,(i?'三张时依次烙甲乙、甲丙、乙丙。其余两张一组。':'两张一起翻面。')+'共 '+a+' 轮，用 '+a*b+' 分钟。')})
+skill('田忌赛马','双方各出场一次。用最慢的马对最快的马，把两次获胜机会留给另两匹。',i=>C('对手速度为 9、7、5，我方为 8、6、4。要赢两场，派谁对阵 '+[9,7,5][i]+' ？',...[ [4,8,6],[8,4,6],[6,4,8] ][i],'4 对 9，8 对 7，6 对 5。我方赢两场。'))
+const split=units.length
+unit('四则运算','魔法列车')
+skill('加减法各部分的关系','和减去一个加数等于另一个加数。被减数＝差＋减数。减数＝被减数－差。',i=>{
+ let a=r(220,500),b=r(51,139);return N(['□＋'+b+'＝'+a,'□－'+b+'＝'+a,a+'－□＝'+b][i]+'，方框里填几？',i===1?a+b:a-b,a+(i===1?'＋':'－')+b+'＝'+(i===1?a+b:a-b)+'。')})
+skill('乘除法各部分的关系','乘数＝积 ÷ 另一个非零乘数。没有余数时，被除数＝除数 × 商。',i=>{
+ let a=r(11,29),b=r(3,9);return N(['□ × '+b+'＝'+a*b,a*b+' ÷ □＝'+b,'□ ÷ '+a+'＝'+b][i]+'，方框里填几？',i===2?a*b:a,i===2?'用商乘除数。':'用 '+a*b+' ÷ '+b+' 得到 '+a+'。')})
+skill('有关 0 的运算','任何数乘 0 都得 0。0 除以非零数得 0。0 不能作除数。',i=>[N('0 × 824＋17＝？',17,'先乘后加，0＋17＝17。'),N('0 ÷ 48＝？',0,'48 乘 0 得 0。'),C('哪道算式没有意义？','15 ÷ 0','0 ÷ 15','15 × 0','没有任何数乘 0 得 15。')][i])
+skill('混合运算与中括号','先算小括号，再算中括号。先乘除后加减，同级运算从左往右。',i=>{
+ let a=r(2,8);return N(['72 ÷ 8 × '+a,'72－（8＋'+a+'）× 3','144 ÷ [（'+(12+a)+'－'+a+'）× 2]'][i]+'＝？',[9*a,72-(8+a)*3,6][i],['72 ÷ 8 得到 9，再乘 '+a+'。','先算括号得 '+(8+a)+'，乘 3 后从 72 中减掉。','小括号得 12，中括号得 24，144 ÷ 24＝6。'][i])})
+skill('租船方案','先比较满载时每人的费用，再调整大船小船的数量，减少空位。',i=>{
+ let n=[12,14,16][i];return N(n+' 人过河。大船坐 6 人租金 24 元，小船坐 4 人租金 18 元。最少花几元？',[48,60,66][i],['2 艘大船刚好坐满。','1 大 2 小刚好坐满，24＋36＝60，比 2 大 1 小省 6 元。','2 大 1 小坐满，48＋18＝66，比 4 艘小船省 6 元。'][i])})
+unit('观察物体（二）','水晶塔')
+function cubes(a){
+ let s=''
+ for(let j=a.length-1;j>=0;j--)a[j].forEach((h,i)=>{for(let k=0;k<h;k++){
+ let x=80+i*39+j*22,y=128-j*17-k*36
+ s+='<g stroke="#344682" stroke-width="2" stroke-linejoin="round" transform="translate('+x+' '+y+')"><path fill="#6bceff" d="M0 0h39v-36H0Z"/><path fill="#397ed8" d="M39 0l22 -17v-36l-22 17Z"/><path fill="#d2f8ff" d="M0 -36l22 -17h39l-22 17Z"/></g>'
+ }})
+ return svg(s+label(145,147,'正面 ↑',14)+label(280,112,'← 右面',14))
+}
+skill('从正面、上面和侧面看','从正面看，把前后重叠的方块合在一起。从上面看，每一摞只露出一个顶面。',i=>{
+ let a=[[1,2,1],[0,1,1]]
+ return N('从'+['正面','正上方','右面'][i]+'看，能看到几个小正方形？',[4,5,3][i],['从左到右各列的高度是 1、2、1，合计 4。','前排有 3 摞，后排有 2 摞，共 5 摞。','前排最高 2 层，后排最高 1 层，共看见 3 格。'][i],cubes(a))})
+skill('根据视图推想积木','只看一个方向可能有多种摆法。结合多个方向看，别忘了被遮住的小正方体。',i=>[
+ C('正面看只有并排两格。能确定用了几块积木吗？','不能确定','一定是 2 块','一定是 4 块','后面还可能藏着积木。'),
+ N('从上面看是 3 个格子，每一摞都是 2 层。用了几块？',6,'每格对应一摞。3 × 2＝6。'),
+ N('从上面看有 4 格，从正面看最高有 3 层。最少用了几块？',6,'先铺 4 块，再在其中一块上叠 2 块。')][i])
+unit('运算定律','巧算城堡')
+skill('加法交换律与结合律','调换两个加数的位置，或先把几个加数结合起来，和不变。找能凑整的好朋友。',i=>{
+ let a=r(21,79),b=r(13,95);return i===0?C(a+'＋'+b+'＝'+b+'＋'+a+'，用了什么？','加法交换律','加法结合律','乘法交换律','两个加数交换了位置。'):N(a+'＋'+b+'＋'+(100-a)+(i===2?'＋'+(100-b):'')+'＝？',i===1?100+b:200,'先将 '+a+' 和 '+(100-a)+' 凑成 100。'+(i===2?'另一对也凑成 100。':''))})
+skill('连减的简便计算','连续减去两个数，等于减去这两个数的和。',i=>{
+ let a=r(22,76),b=r(3,9)*100+i*11;return N(b+'－'+a+'－'+(100-a)+'＝？',b-100,'减去的两个数共 100，直接算 '+b+'－100。')})
+skill('乘法交换律与结合律','变换乘数的位置和分组，积不变。记住 25 × 4＝100，125 × 8＝1000。',i=>{
+ let a=[25,125,25][i],b=[4,8,8][i],n=r(3,12);return N(a+' × '+n+' × '+b+'＝？',a*b*n,'先算 '+a+' × '+b+'＝'+a*b+'，再乘 '+n+'。')})
+skill('乘法分配律','把一个数拆成两个数的和或差，两个部分都要和另一个乘数相乘，也可以反过来提取相同乘数。',i=>{
+ let a=r(12,45);return N([a+' × 102',a+' × 99',a+' × 37＋'+a+' × 63'][i]+'＝？',a*[102,99,100][i],[a+' × 100＋'+a+' × 2',a+' × 100－'+a,a+' ×（37＋63）'][i]+'，先凑整再算。')})
+skill('连除的简便计算','连续除以两个非零数，等于除以这两个数的积。',i=>{
+ let a=[25,5,125][i],b=[4,2,8][i],n=r(3,15);return N(a*b*n+' ÷ '+a+' ÷ '+b+'＝？',n,'合并为 '+a*b*n+' ÷（'+a+' × '+b+'）。')})
+unit('小数的意义和性质','露珠湖')
+skill('分数与小数的意义','把 1 平均分成 10、100、1000 份，每份分别是 0.1、0.01、0.001。',i=>{
+ let a=r(2,9),b=10**(i+1);return N('把 1 米平均分成 '+b+' 份，取 '+a+' 份。用小数表示是多少米？',a/b,'每份是 '+1/b+' 米，'+a+' 份就是 '+a/b+' 米。')})
+skill('小数的读写与数位','小数点右边依次是十分位、百分位、千分位。读小数部分时，按顺序逐个读出每个数字。',i=>{
+ let n=r(2,8);return [N('写出「十二点零'+nums[n]+'」。',12+n/100,'0 占十分位，'+n+' 在百分位。'),C('3.0'+n+'5 中，'+n+' 在哪一位？','百分位','十分位','千分位','小数点右边第二位是百分位。'),N('0.3'+n+'5 里面共有几个 0.001？',305+10*n,'把它写成分母是 1000 的分数，分子就是计数单位的个数。')][i]})
+skill('小数性质与大小比较','只在小数末尾添 0 或去掉 0，大小不变。比较时先看整数，再依次看十分位、百分位。',i=>[
+ C('把 5.0600 化简，结果是？','5.06','5.6','5.060','去掉末尾的两个 0，十分位的 0 要留下。'),
+ C('把 7.2 改写成三位小数。','7.200','7.002','7.020','在末尾补两个 0。'),
+ C('选出最大的露珠编号。','3.82','3.8','3.799','十分位相同时再看百分位，3.82 大于 3.80。')][i])
+skill('小数点移动与应用','小数点向右移一位，数就乘 10。向左移一位，数就除以 10。位数不够用 0 补。',i=>{
+ let a=r(12,97);return N([a/10+' × 100＝？',a/10+' ÷ 100＝？','每粒种子重 '+a/100+' 克，1000 粒重几克？'][i],[a*10,a/1000,a*10][i],'小数点向'+['右移两','左移两','右移三'][i]+'位，得到 '+[a*10,a/1000,a*10][i]+'。')})
+skill('小数与单位换算','大单位变小单位，乘进率。小单位变大单位，除以进率。面积单位的进率和长度单位不同。',i=>{
+ let n=r(15,89);return N([n+' 厘米是多少米？','2 千克 '+n+' 克等于多少千克？',n/10+' 平方米是多少平方分米？'][i],[n/100,2+n/1000,n*10][i],['1 米＝100 厘米，除以 100。','1 千克＝1000 克，先把克换成千克再相加。','1 平方米＝100 平方分米，乘 100。'][i])})
+skill('小数近似数与改写','保留几位小数，看下一位四舍五入。近似数末尾的 0 表示精确程度，要保留。',i=>[N('把 4.738 保留一位小数。',4.7,'百分位是 3，舍去。'),C('9.996 保留两位小数，应该写成什么？','10.00','10','9.99','千分位是 6，连续进位得到 10.00，两个 0 都要保留。'),N('把 245600000 改写成用亿作单位的数，保留两位小数。填几亿？',2.46,'先得 2.456 亿，再看千分位进一。')][i])
+unit('三角形','三角山峰')
+skill('三角形的特性与底高','三角形具有稳定性。从顶点向对边所在直线作垂线，顶点与垂足间的线段是高。',i=>{
+ let x=r(3,7);return i===0?C('要加固容易变形的长方形木框，怎样做最有效？','加一根对角支架','把框涂成黄色','转动木框','对角支架把木框分成两个稳定的三角形。'):i===1?gridQ('以最下方的边为底，从红色顶点作高。点出垂足。',4,x,1,x,4,'沿竖线向下，到底边时形成直角。'):N('一个三角形有几条高？',3,'每条边都可以作底，各有一条对应的高。')})
+skill('三边关系','任意两边之和要大于第三边。检验时，只需要把最短的两边相加，与最长边比较。',i=>{
+ let a=r(3,6),b=a+r(1,4);return i===2?N('两条边长 '+a+' 厘米和 '+b+' 厘米。第三边最长是几整厘米？',a+b-1,'第三边必须小于 '+(a+b)+' 厘米，最大整数是 '+(a+b-1)+'。'):C('两根木条长 '+a+' 和 '+b+' 厘米。再加哪根可以围成三角形？',(a+b-1)+' 厘米',(a+b)+' 厘米',(a+b+1)+' 厘米','两根短木条合计 '+(a+b)+' 厘米，要比第三根长。')})
+skill('按角和边分类','按最大角分为锐角、直角和钝角三角形。等边三角形是特殊的等腰三角形。',i=>[C('三角形的角是 35°、55°、90°，按角分是什么？','直角三角形','锐角三角形','钝角三角形','最大角为 90°。'),C('三边长 6、6、8 厘米，按边分是什么？','等腰三角形','等边三角形','不等边三角形','两边相等，它们是腰。'),N('等边三角形每个角是多少度？',60,'三个角相等，180 ÷ 3＝60。')][i])
+skill('三角形与四边形内角和','三角形内角和是 180°。沿对角线把四边形分成两个三角形，就能得到四边形内角和。',i=>{
+ let a=r(3,7)*10;return N(['三角形两角是 '+a+'° 和 45°。第三个角是多少度？','等腰三角形顶角 '+a+'°，一个底角是多少度？','四边形三个角是 80°、90°、'+a+'°。第四个角是多少度？'][i],[135-a,(180-a)/2,190-a][i],['180－45－'+a,'（180－'+a+'）÷ 2','360－80－90－'+a][i]+'，就能得到所求角度。')})
+unit('小数的加法和减法','糖果商店')
+skill('小数加法与进位','把小数点对齐，从低位加起。满十向前一位进一。',i=>{
+ let a=r(121,799)/100,b=i?r(13,65)/10:r(11,99)/100;return N(i===2?'两块糖分别重 '+a+' 克和 '+b+' 克，共多少克？':a+'＋'+b+'＝？',round(a+b),a.toFixed(2)+'＋'+b.toFixed(2)+'＝'+round(a+b)+'。小数点对齐。')})
+skill('小数减法与退位','小数位数不同时，先在末尾补 0。不够减时向前一位借一当十。',i=>{
+ let a=[8.95,7.2,10][i],b=r(126,699)/100;return N(i===2?'用 10 元买 '+b+' 元糖，找回几元？':a+'－'+b+'＝？',round(a-b),a.toFixed(2)+'－'+b.toFixed(2)+'＝'+round(a-b)+'。')})
+skill('小数混合运算与简算','整数的运算定律也适用于小数。先找能凑成整数的两个数。',i=>{
+ let a=r(13,78)/10;return N([a+'＋2.68＋7.32','20－3.75－6.25','15－（'+a+'＋1.5）'][i]+'＝？',[round(a+10),10,round(13.5-a)][i],['2.68 和 7.32 正好凑成 10。','合起来减去 3.75＋6.25，也就是 10。','先算括号，得到 '+round(a+1.5)+'，再用 15 减。'][i])})
+unit('图形的运动（二）','镜像森林')
+skill('轴对称图形','沿对称轴对折，两部分完全重合。对应点到对称轴的距离相等。',i=>N(['非正方形的长方形有几条对称轴？','正方形有几条对称轴？','等边三角形有几条对称轴？'][i],[2,4,3][i],['水平和竖直方向各一条。','除了水平和竖直的两条，还有两条对角线。','每个顶点与对边中点的连线所在的直线都是对称轴。'][i]))
+skill('补全对称图形','先数到对称轴的格数，再向另一边数同样多的格子，对应点的连线垂直于对称轴。',i=>{
+ let x=i+1,y=r(1,4);return gridQ('虚线是对称轴。点击红点的对称点。',0,x,y,10-x,y,'从虚线向右走 '+(5-x)+' 格，保持同一行。')})
+skill('平移与方向','平移时每个点的移动方向和距离都相同。要数对应点之间的格数。',i=>{
+ let a=r(2,5);return gridQ('把红点向'+['右','上','左'][i]+'平移 '+a+' 格。点出新位置。',1,[2,5,8][i],i===1?5:2,[2+a,5,8-a][i],i===1?5-a:2,'只改变'+(i===1?'竖直':'水平')+'方向的位置，移动 '+a+' 格。')})
+skill('平移切拼求面积','把突出的一块平移到形状相同的缺口，面积不变。再求拼成的长方形面积。',i=>{
+ let a=r(6,12),b=r(3,5);return N('将左边凸出的部分移到右侧缺口，正好拼成长 '+a+' 米、宽 '+b+' 米的长方形。原图面积是多少平方米？',a*b,'平移不改变面积。'+a+' × '+b+'＝'+a*b+'。',svg('<path d="M60 22H290V54H246V94H290V126H60V94H16V54H60Z" stroke="#24446b" stroke-width="3" fill="#9addb0"/>'+line(60,54,60,94,'#dd5e22','stroke-dasharray="4 4"')+label(154,82,'→',38)))})
+unit('平均数与条形统计图','丰收村庄')
+skill('移多补少与平均数','让每份同样多，或用总数量除以总份数。平均数不一定等于其中某一份。',i=>{
+ let a=r(6,15);return N(['两筐有 '+(a-3)+' 和 '+(a+3)+' 个梨。多的一筐给少的几个才能一样多？','三天收获 '+(a-2)+'、'+(a+3)+'、'+(a-1)+' 个梨，平均每天几个？','4 天平均每天收 '+a+' 个梨，前 3 天共收 '+(3*a-2)+' 个。最后一天几个？'][i],[3,a,a+2][i],['两筐相差 6 个，只需移动差的一半。','总数 '+3*a+' 除以 3。','4 天总数 '+4*a+' 减去前 3 天的数量。'][i])})
+skill('横向与纵向复式统计图','横向看条的右端，纵向看条的顶端。看清两种颜色各自表示的含义。',i=>paired((i+2)%3))
+skill('用平均数作比较','两组人数不同，可以用每人的平均成绩比较。合并计算时，要用两组总量除以总人数。',i=>{
+ let a=r(6,12),b=a-1
+ return [C('蓝队 4 人收 '+4*a+' 颗星，红队 6 人收 '+6*b+' 颗。哪队平均每人收得更多？','蓝队','红队','一样多','蓝队人均 '+a+' 颗，红队人均 '+b+' 颗。人数不同，要比平均数。'),N('甲组 4 人，平均每人跳 '+a+' 下，乙组 2 人，平均每人跳 '+(a+3)+' 下。合起来平均每人跳几下？',a+1,'两组合计 '+(6*a+6)+' 下，除以总人数 6。'),N('5 轮游戏平均每轮收 '+a+' 颗星。第 6 轮收 '+(a+6)+' 颗。现在平均每轮收几颗？',a+1,'原来共 '+5*a+' 颗，加上 '+(a+6)+' 颗，再除以 6。')][i]})
+skill('营养午餐搭配','按游戏餐单同时检查两项条件。“不少于”包含相等，“不超过”也包含相等。',i=>{
+ let a=30+i*5,b=12+i;return C('午餐任务要求能量至少 '+a+' 点，油脂不超过 '+b+' 点。选一份合适的餐。','能量 '+a+'，油脂 '+(b-1),'能量 '+(a+5)+'，油脂 '+(b+1),'能量 '+(a-1)+'，油脂 '+(b-2),'先排除能量低于 '+a+' 的，再排除油脂超过 '+b+' 的。')})
+unit('数学广角 · 鸡兔同笼','星愿牧场')
+skill('列表法与假设法','先假设全是鸡，每只 2 条腿。把一只鸡换成一只兔，腿就多 2 条。',i=>{
+ let n=[6,9,12][i],a=r(1,n-1),t=n*2+a*2;return N('鸡兔共 '+n+' 只，共 '+t+' 条腿。调整兔子数量，让腿数正好符合。',a,'全是鸡有 '+2*n+' 条腿，还差 '+2*a+' 条。每换一只增加 2 条，所以兔有 '+a+' 只。','','farm',n)})
+skill('鸡兔同笼的变式','按单价低的先假设，再用总差额除以每次替换增加的数量。',i=>{
+ let a=r(2,8),n=10+i*2,t=[2,5,1][i],d=[1,3,4][i];return N(['自行车有 2 个轮，三轮车有 3 个轮。共 '+n+' 辆、'+(n*t+a*d)+' 个轮。三轮车有几辆？','儿童票 5 元，成人票 8 元。买 '+n+' 张共 '+(n*t+a*d)+' 元。成人票几张？','1 元和 5 元纸币共 '+n+' 张，合计 '+(n*t+a*d)+' 元。5 元纸币有几张？'][i],a,'先按每份 '+t+' 计算，少了 '+a*d+'。每换一份多 '+d+'，所以有 '+a+' 份要换。')})
+unit('制订旅游计划','远行车站')
+function table(a){return '<table class="journey">'+a.map((row,i)=>{let t=i?'td':'th';return '<tr>'+row.map(col=>'<'+t+'>'+col+'</'+t+'>').join('')+'</tr>'}).join('')+'</table>'}
+skill('读时刻表与安排行程','先看出发和到达时间，再留足换乘与步行时间。1 小时等于 60 分钟。',i=>{
+ let v=table([['车次','出发','到达'],['松果号','08:10','09:35'],['星光号','08:40','09:55'],['白云号','09:00','10:20']])
+ return [N('松果号全程要坐多少分钟？',85,'08:10 到 09:10 是 60 分钟，再加 25 分钟。',v),C('到站后还要步行 20 分钟。想在 10:10 前到乐园，能选哪一班？','松果号','星光号','白云号','最晚 09:50 就要到站，只有松果号能赶上。',v),N('坐星光号到站后，距离 11:00 的游船出发还有多少分钟？',65,'从 09:55 到 10:00 有 5 分钟，再加 60 分钟。',v)][i]})
+skill('旅行预算与购票方案','用单价乘人数算总价，再比较不同方案。只有满足购票条件的方案才能选。',i=>{
+ let v=table([['票种','每人票价'],['成人票','40 元'],['儿童票','20 元'],['团体票（至少 10 人）','26 元']])
+ return [N('2 名成人和 3 名儿童入园，共需多少元？',140,'人数不足 10 人，40 × 2＋20 × 3＝140。',v),N('5 名成人与 5 名儿童，全部买团体票比分开按年龄买票少花多少元？',40,'分开买需 300 元，团体票需 260 元。',v),N('2 名成人和 8 名儿童一起出游。预算 300 元，按最省钱的方式购票，还剩多少元？',60,'全买团体票需 260 元，按年龄买只需 240 元。300－240＝60。',v)][i]})
+
+let save={sound:true,scores:{},wrong:[],book:0,relics:[],last:0},stored=true
+try{Object.assign(save,JSON.parse(localStorage.getItem('starRabbit4v1')||'{}'))}catch{stored=false}
+function persist(){try{localStorage.setItem('starRabbit4v1',JSON.stringify(save))}catch{stored=false}}
+persist()
+let total=()=>Object.values(save.scores).reduce((a,b)=>a+b,0)
+let score=id=>save.scores[id]||0, count=u=>u.list.reduce((a,b)=>a+score(b.id),0)
+let book=save.book,lesson=0,q,mode,deck=[],index=0,earned=0,clean=true,revealed=false,solved=false,practice=false,review=false,teacher=false,miss=0,selected=null,seconds=60,tick,pen=false,ctxAudio,returnTo,chosenBook=0
+let bookUnits=()=>book?units.slice(split):units.slice(0,split)
+function tone(good=true,finish=false){
+ if(!save.sound)return
+ try{ctxAudio=ctxAudio||new AudioContext();ctxAudio.resume()
+ ;(finish?[523,659,784,1047]:good?[659,880]:[392,330]).forEach((n,i)=>{let a=ctxAudio,o=a.createOscillator(),v=a.createGain(),t=a.currentTime+i*.11;o.type='triangle';o.frequency.value=n;o.connect(v);v.connect(a.destination);v.gain.setValueAtTime(.13,t);v.gain.exponentialRampToValueAtTime(.001,t+.24);o.start(t);o.stop(t+.25)})}catch{}
+}
+function soundToggle(){save.sound=!save.sound;persist();tone();home()}
+async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{alert('此浏览器不支持全屏，可试试电脑上的 F11。')}}
+function panel(title,html,back='home()',right='',cls=''){
+ stopRide();clearInterval(tick);app.className='';app.innerHTML='<section class="panel '+cls+'"><header>'+btn(back==='home()'?'‹ 首页':'‹ 返回',back)+'<h2>'+title+'</h2>'+(right||(back==='home()'?'<span style="width:54px"></span>':btn('首页','home()')))+'</header>'+html+'</section>';app.scrollTop=0
+}
+function stars(n,w=19){return [1,2,3].map(i=>'<span class="'+(n<i?'dim':'')+'">'+icon('star',w)+'</span>').join('')}
+function help(){
+ panel('探险指南','<div class="reading"><h3>'+icon('bunny',32)+'帮星兔送回星光</h3><p>城堡的星星散落在 19 个地方。点“开始冒险”，答对一题，星兔就向宝箱跳一步。每关 3 题，答错不扣星，可看提示、重试或看解法。看过答案的题留到错题本再试。</p><h3>'+icon('map')+'自由选关</h3><p>地图可以切换上下册，任何关都能直接进入。每关保留最高星数，每 15 星升一级。每个地方的所有关卡都拿满 3 星就能点亮一枚勋章。总复习随机抽 6 题，不重复加星。</p><h3>'+icon('clock')+'错题复习</h3><p>每轮最多 5 题。常错题、久没练的题会优先出现，并尽量穿插不同知识点。第一遍不用提示就答对，可从错题本移出。复习结束后还能选同类练习。</p><h3>'+icon('pad')+'游戏乐园</h3><p>跳上浮岛采果子、调角度发射火苗、旋转积木铺桥、为像素画补全另一半。每项有三种挑战，过一关就能结识一位新伙伴。到伙伴屋选择同行的伙伴。乐园的 12 颗星单独记录。</p><h3>'+icon('chest')+'数字迷宫</h3><p>点击首页的宝箱，或在满星通关后进入迷宫。星兔每步只能向右或向下跳一格，凑出目标能量就能解锁新围巾。点“指路”会退到推荐路线再亮出下一步。</p><h3>'+icon('board')+'亲子共学</h3><p>一起选个知识点，点图动手试一试。先猜结果，再动手验证。想举一反三，就点“一起练”。画笔可以圈出重点，点“停笔”后再答题。这里的练习不计入个人星星和错题。</p><h3>存档与教材</h3><p>按人教版四年级常见内容设计，上册兼顾 2026 秋调整，另收旧版专题，下册以常见十单元版为主，增设旅游计划。两位数除法放在上册补充专题。题目为原创。'+(stored?'进度只保存在本机当前浏览器，清理数据、移动文件或换浏览器可能丢失。':'当前浏览器无法保存进度，请在普通浏览窗口使用。')+'</p></div>')
+}
+function resume(){tone();let s=skills[save.last]||skills[0];if(score(s.id)===3)s=skills.slice(s.id+1).find(t=>score(t.id)<3)||skills.find(t=>score(t.id)<3)||s;start(s.id)}
+function tabs(act,b){return '<div class="row wrap">'+btn('四年级上册',act+'(0)',b?'small':'small gold')+btn('四年级下册',act+'(1)',b?'small gold':'small')+'</div>'}
+function mapView(b=book){
+ book=save.book=b;persist()
+ let list=bookUnits(),next=list.find(u=>count(u)<u.list.length*3)
+ panel('关卡地图',tabs('mapView',b)+'<div class="row spread pad"><span class="sub">任选一站，收集星星</span><span>'+icon('star',23)+' '+list.reduce((a,u)=>a+count(u),0)+' / '+list.reduce((a,u)=>a+u.list.length*3,0)+'</span></div><div class="cols">'+list.map((u,i)=>{
+ let n=count(u),m=u.list.length*3
+ return btn('<b>'+(n===m?icon('cup',25):String(i+1).padStart(2,'0'))+'</b><span>'+u.name+'<small>'+u.title+(u.id>=6&&u.id<=8?' · 补充专题':'')+'</small></span><small>'+icon('star',16)+' '+n+'/'+m+'</small>','unitView('+u.id+')','tile '+(n===m?'done':u===next?'current':''))}).join('')+'</div><div class="row wrap space">'+btn(icon('chest',31)+' 本册总复习 · 6 题','mix(false)','blue')+'</div>','home()',btn('勋章册','album()'))
+}
+function unitView(id){
+ let u=units[id];book=+(id>=split);let next=u.list.find(s=>score(s.id)<3)
+ panel(u.name,'<div class="row spread pad"><div class="island">'+icon('bunny')+'<div>'+u.title+'<p class="sub">每关 3 题，自由挑战</p></div></div><span>'+icon('star',23)+' '+count(u)+' / '+u.list.length*3+'</span></div><div class="tiles">'+u.list.map((s,i)=>btn('<b>'+(i+1)+'</b><span>'+s.name+'</span><div>'+stars(score(s.id))+'</div>','start('+s.id+')','tile '+(score(s.id)===3?'done':s===next?'current':''))).join('')+'</div><div class="row wrap space">'+btn('单元混合挑战','mix(false,'+id+')','blue')+'</div>','mapView()')
+}
+function album(){
+ let n=units.filter(u=>count(u)===u.list.length*3).length
+ panel('勋章册','<div class="row wrap pad">'+icon('cup',40)+'已点亮 '+n+' / '+units.length+' 枚　'+icon('star')+total()+' / '+skills.length*3+'</div><p class="center sub pad">每站集齐全部星星，就能点亮勋章。点击勋章前往挑战。</p><div class="cols medals">'+units.map(u=>{let m=u.list.length*3,v=count(u);return '<button class="badge '+(m===v?'owned':'')+'" onclick="unitView('+u.id+')"><span class="'+(v===m?'':'dim')+'">'+icon('cup',49)+'</span>'+u.title+'<p class="sub">'+v+' / '+m+' 星</p></button>'}).join('')+'</div>','home()',btn('围巾柜','wardrobe()'))
+}
+function mistakes(){panel('错题本',save.wrong.length?'<div class="row wrap pad">'+btn(icon('clock',24)+'错题复习','reviewHub()','gold')+'</div><p class="sub pad">这里保留做错或看过答案的原题。独立答对后移出，共 '+save.wrong.length+' 道。</p><div class="course">'+save.wrong.map((e,i)=>'<div><span class="tag">'+skills[e.id].name+'</span><p class="pad">'+e.q.p+'</p>'+btn('再试一次','retry('+i+')','gold')+'</div>').join('')+'</div>':'<div class="center space">'+icon('bunny',95)+'<h2 class="pad">还没有待复习的题</h2><p>去地图选一关，和星兔一起出发吧！</p><div class="space">'+btn('前往地图','mapView()','gold')+'</div></div>','home()',btn('地图','mapView()'))}
+function retry(i){begin([save.wrong[i]],'wrong','mistakes()')}
+function classroom(){choose(book)}
+function choose(b=chosenBook){
+ chosenBook=b
+ panel('亲子共学',tabs('choose',b)+'<div class="row pad wrap"><input type="search" class="search" placeholder="搜索两册知识点" aria-label="搜索两册知识点" oninput="courseList(this.value)">'+btn('本册总复习','mix(true)','blue small')+btn('游戏乐园','park(true)','green small')+'</div><p class="sub">选一个知识点，点图动手试一试。猜猜结果会怎样，再一起说说为什么。</p><div class="course" id="courses"></div>','home()',btn('全屏','full()'))
+ courseList('')
+}
+function courseList(value){
+ let v=value.trim().replace('默比','莫比')
+ $('#courses').innerHTML=units.map(u=>{
+ if(!v&&+(u.id>=split)!==chosenBook)return ''
+ let list=u.list.filter(s=>(s.name+u.name+s.tip).includes(v))
+ return list.length?'<div><h3>'+(u.id>=split?'下册':'上册')+' · '+u.name+'</h3>'+list.map(s=>btn(s.name,'card('+s.id+')')).join('')+'</div>':''
+ }).join('')||'<p class="center pad">没有匹配的课程，请换个关键词。</p>'
+}
+
+// 知识卡插图。图中的数字对应卡片例题。
+const navy='#253760',ocean='#1560ba',rust='#b64319',leaf='#127052',azure='#c9e8ff',honey='#ffe2a0',mint='#b6edcf'
+function txt(x,y,t,s=17,c=navy){return label(x,y,t,s,c)}
+function boxAt(x,y,w,h,fill=azure,stroke='none',rad=5){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rad+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.7"/>'}
+function pin(x,y,c=rust,r=5){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function polygon(pts,c=azure,edge=ocean){return '<polygon points="'+pts+'" fill="'+c+'" stroke="'+edge+'" stroke-linejoin="round" stroke-width="2.5"/>'}
+function repeatN(n,f){return Array.from({length:n},(_,i)=>f(i)).join('')}
+function arrow(x,y,X,Y,c=ocean){
+ let a=Math.atan2(Y-y,X-x)
+ return line(x,y,X,Y,c)+[-.54,.54].map(d=>line(X,Y,X-9*Math.cos(a+d),Y-9*Math.sin(a+d),c)).join('')
+}
+function chip(x,y,w,s,c=azure,size=18){return boxAt(x,y,w,35,c)+txt(x+w/2,y+24,s,size)}
+function pic(s,h=200,w=380){return svg(s,w,h)}
+function tabPic(rows,accent=-1){
+ return '<div class="figureTable"><table>'+rows.map((r,i)=>'<tr class="'+(i===accent?'hotRow':'')+'">'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table></div>'
+}
+function scaleGrid(m,n,sz,x,y,val=()=>null){
+ return repeatN(n,j=>repeatN(m,i=>boxAt(x+i*sz,y+j*sz,sz,sz,val(i,j)||'#fff','#a5c5d8',0)))
+}
+function mathPath(a,b,c,p,q){
+ return pic(chip(21,8,338,a,azure,20)+arrow(190,46,190,79)+txt(259,68,p,15,ocean)+chip(21,83,338,b,honey,20)+arrow(190,121,190,154)+txt(259,143,q,15,leaf)+chip(21,158,338,c,mint,20))
+}
+function sumParts(top,parts,sub,weights){
+ let x=22
+ let middle=parts.map((t,i)=>{
+ let w=336*(weights?weights[i]:1/parts.length),s=chip(x,82,w-2,t,i%2?honey:azure,parts.length>4?15:17);x+=w;return s
+ }).join('')
+ return pic(txt(190,35,top,20)+line(22,63,22,52)+line(22,52,356,52)+line(356,52,356,63)+middle+txt(190,159,sub,18,leaf),180)
+}
+function levels(a,b,captions){
+ let col=a.split(''),second=b?.split(''),n=col.length,w=340/n,firstDiff=col.findIndex((d,j)=>second&&d!==second[j])
+ return pic(repeatN(n,i=>{
+ let x=20+i*w,h=i===firstDiff
+ return txt(x+w/2,34,captions[i],14)+chip(x,49,w-3,col[i],h?honey:azure,25)+(second?chip(x,93,w-3,second[i],h?mint:azure,25):'')
+ }),second?152:109)
+}
+function groups(a,b,c,meaning){
+ return pic([a,b,c].map((t,i)=>{let x=8+i*123;return txt(x+58,43,['亿级','万级','个级'][i],18)+chip(x,59,116,t,[mint,honey,azure][i],22)}).join('')+txt(189,143,meaning,17,leaf),171)
+}
+function stackMath(rows,notes,bar){
+ let n=rows.length
+ return pic(rows.map((s,i)=>{
+ let y=30+i*37
+ return (i===n-1?boxAt(19,y-26,175,33,mint):'')+(bar.includes(i)?line(17,y-29,195,y-29,navy):'')+[...s].map((d,k)=>txt(177-(s.length-1-k)*21,y,d,23,i===n-1?leaf:navy)).join('')+txt(283,y,notes[i],15,i===n-1?leaf:rust)
+ }).join(''),n*37+7)
+}
+function corner(x,y){return line(x,y-14,x+14,y-14,rust)+line(x+14,y-14,x+14,y,rust)}
+function axesGrid(){return scaleGrid(10,5,31,35,19)}
+function roadGrid(i){
+ let z=axesGrid()
+ if(i===25)z+=line(35,143,345,143)+pin(97,50)+line(97,50,221,50,rust)+pin(221,50)+txt(159,40,'4 格')
+ if(i===33)z+=arrow(97,143,221,143,ocean)+arrow(221,143,221,81,rust)+pin(97,143)+txt(159,130,'向东 4 格')+txt(278,117,'向北 2 格',16,rust)+txt(221,67,'宝藏',18,leaf)
+ if(i===71)z+=line(190,6,190,186,navy,'stroke-dasharray="6 4"')+line(97,112,283,112,leaf)+pin(97,112,rust,7)+pin(283,112,ocean,7)+txt(142,98,'3 格')+txt(238,98,'3 格')
+ if(i===72)z+=polygon('66,143 97,50 159,143')+polygon('190,143 221,50 283,143',honey,rust)+arrow(102,50,216,50,leaf)+txt(158,39,'向右 4 格',16,leaf)
+ return pic(z,192)
+}
+function barLesson(i){let pair=[32,75].includes(i),d=i===31?5:i===75?1:2
+ let s=chart(i===31?[15,25,15]:pair?[6*d,2*d,4*d]:[8,12,6],pair?[3*d,5*d,7*d]:null,d,i===75)
+ return s+'<div class="legend">'+(pair?'<i></i>昨天　<i class="orange"></i>今天　单位为只':i===31?'每格 5 枚贝壳':'每格 2 只蝴蝶')+'</div>'}
+function lessonPic(i){
+ switch(i){
+ case 0:return pic(['百','十','万','千','百','十','个'].map((v,j)=>{let x=18+49*j;return txt(x+22,78,j<2?v+'万':v,16)+chip(x,91,45,'3050608'[j],j===2?honey:j<3?mint:azure,24)}).join('')+chip(18,11,143,'万级',mint)+chip(165,11,192,'个级')+arrow(138,161,138,132,rust)+txt(190,184,'5 个万',18,rust))
+ case 1:return groups('2','0001','0008','二亿零一万零八')
+ case 2:return groups('3','0005','0006','三亿零五万零六')
+ case 3:return levels('356820','356280',['十万','万','千','百','十','个'])
+ case 4:return pic(chip(32,28,149,'4200',mint,26)+chip(185,28,149,'0000',honey,26)+arrow(258,70,258,116,rust)+chip(32,121,149,'4200',mint,26)+chip(185,121,149,'万',honey,26),184)
+ case 5:return pic(line(35,99,345,99)+repeatN(11,j=>line(35+j*31,99,35+j*31,j%5===0?79:90))+pin(221,99,rust,7)+arrow(221,68,221,44,rust)+txt(221,30,'386000',19,rust)+txt(42,130,'38 万')+txt(190,130,'385000',15)+txt(338,130,'39 万')+txt(190,172,'过了中点，更靠近 39 万',17,leaf))
+ case 6:return mathPath('9999 ＋ 1','9 千 ＋ 9 百 ＋ 9 十 ＋ 10','1 万 ＝ 10000','个位满十','连续进位')
+ case 7:return pic(boxAt(58,7,120,185,'#f9ecd3','#805333')+line(118,14,118,186,'#875638')+boxAt(58,50,120,8,'#754633')+[37,70,89,108,151].map((y,j)=>boxAt(85,y-8,66,16,j===4?'#d6ceba':j===0?honey:azure,'#6a452d',9)).join('')+txt(265,42,'上珠  1 × 5',18,rust)+txt(264,95,'下珠  3 × 1',18,ocean)+txt(267,155,'离梁，不计数',16)+arrow(196,150,155,150))
+ case 8:return mathPath('1 亿张纸','100 万组，每组厚 1 厘米','100 万厘米 ＝ 1 万米','每组 100 张','厘米换米')
+ case 9:return pic([0,1,2].map(j=>{let y=38+j*60;return txt(58,y+6,['线段','射线','直线'][j])+line(116,y,325,y,ocean)+(j<2?pin(116,y):arrow(131,y,106,y))+(j===0?pin(325,y):arrow(311,y,336,y))}).join(''))
+ case 10:case 11:case 12:return angle(i===11?70:120,i!==10)
+ case 13:return pic(line(35,154,345,154)+line(190,154,241,45,rust)+
+ '<path d="M247 154 A57 57 0 0 0 214 102" fill="none" stroke="#b64319" stroke-width="3"/>'+txt(276,122,'65°',21,rust)+txt(129,105,'115°',22,ocean)+txt(190,188,'平角 180°'))
+ case 14:return mathPath('230 × 20','23 × 2 ＝ 46','46 × 100 ＝ 4600','先算 23 × 2','再乘两个十')
+ case 15:return stackMath(['146','× 26','876','2920','3796'],['第一个乘数','拆成 20 和 6','146 × 6','146 × 20','两行相加'],[2,4])
+ case 16:return stackMath(['206','× 12','412','2060','2472'],['每车 206 块','12 辆车','2 辆车','10 辆车','合计块数'],[2,4])
+ case 17:return pic(chip(32,19,88,'25')+txt(145,43,'× 6 ＝')+chip(208,19,135,'150',mint)+arrow(76,59,76,120)+arrow(275,59,275,120)+txt(110,96,'× 2',17,rust)+txt(312,96,'× 2',17,rust)+chip(32,126,88,'50')+txt(145,150,'× 6 ＝')+chip(208,126,135,'300',mint),180)
+ case 18:return pic(txt(49,57,'松鼠')+txt(49,120,'小兔')+chip(88,34,210,'和小兔一样多')+chip(298,34,55,'17',honey)+chip(88,97,210,'？')+txt(220,24,'共 82 颗')+line(298,72,298,145,rust,'stroke-dasharray="4 4"'),170)
+ case 19:return sumParts('24 个橘子',['8 个','8 个','8 个'],'1 份梨有 8 个')
+ case 20:return sumParts('48 元',['12 元','12 元','12 元','12 元'],'每一段代表 1 本')
+ case 21:return sumParts('3 小时共走多少千米？',['24 千米','24 千米','24 千米'],'每一段代表 1 小时')
+ case 22:return sumParts('96 袋',['？','？','？','？'],'每一段代表 1 分钟')
+ case 23:return pic(line(20,66,114,66,ocean)+line(20,116,114,116,rust)+line(140,94,240,94,ocean)+line(190,42,190,141,rust)+corner(190,94)+line(266,94,360,94,ocean)+line(270,58,356,130,rust)+txt(67,177,'平行')+txt(190,177,'垂直')+txt(313,177,'斜交'))
+ case 24:return pic(line(18,152,362,152)+line(190,42,60,152,ocean)+line(190,42,309,152,ocean)+line(190,42,190,152,rust)+corner(190,152)+pin(190,42)+txt(190,28,'小屋')+txt(316,181,'公路')+txt(164,111,'最短',16,rust))
+ case 25:case 33:case 71:case 72:return roadGrid(i)
+ case 26:return pic(polygon('35,151 247,151 334,37 122,37')+line(122,37,122,151,rust,'stroke-dasharray="6 3"')+txt(145,106,'高',20,rust)+txt(148,181,'底')+corner(122,151))
+ case 27:return pic(polygon('64,154 324,154 251,38 64,38')+txt(161,26,'上底')+txt(181,181,'下底')+txt(36,106,'腰')+txt(309,90,'腰')+corner(64,154)+line(64,52,78,52,rust)+line(78,52,78,38,rust))
+ case 28:return pic(boxAt(49,41,282,77,azure,ocean)+line(53,80,328,80,ocean,'stroke-dasharray="7 6"')+['A','B','C','D'].map((v,j)=>txt(j<2?33:346,j%2?123:47,v,18,j===0||j===3?rust:leaf)).join('')+txt(191,24,'右端扭转半圈')+txt(191,165,'A 接 D，B 接 C',20,leaf),187)
+ case 29:return tabPic([['每格人数','8 格能表示','能画 38 人吗'],['2','16 人','不能'],['5','40 人','能，接近满格'],['10','80 人','能，空得多']],2)
+ case 30:case 31:case 32:case 75:return barLesson(i)
+ case 34:return pic(repeatN(8,j=>{let a=j*Math.PI/4,x=Math.sin(a),y=-Math.cos(a);return arrow(190,111,190+72*x,111+72*y,j===2?rust:ocean)+txt(190+96*x,117+96*y,['北','东北','东','东南','南','西南','西','西北'][j],16,j===2?rust:navy)})+txt(328,117,'3 点',16,rust),226)
+ case 35:return pic(repeatN(3,k=>boxAt(38+k*100,48,100,100,k%2?mint:azure,navy,0)+txt(88+k*100,103,'1 公顷'))+txt(188,31,'300 米')+txt(188,179,'宽 100 米'))
+ case 36:case 57:return pic(scaleGrid(10,10,17,17,15,(x,y)=>i===36?(x===0&&y===0?honey:mint):(y<2?azure:y===2&&x<3?honey:null))+txt(282,60,i===36?'边长 1 千米':'每格 0.01')+txt(282,101,i===36?'一格 1 公顷':'20 格 ＋ 3 格',16,ocean)+txt(282,147,i===36?'共 100 公顷':'合计 0.23',18,leaf))
+ case 37:return mathPath('2400 ÷ 30','240 ÷ 3','80','同时除以 10','商不变')
+ case 38:return tabPic([['试商','24 × 商','和 196 比'],['9','216','超出 20'],['8','192','还剩 4'],['7','168','还剩 28']],2)
+ case 39:return stackMath(['420','－ 280','140','－ 140','0'],['420 ÷ 28','先分出 10 份','还剩 140','再分出 5 份','一共 15 份'],[2,4])
+ case 40:return pic(repeatN(5,j=>boxAt(9+j*73,38,66,89,j<4?azure:honey,navy)+repeatN(j<4?12:5,k=>pin(26+j*73+k%3*16,56+Math.floor(k/3)*17,j<4?ocean:rust,5))+txt(42+j*73,150,j<4?'12':'5'))+txt(190,182,'4 盒装满，还有 5 枚',18,leaf))
+ case 41:return tabPic([['被除数','除数','商','余数'],['85','4','21','1'],['850','40','21','10']],2)
+ case 42:return pic(txt(190,28,'从接水到泡好茶')+chip(10,48,56,'接水',azure,15)+chip(68,48,245,'烧水 6 分钟',mint)+chip(315,48,55,'泡茶',azure,15)+chip(68,94,122,'洗杯 3 分钟',honey,14)+txt(190,169,'1 ＋ 6 ＋ 1 ＝ 8（分钟）'))
+ case 43:return tabPic([['轮次','锅左侧','锅右侧'],['1','甲正面','乙正面'],['2','甲反面','丙正面'],['3','乙反面','丙反面']],3)
+ case 44:return tabPic([['对方','我方','结果'],['9','4','负'],['7','8','胜'],['5','6','胜']],3)
+ case 45:return sumParts('原来的数 □',['去掉 38','剩下 62'],'38 ＋ 62 ＝ 100',[.38,.62])
+ case 46:return sumParts('84 平均分成 7 份',Array(7).fill('12'),'12 × 7 ＝ 84')
+ case 47:return pic(repeatN(4,i=>boxAt(14+i*90,43,78,75,azure,navy)+txt(53+i*90,89,'0 颗'))+txt(190,165,'0 ÷ 4 ＝ 0',22))
+ case 48:return mathPath('144 ÷ [（19－7）× 2]','144 ÷ [ 12 × 2 ]','144 ÷ 24 ＝ 6','先算小括号','再算中括号')
+ case 49:return tabPic([['大船','小船','座位','费用'],['0','4','16','72 元'],['1','2','14','60 元'],['2','1','16','66 元'],['3','0','18','72 元']],2)
+ case 50:return '<div class="cubePair">'+cubes([[1,2,1],[0,1,1]])+pic([[0,1],[1,1],[2,1],[1,0]].map(([x,y])=>boxAt(20+x*40,28+y*40,40,40,azure,ocean,1)).join('')+txt(80,137,'正面图',17),155,160)+'</div>'
+ case 51:return pic(repeatN(4,j=>repeatN(j===1?3:1,k=>boxAt(91+j*49,120-49*k,49,49,k?honey:azure,navy,1)))+txt(190,193,'底层 4 块，再叠 2 块'))
+ case 52:return mathPath('37 ＋ 46 ＋ 63','（37 ＋ 63）＋ 46','100 ＋ 46 ＝ 146','交换位置','先凑整百')
+ case 53:return sumParts('原有 500',['剩下 400','100'],'拿走 36 ＋ 64 ＝ 100',[.8,.2])
+ case 54:return mathPath('25 × 7 × 4','（25 × 4）× 7','100 × 7 ＝ 700','交换位置','先凑整百')
+ case 55:return pic(scaleGrid(13,6,22,55,42,x=>x<10?azure:honey)+txt(165,28,'10 列')+txt(308,28,'3 列')+txt(28,112,'6 行')+line(275,40,275,176,rust)+txt(165,197,'60 格',16,ocean)+txt(309,197,'18 格',16,rust),210)
+ case 56:return mathPath('800 ÷ 25 ÷ 4','800 ÷（25 × 4）','800 ÷ 100 ＝ 8','合并组数','共 100 人')
+ case 58:return levels('3.025',null,['个位','','十分位','百分位','千分位'])
+ case 59:return levels('3.80','3.82',['个位','','十分位','百分位'])
+ case 60:return mathPath('0.36','3.6','36','× 10','× 10')
+ case 61:return tabPic([['千克','克','合计'],['2','35','2.035 千克'],['2','350','2.350 千克']],1)
+ case 62:return mathPath('9.996','9.99 ＋ 0.01','10.00','千分位是 6','连续进位')
+ case 63:return pic(polygon('38,157 138,35 337,157',azure)+line(138,35,138,157,rust,'stroke-dasharray="6 4"')+corner(138,157)+txt(138,24,'A')+txt(38,181,'B')+txt(337,181,'C')+txt(138,181,'H')+txt(161,113,'高',16,rust))
+ case 64:return pic(line(51,60,171,60,ocean)+line(171,60,331,60,rust)+line(51,136,331,136,leaf)+pin(51,60,navy)+pin(171,60,navy)+pin(331,60,navy)+txt(111,43,'3 厘米')+txt(251,43,'4 厘米')+txt(191,167,'7 厘米')+txt(191,105,'只能排成一条直线',16,rust))
+ case 65:return pic(polygon('118,20 118,170 268,170',honey)+corner(118,170)+txt(139,77,'45°',15)+txt(207,158,'45°',15)+line(112,94,124,94,rust)+line(193,164,193,176,rust))
+ case 66:return pic(polygon('35,160 93,28 302,28',mint,leaf)+polygon('35,160 302,28 347,160',honey,rust)+line(35,160,302,28,navy)+txt(130,83,'180°',18)+txt(250,121,'180°',18)+txt(190,193,'180° ＋ 180° ＝ 360°'))
+ case 67:return stackMath(['3.68','＋ 2.70','6.38'],['十分位要进 1','补 0 对齐','和'],[2])
+ case 68:return stackMath(['7.20','－ 3.46','3.74'],['补 0 对齐','两次退位','差'],[2])
+ case 69:return mathPath('6.4 ＋ 2.68 ＋ 7.32','6.4 ＋（2.68 ＋ 7.32）','6.4 ＋ 10 ＝ 16.4','先找好朋友','凑成 10')
+ case 70:return pic(boxAt(109,19,162,162,azure,ocean,0)+[[190,6,190,194],[92,100,288,100],[101,11,279,189],[101,189,279,11]].map(a=>line(...a,rust,'stroke-dasharray="6 4"')).join(''))
+ case 73:return pic(polygon('54,20 334,20 334,77 299,77 299,112 334,112 334,160 54,160',azure)+boxAt(19,77,35,35,honey,rust,0)+boxAt(299,77,35,35,'none',rust,0)+arrow(61,94,292,94,rust)+txt(195,187,'8 米')+txt(354,65,'4 米',13)+txt(187,82,'平移',15,rust))
+ case 74:return pic([6,10,8,8].map((n,j)=>{
+ let x=[44,105,250,311][j];return repeatN(n,k=>pin(x+k%2*21,140-22*Math.floor(k/2),j===1&&k>=8||j===2&&k>=6?rust:ocean,8))+txt(x+10,178,n+' 个',16)
+ }).join('')+arrow(151,105,219,105)+txt(186,84,'移动 2 个',16,rust)+txt(85,26,'原来')+txt(290,26,'移完后'))
+ case 76:return tabPic([['小组','人数','人均','总数'],['甲组','4 人','8 下','32 下'],['乙组','2 人','11 下','22 下'],['合并','6 人','9 下','54 下']],3)
+ case 77:return tabPic([['餐单','能量','油脂','判断'],['甲','30','12','合格'],['乙','35','13','油脂多'],['丙','29','10','能量少']],1)
+ case 78:return animals(6,2)
+ case 79:return tabPic([['假设','两轮车','三轮车','轮数'],['全是两轮','10 辆','0 辆','20 个'],['换 1 辆','9 辆','1 辆','21 个'],['换 4 辆','6 辆','4 辆','24 个']],3)
+ case 80:return pic(line(36,101,342,101)+[36,216,342].map((x,j)=>pin(x,101,j===1?rust:ocean,6)+txt(x,136,['08:10','09:00','09:35'][j])).join('')+chip(40,46,172,'50 分钟')+chip(219,46,120,'35 分钟',honey)+txt(190,179,'合计 85 分钟',18,leaf))
+ case 81:return tabPic([['方案','计算过程','花费'],['按年龄','40 × 2＋20 × 8','240 元'],['团体票','26 × 10','260 元']],1)
+ default:throw Error('缺少图示 '+i)
+ }}
+function animals(n,b){
+ const rows=[0,b]
+ return '<div class="herd">'+rows.map((r,j)=>'<div><strong>'+(j?'换成 '+r+' 只兔':'假设全是鸡')+'</strong><div class="critters">'+repeatN(n,k=>icon(k<n-r?'bird':'bunny',Math.min(34,Math.floor(285/n))))+'</div><b>'+(n-r)+' × 2'+(r?' ＋ '+r+' × 4':'')+' ＝ '+(2*n+2*r)+' 条腿</b></div>').join('')+'</div>'
+}
+const knowledge=`0|数位是数字所在的位置，计数单位表示这一位上的一个“1”有多大。从右往左，每四位分成一级。|3050608 中的 5 表示多少？|从个位向左分级，写成 305 丨 0608。|右边四位是个级。5 在万级最右边，是万位。|5 个一万就是 50000。|“万位”说的是位置，“万”说的是计数单位。
+1|读大数可以分级来读。先读最高一级，读完每一级添上相应的“亿”或“万”，个级不加级名。|200010008 怎么读？|分成 2 丨 0001 丨 0008，依次看亿级、万级、个级。|亿级读“二亿”。万级前面有空位，接着读“零一万”。|个级读“零八”。连起来是“二亿零一万零八”。|同一级开头或中间连续几个 0 只读一个“零”，每级末尾的 0 不读。
+2|听到“亿”和“万”，就能找到分级的位置。最高级按实际位数写，后面每级都要占满四位。|“三亿零五万零六”怎么写？|“三亿”写在亿级，写 3。|“五万”写进万级最右格，左边补 0，得到 0005。|个级写 0006，合起来是 300050006。|没有读出某一级时，这一级仍要写足四个 0。
+3|比较自然数，先数位数。位数一样，就从最高位往右找第一对不同的数字。|356820 和 356280，哪个大？|两个数都是六位数，最高位相同。|从左往右看，前三位都是 356，百位分别是 8 和 2。|8 大于 2，所以 356820 ＞ 356280。|高位已分出大小，后面的数字就不能改变结果。
+4|改写整万数、整亿数就是换一个计数单位。数量保持不变，改写前后用等号连接。|42000000 可以写成多少万？|从右边数出四个 0，分成 4200 丨 0000。|每个万是 10000，这里有 4200 个万。|42000000＝4200 万。给 4200 补回四个 0 就能验算。|只去掉与新单位相应的 0。写成 42 万就少了两个 0。
+5|求近似数是在找更接近的整万或整亿。看保留位右边第一位，0～4 舍去，5～9 进一。|386000 约是多少万？|它在 38 万和 39 万之间，中点是 385000。|保留到万位，看千位。千位是 6，要向万位进 1。|386000 ≈ 39 万，原数离 39 万更近。|求近似数用“≈”。把整万数准确地换单位才用“＝”。
+6|自然数从 0 开始，后一个比前一个多 1。每一位满十，就向左边相邻的一位进 1。|9999 再添 1 会发生什么？|个位 9 加 1 满十，变成 0，向十位进 1。|十位、百位、千位也依次满十，都向前进 1。|万位上出现 1，所以 9999＋1＝10000。|相邻两个自然数相差 1，相邻两个计数单位的进率是 10。
+7|算盘每一档对应一个数位。靠梁的上珠一颗算 5，下珠一颗算 1。用计算器前可以按 AC 清零。|个位有一颗上珠和三颗下珠靠梁，表示几？|先定好个位这一档，只数靠梁的珠。|上珠算 5，三颗下珠合起来算 3。|5＋3＝8。若同样的珠拨在十位，就表示 80。|上珠和下珠的值不同，不能只数珠子的总颗数。
+8|遇到特别大的数量，可以先测出一小组的大小，再算有多少组，最后换成便于想象的单位。|100 张纸厚 1 厘米，1 亿张有多高？|每 100 张一组。1 亿除以 100，得到 100 万组。|一组厚 1 厘米，100 万组就厚 100 万厘米。|100 厘米是 1 米，换算得 10000 米，也就是 10 千米。|先分清测的是一张纸还是一组纸，再决定乘几。
+9|线段两端固定，射线从一个端点向一方无限延伸，直线向两方无限延伸。两条有公共端点的射线可以组成角。|为什么只能量出线段的长度？|看端点。线段有两个端点，起点和终点都确定。|射线只有一个端点，直线没有端点，都可以一直延伸。|所以可以用尺量出线段的长度，不能量出整条射线或直线的长度。|纸上能画出的只是直线或射线的一部分。箭头表示延伸方向。
+10|角的大小看一条边绕顶点转了多少。直角为 90°，平角为 180°，周角为 360°。|把一条边从 0° 转到 120°，得到什么角？|先和直角比，120° 大于 90°。|再和平角比，120° 小于 180°。|介于直角和平角之间，所以是钝角。小于直角的角是锐角。|边画得长短不影响角的大小。90° 和 180° 都不是钝角。
+11|量角时，量角器的中心对顶点，零刻度线对准一条边。看清起始的 0，再沿同一圈读刻度。|图中红色边对着多少度？|蓝边朝右，从右边的 0° 读起。|先估一估，红边还没转到直角，读数应小于 90°。|从 60° 再数两小格，每格 5°，得到 70°。|同一刻度可能标着两个数。读成 110° 就和估计的锐角矛盾了。
+12|画角需要一个顶点和两条边。先画一条射线作起始边，再按指定度数找出第二条边的方向。|怎样画一个 120° 的角？|画一条向右的射线，把量角器中心对准端点。|从右侧 0° 出发，在 120° 刻度处点一个点。|从端点经过这个点画射线。检查它比直角大、比平角小。|第二条边也要从顶点出发。只连接刻度点和第一条边的末端会画错。
+13|几个紧挨着、没有重叠的角，可以合成一个大角。先认出整个角，再用总度数减去已知部分。|一个平角被分成两部分，其中一角是 65°，另一角是多少度？|两条外边在同一条直线上，方向相反，合成 180°。|从 180° 中去掉已知的 65°，还剩 115°。|把两部分加回来，65°＋115°＝180°。|只有两条外边组成平角时，才可以用 180° 去减。
+14|口算整十数乘法，可以先算有几个十。估算时把数看成接近的整十或整百数，判断结果大约在哪个范围。|230 × 20 怎样口算？|230 是 23 个十，20 是 2 个十。|23 × 2＝46，十乘十得到一百。|46 个百是 4600。所以 230 × 20＝4600。|口算得到的是准确值。若把 229 看成 230 来算，就要说“大约”。
+15|乘一个两位数，可以拆成两次乘法。个位表示几个一，十位表示几个十，每一行部分积都要放对数位。|146 × 26 怎么列竖式？|先算 146 × 6＝876。个位 6 × 6＝36，写 6，向十位进 3。|十位的 2 代表 20。146 × 20＝2920，第二行从十位写起。|把两次的积相加，876＋2920＝3796。|146 × 2＝292，这里的 2 表示两个十，所以要写出 292 个十，也就是 2920。
+16|乘数中间的 0 用来占位，末尾的 0 可以利用整十、整百的关系处理。|一辆车装 206 块矿石，12 辆共装多少块？|206 中的 0 在十位，206＝200＋6。|先算 2 辆装 412 块，再算 10 辆装 2060 块。|412＋2060＝2472，一共装 2472 块。|去掉中间的 0 会把 206 写成 26。检查时可以估一估，12 辆应超过 2400 块。
+17|一个乘数不变，另一个乘数扩大到原来的几倍，积也扩大到原来的几倍。缩小时同理。|已知 25 × 6＝150，50 × 6 等于多少？|每组从 25 变成 50，是原来的 2 倍。|组数还是 6，合起来的数量也翻倍。|150 × 2＝300，所以 50 × 6＝300。|如果两个乘数都变了，要分别看它们怎样变化。
+18|加法能把两部分合成总数，也能表示原有的量增加了多少。比较时，较大数由较小数和相差数合成。|松鼠有 82 颗松果，比小兔多 17 颗。小兔有几颗？|先找谁多。松鼠的长条比小兔的多出一段。|82 里面包含小兔的数量和多出的 17 颗。|去掉多出的部分，82－17＝65（颗）。|读到“多”先想谁多。求较小数时要做减法。
+19|几份同样多，可以用乘法求总数。把一个量当作一份，另一个量里有几个这样的一份，就是它的几倍。|橘子有 24 个，梨有 8 个。橘子是梨的几倍？|把 8 个梨看作一份。|24 里面有几个 8？用 24 ÷ 8 来算。|24 ÷ 8＝3，橘子数量是梨的 3 倍。|24－8 求的是多几个。“几倍”问的是有几份，倍数后面不写“个”。
+20|单价是每件商品的价钱，数量是买了几件，总价是合起来花的钱。同价商品的单价乘数量就是总价。|每本笔记本 12 元，48 元能买几本？|每一段 12 元，代表买 1 本。整条 48 元是总价。|求总价里有几个 12 元，列式 48 ÷ 12。|能买 4 本。验算 12 × 4＝48（元）。|找准题目问的是钱还是件数，再给结果加单位。
+21|速度表示单位时间内走的路程。速度不变时，速度 × 时间＝路程。|船每小时行 24 千米，3 小时行多少千米？|把 3 小时等分成 3 段，每段 1 小时。|每段行 24 千米，3 段共行 24＋24＋24。|24 × 3＝72（千米）。用 72 ÷ 3 可以查回速度。|速度用千米/时，时间就要用小时。遇到分钟先换单位。
+22|工作效率是单位时间完成的工作量。按相同效率工作，效率 × 时间＝工作总量。|机器 4 分钟装了 96 袋，平均每分钟装几袋？|总数是 96 袋，工作时间是 4 分钟。|求平均每分钟的数量，把 96 平均分成 4 份。|96 ÷ 4＝24，平均每分钟装 24 袋。|总量和每分钟完成的量不同。把每分钟的量乘分钟数，应能得到总量。
+23|在同一平面内，向两边延伸也不相交的两条直线互相平行。相交成直角的两条直线互相垂直。|图中哪一组直线互相垂直？|先看左边，两条线方向相同，一直保持相同距离。|中间两条线相交，可以用三角尺的直角去比。|中间一组形成直角，所以互相垂直。右边一组只是斜着相交。|只看见两条线相交还不够，要检查有没有直角。
+24|从直线外一点向直线连线，可以画出许多条线段。垂直的那条最短，它的长度就是点到直线的距离。|从小屋到直路，走哪条线最近？|把小屋看成一个点，公路看成一条直线。|让三角尺的一条直角边贴着公路，平移到另一条直角边经过小屋。|沿这条边画出垂线段。图中红色的路最短。|距离是这条垂线段的长度。斜着走也能到达，但路更长。
+25|平行线方向相同。在方格纸上画平行线，可以让两条线始终相隔同样多的格子。|过红点画一条与蓝线平行、长 4 格的线段。|蓝线是水平的，所以新线段也要水平。|从红点出发，向右数 4 个格子的宽度，标出终点。|连接两点。检查新线段两端到蓝线的距离是否相同。|从第一个点走到第五个点才走了 4 格。别把起点当成第一格。
+26|两组对边分别平行的四边形叫平行四边形。选一条边作底，两条平行边之间的垂直距离就是对应的高。|图中哪条线段是底边对应的高？|先认蓝色的底，找到和它平行的对边。|从对边上的一点向底作垂线，看红色线段与底相交的地方。|直角标记说明它与底垂直，这段红线就是高。|斜边连接了两条平行线，却不一定垂直。换底后要重新找对应的高。
+27|只有一组对边平行的四边形叫梯形。平行的两边叫底，另外两边叫腰。两腰相等的是等腰梯形。|直角梯形为什么有两个直角？|图中上下两底互相平行。|左腰与下底垂直，它也与平行的上底垂直。|所以左腰的两个端点处各有一个直角。|有两组对边平行的是平行四边形，不属于这里说的梯形。
+28|把纸条的一端扭转半圈再粘合，就做成了莫比乌斯带。沿着纸带走，可以发现它只有一个连续的面和一条边。|为什么沿中线画笔迹会走到原来的背面？|先给纸条两端的四个角标上 A、B、C、D。|把右端扭转 180°，让 A 与 D、B 与 C 对齐并粘住。|笔尖不离开纸面，沿中线一直画。经过接缝就能走到原来的背面，再回到起点。|换一条不扭转的纸带试试。普通纸环的内外两个面不能这样连通。
+29|收集数据时，每个对象只记录一次。用“正”字计数，每满五笔就是一组，再把各组人数画进统计图。|最多有 38 人，图纸有 8 格。每格表示几人合适？|先看最大数 38。每格 2 人，8 格只能表示 16 人。|每格 5 人，8 格能表示 40 人，装得下 38 人。|每格 10 人也能画下，但只用不到一半的空间。这里选每格 5 人。|同一条数轴上，相邻两个刻度的差必须相同。
+30|直条的长短表示数量。先看项目和单位，再看每格表示多少。求相差多少用减法，求总数用加法。|湖边的蝴蝶比松林多几只？|纵轴从 0 开始，每格表示 2 只。|湖边的直条有 6 格，是 12 只。松林的直条有 4 格，是 8 只。|12－8＝4（只）。也可以看出相差 2 格，正好是 4 只。|相差几格和相差几只可能不同，别漏乘每格表示的数量。
+31|画条形统计图，先确定每格表示多少，再从 0 开始画直条。各条一样宽，间隔也要一致。|山谷有 15 枚贝壳，每格代表 5 枚，直条画几格？|先圈出数据 15 枚和每格 5 枚。|15 ÷ 5＝3，从 0 往上数 3 格。|检查直条顶端是否与刻度 15 对齐。|刻度 0 是起点。第一格从 0 到 5，不能把 0 也算一格。
+32|复式条形统计图把两组数据画在一起。看图例辨认颜色，选中要比较的地点，再读两根直条。|湖边今天比昨天多了几只鸟？|图例中蓝色代表昨天，橙色代表今天。|只看湖边这一组。蓝条表示 4 只，橙条表示 10 只。|10－4＝6（只），今天多了 6 只。|先读清楚要比较的时间和地点，避免把相邻地点的直条放在一起减。
+33|描述路线要交代从哪里出发、朝什么方向、走多远。每走完一段，终点就变成下一段的起点。|从红点向东 4 格，再向北 2 格，宝藏在哪里？|看指北方向。图上向右是东，向上是北。|先水平向右走 4 格，在拐弯处做记号。|从记号向上走 2 格，到达宝藏。按原路返回应先向南再向西。|第二段要从拐弯处出发。地图上的北方不随人的转身而改变。
+34|东和北之间是东北，南和西之间是西南。用钟面指方向时，先把正前方定为 12 点钟方向。|面向北时，3 点钟方向在哪里？|把钟面上的 12 对着北，6 就朝南。|从 12 顺时针转到 3，正好转了一个直角。|这时指向右边，也就是东。|人转身后钟面也要跟着转。面向南时，3 点钟方向就变成西。
+35|公顷用于表示比较大的土地面积。边长 100 米的正方形，面积正好是 1 公顷。|一块地长 300 米、宽 100 米，有几公顷？|沿长边每隔 100 米画一道线。|得到 3 个边长 100 米的正方形，每个都是 1 公顷。|所以合计 3 公顷。也可以算 300 × 100＝30000（平方米）。|米量长度，公顷量面积。100 米本身不能换成公顷。
+36|边长 1 千米的正方形面积是 1 平方千米。沿着长和宽分别量，可以看出里面有多少个 1 公顷。|为什么 1 平方千米＝100 公顷？|1 千米是 1000 米，一边能放 10 段 100 米。|一行有 10 个小正方形，一共有 10 行。|10 × 10＝100，每个小正方形是 1 公顷，所以合计 100 公顷。|长度看一条边，面积看行数和列数。不能只换算一次。
+37|被除数和除数同时除以相同的非零数，商不变。做估算时，可以选容易口算、又接近原数的数。|2400 ÷ 30 可以怎样口算？|把 2400 和 30 同时除以 10，得到 240 和 3。|240 ÷ 3＝80，所以原式的商也是 80。|用乘法检查，30 × 80＝2400。|只能同时去掉相同个数的末尾 0。只改一个数，商就可能变了。
+38|试商是在找最多能分出几份。用除数乘试出的商，再看剩余的数还够不够分一份。|196 ÷ 24，试商 9 合适吗？|24 × 9＝216，比 196 大，说明 9 太大。|把商调小到 8。24 × 8＝192，还剩 4。|4 比 24 小，不能再分。商是 8，余数是 4。|如果余数和除数一样大，说明还能分一份，商要再加 1。
+39|除数是两位数时，从被除数的高位开始看。前两位够除，第一位商就写在十位上。|420 ÷ 28 的商是多少？|先看 42 个十。42 ÷ 28 商 1 个十，余 14 个十。|把个位 0 落下，得到 140 个一。140 ÷ 28＝5。|1 个十和 5 个一合成 15。验算 28 × 15＝420。|前两位不够除，才看前三位。除到某一位不够商 1 时要用 0 占位。
+40|有余数的除法能告诉我们装满的份数和剩下的数量。是否多用一个容器，要看题目要求。|53 枚齿轮，每盒装 12 枚，全部装走要几盒？|12 × 4＝48，可以先装满 4 盒。|53－48＝5，还剩 5 枚，不够装满一盒。|剩下的也要带走，得再用一盒，共 5 盒。|问“装满几盒”答 4 盒，问“全部装走”答 5 盒。
+41|被除数和除数同时扩大相同倍数，能分成的完整份数不变，每份和余下的量都会跟着扩大。|85 ÷ 4＝21 余 1，850 ÷ 40 余几？|原来的关系是 85＝4 × 21＋1。|把等式两边都乘 10，得到 850＝40 × 21＋10。|商仍是 21，余数变成 10。检查 10 小于 40。|商不变不代表余数不变。只把余数 1 照抄下来，验算就对不上。
+42|有些事情必须按顺序做，有些能同时做。先排出不能省的步骤，再把其他事安排进等待时间。|接水 1 分、烧水 6 分、洗杯 3 分、泡茶 1 分，最快多久？|先接水再烧水，水开后才能泡茶。这三步共需 8 分钟。|烧水的 6 分钟里可以洗杯，3 分钟就能洗完。|不额外占时间，所以最快是 1＋6＋1＝8（分钟）。|同时进行的时间只算一次，还要检查准备工作能否在等待中做完。
+43|一锅能放两张饼，每张都要烙两面。要让锅里的两个位置尽量都用上，可以轮换着烙。|3 张饼每面烙 2 分钟，一锅放 2 张，最快几分钟？|3 张饼共 6 个面，每轮最多烙 2 面，至少要 3 轮。|第一轮烙甲正、乙正。第二轮烙甲反、丙正。|第三轮烙乙反、丙反。每面都烙过，3 × 2＝6（分钟）。|只算出至少几轮还要排一排，确认每张饼的两面都烙到了。
+44|每匹马只能出场一次，三局赢两局就能取胜。先找最难赢的一场，再考虑怎样分配另两匹马。|我方速度为 8、6、4，对手为 9、7、5，怎样赢两场？|对方的 9 比我方所有马都快，派 4 去对阵 9。|留下 8 对 7，赢下这一场。|再用 6 对 5，也能赢。合计两胜一负。|按从快到慢一一对应会连输三场。重新配对，不改变任何一匹马的速度。
+45|加法把两部分合成整体，减法可以从整体中找回其中一部分。做填空题时，先判断方框代表整体还是部分。|□－38＝62，方框里填什么？|原来的数去掉 38，还剩 62。方框是原来的总数。|把去掉的和剩下的合起来，38＋62＝100。|把 100 放回原式，100－38＝62，结果符合题意。|被减数＝差＋减数。若方框在减号后面，就要用被减数减差。
+46|把同样多的几份合起来用乘法。知道总数，可以用除法找每份数或份数。|84 ÷ □＝7，方框里填什么？|把算式改写成乘法，□ × 7＝84。|想 7 乘几等于 84，计算 84 ÷ 7＝12。|把 12 代回去，84 ÷ 12 正好等于 7。|除法里三个数的位置很重要。求被除数时，整除的情况下要用除数乘商。
+47|每份有 0 个，合起来仍是 0。把 0 个物品平均分给几个人，每人也得到 0 个。除数不能是 0。|为什么 0 ÷ 4 可以算，4 ÷ 0 却不行？|把 0 颗糖分给 4 个人，每人分到 0 颗。|乘法可以检验这个结果，4 × 0＝0。|要算 4 ÷ 0，就得找到一个数与 0 相乘得到 4。这样的数不存在。|“0 除以一个数得 0”要有前提，那个数不能是 0。
+48|先算小括号里，再算中括号里，最后算括号外。没有括号时，先乘除后加减，同级从左往右。|144 ÷ [（19－7）× 2] 怎么算？|先算小括号，19－7＝12。|中括号变成 12 × 2，结果是 24。|最后算 144 ÷ 24＝6。|144 要除以整个中括号的结果。写下一步时，没算到的括号不能提前去掉。
+49|租船既要坐得下，又要花费少。可以列出不同的大船数量，再补上最少的小船，逐一比较总价。|14 人过河。大船 6 座 24 元，小船 4 座 18 元，怎么租最省？|不用大船需 4 艘小船，共 72 元。用 1 艘大船，还剩 8 人，补 2 艘小船共 60 元。|用 2 艘大船，还要 1 艘小船，共 66 元。用 3 艘大船共 72 元。|最省的是 1 大 2 小，刚好 14 个座位，共 60 元。|大船坐满时每人便宜，但空座也要付钱，要比较实际总价。
+50|从同一方向看，视线前后重叠的方块只显出一格。正面看每列有多高，上面看地面上摆了几摞。|从正面看这堆积木，能看到几格？|对准“正面”箭头，从左往右分成三列。|左列最高 1 层，中列最高 2 层，右列最高 1 层。|把看到的格数相加，1＋2＋1＝4（格）。|正面看见的格数和实际方块数可能不同，后排会被前排挡住。
+51|从上面看能知道积木占了几个位置，从正面或侧面看能知道一些位置的高度。只看一面，摆法可能不唯一。|上面看占 4 格，最高有 3 层，至少需要几块？|每个位置至少有 1 块，先铺 4 块。|在其中一个位置再放 2 块，这一摞就有 3 层。|共用 4＋2＝6 块。再少一块就不能同时满足两个条件。|最高的那一摞底下已经有 1 块，不要再加完整的 3 块。
+52|加法交换律允许交换加数的位置，结合律允许改变先算哪两个加数。两条定律配合使用，常能凑出整十、整百。|37＋46＋63 怎样简算？|看出 37 和 63 能凑成 100。|交换 46 和 63 的位置，先把 37 和 63 合起来。|（37＋63）＋46＝100＋46＝146。|交换改变位置，结合改变分组。两个加数凑整后，别忘了剩下那个数。
+53|从一个数连续减去两个数，相当于一次减去这两个数的和。|500－36－64 怎样简算？|第一次拿走 36，第二次又拿走 64。|两次共拿走 36＋64＝100。|500－（36＋64）＝500－100＝400。|把两个减数放进括号时，里面用加号。减去两次就是减去合计数。
+54|几个数相乘，交换乘数的位置或改变分组，积都不变。先找相乘能得到整百或整千的两个数。|25 × 7 × 4 怎样简算？|25 和 4 相乘是 100，可以先把它们放在一起。|交换 7 和 4 的位置，得到 25 × 4 × 7。|（25 × 4）× 7＝100 × 7＝700。|只有乘法连乘时才能这样调换。遇到加号先看能不能用分配律。
+55|一个数乘两个数的和，可以分别乘这两个数，再把积相加。想象把一整块长方形沿分界线剪成两块。|6 ×（10＋3）为什么等于 6 × 10＋6 × 3？|长方形有 6 行，每行 13 格。把 13 列拆成 10 列和 3 列。|左边有 6 × 10＝60 格，右边有 6 × 3＝18 格。|两块合起来是 60＋18＝78 格，和整块一样多。|右边也有 6 行，不能写成 6 × 10＋3。
+56|一个数连续除以两个非零数，可以改成除以这两个数的积。想一想连续分组后总共有多少份。|800 ÷ 25 ÷ 4 怎样简算？|把 800 颗糖平均分给 25 组，每组再平均分给 4 人。|共有 25 × 4＝100 人，每人分得的数量相同。|800 ÷（25 × 4）＝800 ÷ 100＝8（颗）。|合并两个除数时，括号内用乘法。先后分两次，总份数更多。
+57|把一个整体平均分成 10 份，每份是 0.1。平均分成 100 份，每份就是 0.01。|一张百格纸涂了 23 格，占整个正方形的多少？|整个正方形代表 1，每个小格代表 0.01。|两整行是 20 格，表示 0.20。另有 3 格，表示 0.03。|合起来是 23 个百分之一，写作 0.23。|0.23 的 2 在十分位，3 在百分位。要先确定整个图形代表几。
+58|小数点左边按整数读，右边逐个数字读。从小数点向右，依次是十分位、百分位、千分位。|3.025 怎么读？2 表示多少？|整数部分是 3，读“三”。小数部分从左往右读“零二五”。|合起来读“三点零二五”。2 是小数点右边第二位上的数字。|2 在百分位，表示 2 个百分之一，也就是 0.02。|十分位上的 0 要读出来。去掉它，2 就跑到十分位了。
+59|小数末尾添上或去掉 0，大小不变。比较小数时，先比整数部分，再从十分位起逐位比较。|3.8 和 3.82 哪个大？|先把 3.8 写成 3.80，数值没有变。|个位都是 3，十分位都是 8，接着比较百分位。|百分位 0 小于 2，所以 3.8 ＜ 3.82。|小数位数多不一定更大。例如 3.799 仍小于 3.8。
+60|小数点向右移一位，原数乘 10。向左移一位，原数除以 10。挪动几位，就连续乘或除几次 10。|0.36 × 100 等于多少？|乘 100 可以分成两次乘 10。|第一次向右移一位，0.36 变成 3.6。|再向右移一位，3.6 变成 36。|先判断结果应变大还是变小，再数移动的位数。空位要用 0 补。
+61|把不同单位的数量合在一起，要先统一单位。大单位换成小单位乘进率，反过来就除以进率。|2 千克 35 克，一共是多少千克？|1 千克是 1000 克，所以把克换成千克要除以 1000。|35 克＝0.035 千克，小数点向左移三位。|2＋0.035＝2.035，一共是 2.035 千克。|2.35 千克表示 2 千克 350 克。35 克写在千克后要补好占位的 0。
+62|保留几位小数，就看下一位决定舍还是入。写近似数时，末尾的 0 能说明结果精确到了哪一位。|9.996 保留两位小数是多少？|保留到百分位，要看千分位上的 6。|6 大于 5，百分位的 9 要进 1。连续进位后整数部分变成 10。|写成 10.00，表示精确到百分位。|10、10.0 和 10.00 大小相同，但表示的保留位数不同。
+63|三角形的三条边长度确定后，形状也就确定了。从一个顶点向对边所在直线作垂线，顶点到垂足的线段就是高。|以 BC 为底，怎样从 A 点画高？|找出底边 BC 和不在这条边上的顶点 A。|三角尺的直角边贴住 BC，平移到另一条直角边经过 A。|从 A 画到垂足 H，并标直角。AH 就是 BC 边上的高。|高不一定平分底边。换一条边作底，要从新的对顶点出发。
+64|围成三角形时，任意两边的和都要大于第三边。只检查最短的两边之和是否大于最长边就够了。|3 厘米、4 厘米、7 厘米的木条能围成三角形吗？|最长的是 7 厘米，另两根加起来是 3＋4＝7（厘米）。|两根短木条只有完全拉直，才能接到长木条的两端。|三根木条会排成一条直线，围不出三角形。|恰好相等也不行。如果把 7 厘米换成 6 厘米，3＋4＞6，就可以围成。
+65|按角分类看最大的角，按边分类看有没有相等的边。同一个三角形可以同时拥有两种名称。|三角形的两个角都是 45°，它有哪些特点？|第三个角是 180°－45°－45°＝90°，所以它是直角三角形。|两个 45° 的角相等，对着的两条边也相等。|它同时还是等腰三角形，合起来叫等腰直角三角形。|等边三角形的三条边相等，也满足“有两条边相等”，是特殊的等腰三角形。
+66|三角形三个内角的和是 180°。从四边形的一个顶点连到对面的顶点，可以把它分成两个三角形。|四边形的四个内角合起来是多少度？|沿对角线分开，得到两个三角形。|每个三角形的内角和都是 180°，两个共 180°＋180°。|把被分开的角拼回去，四边形内角和就是 360°。|对角线把原来的两个角分开了，没有额外增加角度。
+67|小数相加时，把小数点对齐，才能把相同数位上的数字相加。从最低位算起，满十向前一位进一。|3.68＋2.7 怎样列竖式？|把 2.7 写成 2.70。对齐小数点，从百分位算起，8＋0＝8。|十分位 6＋7＝13，写 3，向个位进 1。|个位 3＋2＋1＝6。小数点对齐落下，得到 6.38。|只把最后一位对齐会把 2.7 当成 0.27。先找小数点，再写数字。
+68|小数相减先对齐小数点。某一位不够减，向前一位借 1，在这一位就变成 10。|7.2－3.46 怎么算？|把 7.2 写成 7.20。百分位 0 减 6 不够，借 1 后，10－6＝4。|十分位剩 1，不够减 4，再向个位借 1。11－4＝7。|个位剩 6，6－3＝3。结果为 3.74，验算 3.74＋3.46＝7.20。|借给后一位以后，本位要少 1。连续退位时尤其要记住。
+69|小数加减和整数遵循相同的运算顺序。遇到能凑成整数的数，可以先把它们合起来。|6.4＋2.68＋7.32 怎样简算？|先找小数部分合起来是 1 的两个数，0.68＋0.32＝1。|用加法结合律，先算 2.68＋7.32＝10。|6.4＋10＝16.4。|连减也能凑整，但要减去两个减数的和。例如 20－3.75－6.25＝20－10。
+70|如果沿一条直线对折，图形两边能完全重合，这个图形就是轴对称图形。折痕所在的直线叫对称轴。|正方形一共有几条对称轴？|沿左右两边的中点连线对折，上下重合。|再沿竖直中线对折，左右重合。两条对角线也分别能让两边重合。|两条中线加两条对角线，一共 4 条。|仅仅面积相等还不够。非正方形的长方形沿对角线对折不能完全重合。
+71|对称点分布在对称轴两侧，到轴的距离相等。连接两个对应点的线段与对称轴垂直。|红点在竖直对称轴左边 3 格，它的对称点在哪里？|从红点水平数到对称轴，一共 3 格。|从轴向右再数 3 格，在同一行标出对应点。|两个点相距 6 格。沿轴对折，它们正好重合。|从轴开始数第二个 3 格。若从原点只往右移 3 格，就停在轴上了。
+72|平移时，图形上的每个点都沿同一方向移动相同距离，形状、大小和朝向保持不变。|把小三角形向右平移 4 格，怎么画？|找出三个顶点，先选一个容易认出的顶点作记号。|每个顶点都水平向右走 4 格，高度保持不变。|按原来的顺序连起新顶点，再核对对应顶点间的距离。|数的是对应点移动了几格，不能只数两个图形之间的空格。
+73|平移一块图形，它本身的面积不会变。把凸出的部分补进相同形状的缺口，就能把不规则图形变成熟悉的图形。|把左边的凸块移到右边，拼成长 8 米、宽 4 米的长方形。原面积是多少？|看清凸块和缺口完全一样大，正好能补齐。|把凸块平移过去，拼成的长方形没有重叠，也没有空隙。|原图面积等于长方形面积，8 × 4＝32（平方米）。|这块面积只是换了位置。算出长方形面积后，不必再加一次凸块。
+74|平均数表示把总量平均分后每份有多少。可以从多的移给少的，也可以用总数除以份数。|两筐梨分别有 6 个和 10 个，怎样让两筐同样多？|两筐相差 10－6＝4（个）。|从多的一筐移 1 个给少的，差就缩小 2 个。所以只要移 2 个。|两筐各有 8 个。用（6＋10）÷ 2＝8 也能算出平均数。|要移动的数量是差的一半。移 4 个只会让两筐的数量对调。
+75|复式条形统计图可以横着画，也可以竖着画。横图读直条右端，竖图读直条顶端，两种图都要先认图例。|看横向统计图，今天三处的鸟一共比昨天多几只？|蓝条表示昨天，共 6＋2＋4＝12（只）。|橙条表示今天，共 3＋5＋7＝15（只）。|两天总数相减，15－12＝3（只）。|比较总数，要把三个地方都算进去。有的地方减少，有的地方增加。
+76|两组人数不一样时，比每人平均成绩更合适。合并求平均数时，要把所有人的成绩合起来，再除以总人数。|甲组 4 人平均跳 8 下，乙组 2 人平均跳 11 下，合起来平均每人跳几下？|甲组一共跳了 4 × 8＝32 下，乙组一共跳了 2 × 11＝22 下。|两组共 54 下，人数是 4＋2＝6（人）。|54 ÷ 6＝9，平均每人跳 9 下。|两组人数不同，不能把 8 和 11 直接相加再除以 2。
+77|同时满足两个条件，可以先按一条筛选，再用另一条检查。“至少”可以等于下限，“不超过”可以等于上限。|游戏餐单要求能量至少 30 点、油脂不超过 12 点。选哪份？|丙的能量只有 29 点，先排除。|乙的能量足够，可是油脂有 13 点，超过上限。|甲的能量是 30 点，油脂是 12 点，两项都合格。|刚好等于边界也符合条件。满足一项后，还要看另一项。
+78|鸡和兔的总只数不变。把一只鸡换成一只兔，总腿数就多 2 条。可以列表尝试，也可以先假设全是鸡。|鸡兔共 6 只，一共有 16 条腿。鸡和兔各几只？|假设 6 只全是鸡，共有 6 × 2＝12 条腿。|实际多出 16－12＝4 条腿。每换一只多 2 条，所以兔有 4 ÷ 2＝2 只。|鸡有 6－2＝4 只。验算 4 × 2＋2 × 4＝16（条）。|多出的腿数要除以一兔和一鸡的腿数差。直接除以 4 会漏掉原来鸡的两条腿。
+79|只要两种物品的总份数已知、每份的数量不同，就可以试试假设法。先全按较小的算，再用差额找出替换了几份。|自行车和三轮车共 10 辆，合计 24 个轮子。三轮车有几辆？|如果全是自行车，一共是 10 × 2＝20 个轮子。|实际多 4 个轮子。每换一辆三轮车，多 3－2＝1 个轮子。|4 ÷ 1＝4，三轮车有 4 辆。6 辆自行车加 4 辆三轮车正好有 24 个轮子。|每道题的替换差不同。这里每换一辆多 1 个轮子，不能照搬鸡兔的 2。
+80|出发、到达说的是时刻，路上用了多久说的是经过的时间。跨整点计算，可以把路程分成两段来想。|列车 08:10 出发，09:35 到达。路上用了几分钟？|先从 08:10 走到 09:00，经过 60－10＝50 分钟。|再从 09:00 走到 09:35，经过 35 分钟。|两段合起来是 50＋35＝85 分钟，也就是 1 小时 25 分钟。|时和分的进率是 60。1 小时 25 分钟不能写成 125 分钟。
+81|做预算时先看人数和购票条件，再把每种可行方案的费用算完整。最后从预算中减去最低费用。|2 名成人、8 名儿童。成人 40 元，儿童 20 元，满 10 人可买每人 26 元的团体票。300 元还剩多少？|共 10 人，两种方案都能买。按年龄购票需 40 × 2＋20 × 8＝240 元。|全买团体票需 26 × 10＝260 元，比按年龄买贵 20 元。|选择按年龄买票，300－240＝60，还剩 60 元。|团体票不一定更省。要把成人和儿童各有多少人也算进去。`.split('\n').map(row=>{
+ const [id,meaning,example,...steps]=row.split('|'),watch=steps.pop()
+ return {id:Number(id),meaning,example,steps,watch}
+})
+function stepsHTML(steps){
+ return '<ol class="exSteps">'+steps.map((s,i)=>'<li><b>'+(i+1)+'</b><span>'+s+'</span></li>').join('')+'</ol>'
+}
+
+function cardInside(i){return '<section class="tryBox" data-topic="'+i+'">'+exampleInside(i)+'</section>'}
+function enterLab(el){
+ const root=el.closest('.tryBox'), i=+root.dataset.topic, find=q=>root.querySelector(q)
+ let v,model,drag=null,swapped=[]
+ root.innerHTML=`<div class="labHead"><strong>动手试一试</strong><div><button class="btn small redoLab">重来</button> <button class="btn small blue exitLab">看例题</button></div></div><h3 class="labGoal"></h3><div class="kcMain labRow"><div class="drawing livePic"></div><div class="labSide"><div class="labTools"></div><div class="labRead" role="status"></div></div></div><p class="labNote"></p>`
+ const stage=find('.livePic'),tools=find('.labTools'),out=find('.labRead')
+ function run(value,init=false){
+  const done=model?.done
+  model=experiment(i,value);v=model.v
+  const {goal,view,msg,c,hit}=model
+  if(init){
+   find('.labGoal').textContent=goal
+   tools.innerHTML=c.items?c.items.map((s,j)=>`<button class="btn small" data-opt="${j}">${s}</button>`).join(''):`<div class="labValue"><button class="btn small" aria-label="减少">−</button><b></b><button class="btn small" aria-label="增加">＋</button></div><input type="range" min="${c.min}" max="${c.max}" step="${c.step}" aria-label="${c.name}">`
+   if(c.items)tools.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>run(j))
+   else{
+    const slider=tools.querySelector('input')
+    slider.oninput=()=>run(+slider.value)
+    tools.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>run(v+(j?1:-1)*c.step))
+   }
+   stage.classList.toggle('dragLab',!!hit&&!c.items)
+   find('.labNote').textContent=model.note||(hit?'点图或拖动试一试，也可以用滑块微调。':c.items?'点图切换，也可以直接选择按钮。':'点图向前一步，也可以用滑块来回试。')
+  }
+  if(i===78||i===79){
+   if(init)swapped=[]
+   while(swapped.length<v)swapped.push(Array.from({length:i===78?6:10},(_,j)=>j).find(j=>!swapped.includes(j)))
+   swapped.length=v
+  }
+  stage.innerHTML=(i===78||i===79)?experiment(i,v,swapped).view:view
+  if(c.items)tools.querySelectorAll('button').forEach((b,j)=>{b.classList.toggle('gold',v===j);b.setAttribute('aria-pressed',String(v===j))})
+  else{
+   tools.querySelector('input').value=v
+   tools.querySelector('b').textContent=c.name+' '+v+c.unit
+   tools.querySelectorAll('button').forEach((b,j)=>b.disabled=v===(j?c.max:c.min))
+  }
+  out.classList.toggle('success',model.done)
+  out.innerHTML='<b>'+(model.done?'★ 做到啦！':'我发现')+'</b><p>'+msg+'</p>'
+  if(!init&&!done&&model.done)tone(true)
+ }
+ function move(e){
+  const svg=stage.querySelector('svg'),pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+  let next=model.hit(pt.x,pt.y)
+  if(Number.isFinite(next)&&next!==v)run(next)
+ }
+ stage.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0||!model.hit||model.c.items)return
+  drag=e.pointerId;stage.setPointerCapture(drag);move(e)
+ }
+ stage.onpointermove=e=>{if(e.pointerId===drag)move(e)}
+ stage.onlostpointercapture=stage.onpointercancel=stage.onpointerup=()=>drag=null
+ stage.onclick=e=>{
+  if(i===78||i===79){
+   const cell=e.target.closest('.swapItem')
+   if(!cell)return
+   const j=+cell.dataset.swap
+   if(swapped.includes(j))swapped=swapped.filter(t=>t!==j)
+   else swapped.push(j)
+   run(swapped.length);return
+  }
+  if(i===77){
+    const row=e.target.closest('tr')
+    if(row?.rowIndex>0)run(row.rowIndex-1)
+    return
+   }
+   if(i===74||i===7){
+   let {x,y}=new DOMPoint(e.clientX,e.clientY).matrixTransform(stage.querySelector('svg').getScreenCTM().inverse())
+   if(i===74)run(Math.max(0,Math.min(5,v+(x>190?1:-1))))
+   else if(y<65)run(v>=5?v-5:v+5)
+   else{
+    let b=v%5
+    for(let j=0;j<4;j++)if(Math.abs(81+j*23+(j<b?0:55)-y)<=12){run(v-b+(j<b?j:j+1));break}
+   }
+   return
+  }
+  if(model.hit){if(model.c.items)move(e);return}
+  let c=model.c
+  run(v>=c.max?c.min:v+c.step)
+ }
+ find('.exitLab').onclick=()=>{root.innerHTML=exampleInside(i);find('.openLab').focus({preventScroll:true})}
+ find('.redoLab').onclick=()=>run(undefined,true)
+ run(undefined,true)
+ find('.exitLab').focus({preventScroll:true})
+ const sc=root.closest('dialog')||app
+ if(root.getBoundingClientRect().top<sc.getBoundingClientRect().top)sc.scrollTop=0
+}
+function experiment(i,value,swapped){
+ const start={0:6,1:0,2:0,3:0,4:3800,5:2,6:9997,7:0,8:1,9:0,10:35,11:30,12:45,13:90,14:1,15:21,16:10,17:1,18:10,19:1,20:1,21:1,22:18,23:25,24:2,25:1,26:7,27:3,28:0,29:0,30:2,31:1,32:2,33:0,34:0,35:1,36:10,37:0,38:9,39:10,40:1,41:1,42:6,43:0,44:0,45:95,46:8,47:0,48:0,49:0,50:0,51:1,52:0,53:30,54:0,55:5,56:1,57:0,58:0,59:0,60:0,61:350,62:2,63:7,64:7,65:35,66:0,67:2,68:1,69:0,70:0,71:6,72:0,73:0,74:0,75:3,76:4,77:1,78:0,79:0,80:0,81:5}
+ const v=value??start[i], R=(name,min,max,unit='',step=1)=>({name,min,max,step,unit}),C=(...items)=>({...R('',0,items.length-1),items})
+ const F=(goal,view,msg,done,c,hit,note)=>({goal,view,msg,done,c,hit,note,v})
+ const clamp=(x,max,min=0)=>Math.max(min,Math.min(max,Math.round(x)))
+ const handle=(x,y)=>pin(x,y,navy,11)+pin(x,y,'#ffc536',8)+pin(x,y,'#fff',3)
+ const pos=(x,n,a=30,b=350)=>clamp((x-a)*n/(b-a),n)
+ const track=(n,k,l,r,caption)=>pic(line(30,104,350,104)+repeatN(n+1,j=>line(30+j*320/n,104,30+j*320/n,j%5?96:87))+handle(30+320*k/n,104)+txt(52,143,l,16)+txt(326,143,r,16)+txt(190,52,caption,23,ocean),174)
+ const route=(a,b,c)=>pic(chip(16,7,348,a,azure,19)+arrow(190,45,190,75)+chip(16,79,348,b,honey,19)+arrow(190,117,190,147)+chip(16,151,348,c,mint,19))
+ const count=(n,t)=>n===t?'刚刚好！':n<t?'还差 '+(t-n)+'。':'多了 '+(n-t)+'。'
+ const tenth=(n,d=2)=>(n/100).toFixed(d)
+ switch(i){
+ case 0:case 3:case 58:case 59:{
+  const [a,b,names,goal,d]=({
+  0:['3050608','',['百万','十万','万','千','百','十','个'],'点出表示 50000 的数字。',2],
+  3:['356820','356280',['十万','万','千','百','十','个'],'从左往右找，哪一位最先分出大小？',3],
+  58:['3025','',['个','十分','百分','千分'],'在 3.025 里找到表示 0.02 的数字。',2],
+  59:['380','382',['个','十分','百分'],'3.80 和 3.82 从哪一位开始不同？',2]})[i]
+  let w=330/a.length,dot=i>50
+  let view=pic(repeatN(a.length,j=>{let x=14+j*w+(dot&&j?18:0)
+   return txt(x+w/2,42,names[j]+'位',15)+chip(x,59,w-3,a[j],v===j?honey:azure,23)+(b?chip(x,104,w-3,b[j],v===j?mint:azure,23):'')+(dot&&!j?txt(x+w+6,85,'·',25)+(b?txt(x+w+6,131,'·',25):''):'')}),b?170:130)
+  return F(goal,view,b?(v<d?'这两位数字相同。往右看一位。':v>d?'前面还有不同的数字，往左找一找。':`${names[v]}位上，${a[v]} ${a[v]>b[v]?'＞':'＜'} ${b[v]}，大小在这里就确定了。`):`${a[v]} 在${names[v]}位，表示 ${round(+a[v]*10**(dot?-v:a.length-1-v))}。`,v===d,C(...names.map(n=>n+'位')),x=>clamp(Math.floor((x-14-(dot&&x>14+w?18:0))/w),a.length-1),'点图中任意一列，看看数字在这个位置表示什么。')
+ }
+ case 1:case 2:{
+  let u=i===1?2:3,g=i===1?8:6,m=i===1?1:5
+  return F(i===1?'调一调万级，拼出二亿零一万零八。':'把“三亿零五万零六”写进数位表。',groups(u,String(v).padStart(4,'0'),'000'+g,''+u+String(v).padStart(4,'0')+'000'+g),
+  (i===1?'二':'三')+'亿零'+(v?'一二三四五六七八九'[v-1]+'万零':'')+(i===1?'八':'六')+'。万级要写满四位。',v===m,R('万级',0,9,' 个万'))
+ }
+ case 4:return F('调节万的个数，让它等于 42000000。',route(v+' 万',v+' × 10000',v*10000),`每个万都代表 10000。现在是 ${v} 个万。`,v===4200,R('万的个数',3500,5000,'',100))
+ case 5:return F('拖动黄点，找到进到 39 万的最小整千数。',track(10,v,'38 万','39 万',380000+v*1000),v<5?'没到中点，舍去千位及后面的数字。':v===5?'刚好到 385000。千位是 5，向万位进 1。':'往左试，看看最早从哪里开始进位。',v===5,R('增加',0,10,' 千'),x=>pos(x,10))
+ case 6:return F('从 9997 开始，加到第一次出现五位数。',route((v-1)+' ＋ 1',v,Math.floor(v/10000)+' 万 '+v%10000+' 个一'),v===10000?'四个 9 连续进位，都变成了 0。':'观察个位，满十就向前一位进 1。',v===10000,R('当前数',9997,10004))
+ case 7:{
+  let a=Math.floor(v/5),b=v%5
+  return F('拨一拨算盘，让个位表示 8。',pic(boxAt(48,2,122,215,'#fff2cb','#844522')+line(110,8,110,210,navy)+boxAt(48,61,122,8,navy)+[a?48:17,...Array.from({length:4},(_,j)=>81+j*23+(j<b?0:55))].map((y,j)=>boxAt(70,y-10,80,20,j===0?(a?honey:'#e8d7bc'):j<=b?azure:'#e8d7bc',navy,10)).join('')+txt(268,44,'上珠 × 5',19,rust)+txt(268,113,'下珠 × 1',19,ocean)+txt(268,176,a*5+' ＋ '+b+' ＝ '+v,21,leaf),221),`靠梁的上珠有 ${a} 颗，下珠有 ${b} 颗，合起来是 ${v}。`,v===8,R('个位',0,9),null,'点上珠拨入或拨出 5，点下珠改变靠梁的颗数。')
+ }
+ case 8:return F('100 张厚 1 厘米。把纸叠到 1 亿张。',route(v+' 千万张纸',v*100000+' 组，每组 1 厘米',v*1000+' 米'),`每千万张高 1000 米，这些纸叠起来高 ${v} 千米。`,v===10,R('纸张',1,10,' 千万张'))
+ case 9:return F('改变端点，造出一条只能向右延伸的射线。',pic(line(56,90,324,90)+(v===2?arrow(75,90,39,90):pin(56,90,rust,7))+(v===0?pin(324,90,rust,7):arrow(303,90,341,90))+txt(190,151,(2-v)+' 个端点',21)),['两个端点固定，能量长度。','只有起点，向一个方向无限延伸。','两头都能无限延伸，没有端点。'][v],v===1,C('线段','射线','直线'))
+ case 10:case 11:case 12:case 13:{
+  let d=[90,70,120,65][i-10],a=v*Math.PI/180
+  let s=angle(v,true).replace('</svg>',(i===13?line(56,148,180,148):'')+handle(180+88*Math.cos(a),148-88*Math.sin(a))+'</svg>')
+  return F(['转动红边，找到锐角和钝角之间的直角。','从右边的 0° 读起，转到 70°。','从蓝边起，画一个 120° 的角。','把平角分成两份，让左边的角是 115°。'][i-10],s,i===13?`左边 ${180-v}° ＋ 右边 ${v}° ＝ 180°。`:v+'° 是'+(v===180?'平角':v>90?'钝角':v===90?'直角':'锐角')+'。每小格是 5°。',v===d,R('角度',5,i===13?175:180,'°',5),(x,y)=>5*clamp(Math.atan2(Math.max(0,148-y),x-180)*36/Math.PI,i===13?35:36,1))
+ }
+
+ case 14:case 17:{
+  let a=i===14?230:25,b=i===14?10:6
+  return F(i===14?'调整第二个乘数，让积是 4600。':'把 25 扩大几倍，积会从 150 变成 450？',route(a+' × '+b+' ＝ '+a*b,'一个乘数 × '+v,a*(i===17?v:1)+' × '+b*(i===14?v:1)+' ＝ '+a*b*v),`另一个乘数不变，积是原来的 ${v} 倍。`,v===(i===14?2:3),R('倍数',1,9,' 倍'))
+ }
+ case 15:case 16:{
+  let a=i===15?146:206,b=v%10,k=v-b
+  return F(i===15?'改变个位，让 146 乘一个两位数得到 3796。':'每车 206 块，调节车数，运来 2472 块矿石。',stackMath([''+a,'× '+v,''+a*b,''+a*k,''+a*v],['每份','拆成 '+k+' 和 '+b,a+' × '+b,a+' × '+k,'两行相加'],[2,4]),`多 1 份，积就多 ${a}。十位上的 ${k/10} 表示 ${k} 份。`,a*v===(i===15?3796:2472),R(i===15?'乘数':'车数',i===15?20:10,i===15?29:19))
+ }
+ case 18:case 45:case 53:{
+  let a=i===18?82:i===45?v:500,b=i===18?v:i===45?38:36+v,k=a-b,w=320*k/a
+  return F(i===18?'松鼠有 82 颗。调节相差数，让小兔有 65 颗。':i===45?'找出原数，让它减去 38 后剩下 62。':'先拿走 36，再拿多少能正好剩 400？',pic(txt(190,46,'原有 '+a,20)+chip(30,75,w,'剩 '+k)+chip(30+w,75,320-w,b,honey,15)+txt(190,157,a+' − '+b+' ＝ '+k,20,leaf)),i===53?`两次一共拿走 36 ＋ ${v} ＝ ${b}。`:`把两段合起来，${k} ＋ ${b} ＝ ${a}。`,k===({18:65,45:62,53:400})[i],i===18?R('相差',8,30,' 颗'):i===45?R('原数',90,110):R('再拿走',30,80))
+ }
+ case 19:case 20:case 21:case 22:case 46:case 56:{
+  let [goal,n,k,name,u,t]=({
+  19:['梨有 8 个。几份梨和 24 个橘子一样多？',v,8,'份数','个',24],
+  20:['每本 12 元，买几本正好花完 48 元？',v,12,'本数','元',48],
+  21:['船每小时走 24 千米，走多久能到 72 千米外？',v,24,'小时数','千米',72],
+  22:['4 分钟装完 96 袋，试出每分钟的袋数。',4,v,'每分钟','袋',96],
+  46:['把 84 平均分成 7 份，试出每份的数。',7,v,'每份','',84],
+  56:['800 颗糖分给 25 组，每组几人能每人分到 8 颗？',v,32/v,'每组人数','颗',32]})[i]
+  let z=i===56
+  return F(goal,sumParts(z?'每组 800 ÷ 25 ＝ 32 颗':n+' 份合起来',Array(n).fill(k),z?'每人 '+k+' 颗':n+' × '+k+' ＝ '+n*k+u),z?`一共有 25 × ${v} ＝ ${25*v} 人，每人分 ${k} 颗。`:`目标是 ${t}${u}，现在有 ${n*k}${u}。${count(n*k,t)}`,z?v===4:n*k===t,i===22?R(name,18,30):i===46?R(name,8,16):R(name,1,z?4:6))
+ }
+ case 23:{
+  let a=v*Math.PI/180,x=Math.cos(a)*93,y=Math.sin(a)*93
+  return F('旋转红线，搭出两条互相垂直的直线。',pic(line(23,103,357,103)+line(190-x,103+y,190+x,103-y,rust)+handle(190+x,103-y)+(v===90?corner(190,103):''),211),v===90?'相交成直角，两条直线互相垂直。':'两条线相交了，看看夹角是不是直角。',v===90,R('转角',5,175,'°',5),(x,y)=>5*clamp(Math.atan2(Math.max(0,103-y),x-190)*36/Math.PI,35,1))
+ }
+ case 24:case 26:case 27:case 63:{
+  let a=i===26?124:i===27?58:i===63?157:190,x=25+33*v,ok=x===a
+  let s=i===24?txt(a,24,'小屋'):i===26?polygon('25,158 256,158 355,38 124,38'):i===27?polygon('58,158 322,158 256,38 '+x+',38'):polygon('25,158 157,38 355,158')+txt(a,25,'A')
+  s+=line(19,158,361,158)+line(a,i===27?158:38,x,i===27?38:158,rust)+pin(a,i===27?158:38,navy)+handle(x,i===27?38:158)+(ok?corner(a,158)+(i===27?line(58,52,72,52)+line(72,52,72,38):''):'')
+  return F(i===24?'从小屋到公路，拖出一条最短的路线。':i===27?'拖动上底左端，让梯形出现两个直角。':'拖动黄点，画出与底边垂直的高。',pic(s+txt(190,191,ok?'垂直':'斜着相交',16,ok?leaf:rust)),ok?(i===24?'点到直线的所有连线中，垂线段最短。':i===27?'上底和下底平行，左腰与两底都垂直。':'线段和底边成 90°，这条线段就是高。'):'让黄点和固定的端点上下对齐，观察夹角。',ok,R('黄点位置',1,i===27?6:i===26?7:9),x=>clamp((x-25)/33,i===27?6:i===26?7:9,1))
+ }
+ case 25:case 33:case 71:case 72:{
+  let x=35+31*v,z=axesGrid(),d=i===71?8:i===33?6:4
+  if(i===25)z+=line(35,143,345,143)+line(97,50,97+31*v,50,rust)+pin(97,50)+handle(97+31*v,50)
+  if(i===33)z+=pin(97,143)+line(97,143,97+31*Math.min(4,v),143)+(v>4?line(221,143,221,143-31*(v-4),rust):"")+handle(97+31*Math.min(4,v),143-31*Math.max(0,v-4))
+  if(i===71)z+=line(190,6,190,184,navy,'stroke-dasharray="6 4"')+line(97,112,x,112)+pin(97,112,rust,7)+handle(x,112)+txt(144,89,'3 格')+txt((190+x)/2,89,v-5+' 格')
+  if(i===72)z+=polygon('66,143 97,50 159,143')+polygon(`${x+31},143 ${x+62},50 ${x+124},143`,'#ffb845aa',rust)+handle(x+62,50)
+  return F(({25:'拉出一条与蓝线平行、长 4 格的线段。',33:'先向东 4 格，再向北 2 格，找宝藏。',71:'把黄点放到红点的对称位置。',72:'拖住顶点，把三角形向右平移 4 格。'})[i],pic(z,194),i===71?`红点离轴 3 格，黄点离轴 ${v-5} 格。`:i===33?`向东 ${Math.min(4,v)} 格，向北 ${Math.max(0,v-4)} 格。`:i===72?`每个顶点都向右走了 ${v} 格，形状没变。`:`线段长 ${v} 格，与蓝线方向相同。`,v===d,R(i===71?'从左数':i===33?'走了':'向右',i===71?6:i===25?1:0,i===71?10:i===25||i===33?8:6,' 格'),(x,y)=>i===71?clamp((x-35)/31,10,6):i===33&&x>205?4+clamp((143-y)/31,4):clamp((x-97)/31,i===33?4:i===25?8:6,i===25?1:0))
+ }
+ case 28:return F('转动纸带右端，让 A 接 D、B 接 C。',pic(boxAt(52,45,276,106,azure,ocean)+line(53,98,327,98,ocean,'stroke-dasharray="6 4"')+['A','B',v%2?'D':'C',v%2?'C':'D'].map((t,j)=>txt(j<2?31:349,j%2?153:54,t,22,'AD'.includes(t)?rust:leaf)).join('')+txt(190,104,['不扭转','扭半圈','扭一整圈'][v],20)),v===1?'两端交叉粘合，沿中线走一圈会到原来的背面。':'上下顺序没变，试着让右端上下交换。',v===1,C('不扭','半圈','一圈'))
+ case 29:{
+  let k=[2,5,10][v]
+  return F('用 8 格画出 38 人，尽量少留空格。',pic(repeatN(8,j=>boxAt(30+j*40,69,40,57,'#fff',navy,0)+boxAt(31+j*40,70,38*Math.min(1,Math.max(0,38/k-j)),55,azure,'none',0))+txt(190,45,'每格 '+k+' 人')+txt(190,165,'最多能画 '+8*k+' 人')),['装不下，还有 22 人没画出来。','能表示 40 人，刚好够用。','能表示 80 人，空出一大半。'][v],v===1,C('2 人','5 人','10 人'))
+ }
+ case 30:case 31:case 32:case 75:{
+  let h=i===75,s=i===31?5:h?1:2,a=i===30?8:i===31?25:h?12:4,b=s*v
+  let names=i===30?['松林','湖边']:i===31?['松林','山谷']:['昨天','今天']
+  let z=[a,b].map((n,j)=>{let k=h?n*17:n/s*16,x=95+j*135,y=56+j*74
+   return h?txt(36,y+5,names[j])+boxAt(70,y-15,k,30,j?honey:azure,navy,0)+txt(93+k,y+5,n,16)+(j?handle(70+k,y):''):boxAt(x,162-k,68,k,j?honey:azure,navy,0)+txt(x+34,151-k,n,17)+txt(x+34,187,names[j])+(j?handle(x+68,162-k):'')
+  }).join('')
+  return F(({30:'松林有 8 只蝴蝶，画出比它多 4 只的湖边。',31:'每格表示 5 枚，画出山谷里的 15 枚贝壳。',32:'湖边昨天有 4 只鸟，让今天比昨天多 6 只。',75:'三处昨天共 12 只鸟，画出今天多 3 只的总数。'})[i],pic((h?repeatN(17,j=>line(70+j*17,28,70+j*17,154,'#d2e1ef')):repeatN(9,j=>line(38,162-j*16,338,162-j*16,'#d2e1ef')+txt(20,167-j*16,s*j,13)))+z),`每格代表 ${s}，黄条表示 ${b}。两条相差 ${Math.abs(a-b)}。`,v===({30:6,31:3,32:5,75:15})[i],R('黄条',1,h?16:8,' 格'),(x,y)=>h?clamp((x-70)/17,16,1):clamp((162-y)/16,8,1))
+ }
+ case 34:{
+  let dirs=['北','东北','东','东南','南','西南','西','西北']
+  return F('钟面 12 点朝北。拨到 3 点钟的方向。',pic(repeatN(8,j=>{let a=j*Math.PI/4,x=Math.sin(a),y=-Math.cos(a);return arrow(190,105,190+70*x,105+70*y,v===j?rust:'#9bb9d7')+txt(190+98*x,111+91*y,dirs[j],16,v===j?rust:navy)})+pin(190,105),215),`指针指向${dirs[v]}。从北顺时针转了 ${v*45}°。`,v===2,C(...dirs),(x,y)=>(8+Math.round(Math.atan2(x-190,105-y)*4/Math.PI))%8,'点一个方向，看看指针往哪儿转。')
+ }
+ case 35:return F('每块地边长 100 米，拼出 300 米长的长方形。',pic(repeatN(v,j=>boxAt(15+58*j,67,58,58,j%2?azure:mint,navy,0)+txt(44+58*j,102,'1 公顷',13))+txt(190,41,'长 '+100*v+' 米')+txt(190,163,'宽 100 米')),`面积是 ${v*10000} 平方米，等于 ${v} 公顷。`,v===3,R('地块',1,6,' 块'),x=>clamp(Math.ceil((x-15)/58),6,1))
+ case 36:case 57:{
+  let a=i===36
+  return F(a?'每格 1 公顷，涂满 1 平方千米。':'在百格纸上涂出 0.23。',pic(scaleGrid(10,10,19,9,9,(x,y)=>10*y+x<v?(y%2?mint:azure):null)+txt(288,57,v+' 格',22)+txt(288,107,a?v+' 公顷':(v/100).toFixed(2),23,leaf)+txt(288,156,a?'每格 1 公顷':'每格 0.01',16),210),a?`涂了 ${v*10000} 平方米，满 100 公顷就是 1 平方千米。`:`${Math.floor(v/10)} 整行和 ${v%10} 个小格，合起来是 ${v} 个百分之一。`,v===(a?100:23),R('涂色',0,100,' 格'),(x,y)=>clamp(Math.floor((y-9)/19),9)*10+clamp(Math.floor((x-9)/19),9)+1,'点一下最后要涂的格子。滑块和加减键能帮你微调。')
+ }
+
+ case 37:return F('把 2400 ÷ 30 变成除数是一位数的算式。',route('2400 ÷ 30',v?'两个数都除以 10':'两个数都不变',v?'240 ÷ 3 ＝ 80':'2400 ÷ 30 ＝ 80'),v?'被除数和除数同时除以 10，商仍是 80。':'观察末尾的 0，两个数能同时缩小吗？',v===1,C('原式','同时除以 10'))
+ case 38:case 39:{
+  let a=i===38?196:420,b=i===38?24:28,k=a-b*v,ok=k>=0&&k<b
+  return F('试出 '+a+' ÷ '+b+' 的商，让余数比除数小。',route('试商 '+v,b+' × '+v+' ＝ '+v*b,k<0?'超出 '+(-k):'剩下 '+k),k<0?'乘积比被除数还大，商要调小。':!ok?'剩下的还够再分，试着调大商。':`验算一下，${b} × ${v} ＋ ${k} ＝ ${a}。`,ok,R('试商',i===38?4:10,i===38?10:18))
+ }
+ case 40:{
+  let left=Math.max(0,53-12*v)
+  return F('每盒装 12 枚齿轮，用最少的盒子装完 53 枚。',pic(repeatN(6,j=>boxAt(9+j*61,39,56,94,j<v?azure:'#eee',navy)+repeatN(j<v?Math.min(12,Math.max(0,53-12*j)):0,k=>pin(21+j*61+k%3*16,57+Math.floor(k/3)*19,j===4?rust:ocean,5)))+txt(190,172,'还剩 '+left+' 枚')),left?'还有没装进盒子的齿轮。':v===5?'最后 5 枚也需要一个盒子。':'有一个盒子完全没用上。',v===5,R('盒子',1,6,' 个'),x=>clamp(1+Math.floor((x-9)/61),6,1))
+ }
+ case 41:return F('让除数从 4 变成 40，看看余数怎么变。',tabPic([['被除数','除数','商','余数'],[85,4,21,1],[85*v,4*v,21,v]],2),`商仍是 21，余数变成原来的 ${v} 倍。${4*v} × 21 ＋ ${v} ＝ ${85*v}。`,v===10,R('同时扩大',1,10,' 倍'))
+ case 42:{
+  let t=Math.max(6,v+3)+2
+  return F('拖动洗杯子的时间条，争取 8 分钟泡好茶。',pic(chip(5,31,38,'接',azure)+chip(43,31,180,'烧水 6 分',mint)+chip(43+30*v,80,90,'洗杯 3 分',honey,14)+chip(43+30*(t-2),31,40,'泡',azure)+txt(190,162,'共 '+t+' 分钟',21)),t===8?'洗杯和烧水同时做，等水开就能泡茶。':`洗杯子占用了烧水后的 ${t-8} 分钟，可以早点开始。`,t===8,R('开始烧水后',0,6,' 分钟'),x=>clamp((x-43)/30,6))
+ }
+ case 43:{
+  let rows=[['甲正','乙正'],['甲反','丙正'],['乙反','丙反']]
+  return F('每轮 2 分钟，一锅烙两面。让三张饼都熟透。',tabPic([['轮次','左边','右边'],...rows.map((r,j)=>[j+1,...(j<v?r:['待烙','待烙'])])],v||-1),`用了 ${v*2} 分钟，烙好 ${v*2} 面，还差 ${6-v*2} 面。`,v===3,R('已烙',0,3,' 轮'))
+ }
+ case 44:{
+  let list=['864','846','684','648','486','468'],a=list[v].split('').map(Number),b=[9,7,5],w=a.filter((x,j)=>x>b[j]).length
+  return F('变换出场顺序，用 8、6、4 赢下两场。',tabPic([['对手','我方','结果'],...a.map((x,j)=>[b[j],x,x>b[j]?'赢':'输'])]),`赢了 ${w} 场。${w===2?'用 4 对 9，给后两场留下更快的马。':'想一想，怎样安排最慢的那匹马？'}`,w===2,C(...list.map(s=>[...s].join(' → '))))
+ }
+ case 47:return F('哪种分法找不到能验算的商？',v?route('4 ÷ 0 ＝ ？','0 × ？ ＝ 4','0 乘任何数都是 0'):route('0 ÷ 4 ＝ 0','4 × 0 ＝ 0','每人 0 颗'),v?'找不到这样的数。0 不能做除数。':'把 0 颗糖分给 4 人，每人 0 颗。',v===1,C('0 ÷ 4','4 ÷ 0'))
+ case 48:return F('按运算顺序解开三层算式，先动哪一步？',route('144 ÷ [（19 − 7）× 2]',v===1?'144 ÷ [12 × 2]':v===2?'（19 − 7）还没算':v===3?'中括号还没算':'先算哪一处？',v===1?'144 ÷ 24 ＝ 6':'从最里面开始'),['选一个运算符号，想想它在第几层。','先算小括号，再算中括号，最后做除法。','乘法在中括号里，里面的减法要先完成。','除法在括号外，要留到最后。'][v],v===1,C('原式','先减','先乘','先除'))
+ case 49:{
+  let b=Math.ceil(Math.max(0,14-6*v)/4),p=24*v+18*b
+  return F('14 人过河，每艘大船 6 座 24 元，小船 4 座 18 元。怎么最省？',tabPic([['船型','艘数','座位','费用'],['大船',v,v*6,v*24],['小船',b,b*4,b*18],['合计',v+b,v*6+b*4,p]],3),`用小船补足座位，空出 ${v*6+b*4-14} 座。共花 ${p} 元。${p===60?'没有空座，最省钱！':'换个搭配再比一比。'}`,p===60,R('大船',0,3,' 艘'))
+ }
+ case 50:{
+  let a=[[[0,1],[1,1],[2,1],[1,0]],[[1,0],[2,0],[0,1],[1,1],[2,1]],[[0,0],[0,1],[1,1]]][v]
+  return F('换个方向看积木，哪个方向能看见 5 格？','<div class="cubePair">'+cubes([[1,2,1],[0,1,1]])+pic(a.map(([x,y])=>boxAt(20+x*40,28+y*40,40,40,azure,ocean,1)).join('')+txt(80,137,['正面','上面','右面'][v],17),155,160)+'</div>',`看见 ${a.length} 格。`+['每一列只看到最高的那一摞。','从上面看，每一摞只露出一个顶面。','从右看，前排最高 2 层，后排 1 层。'][v],v===1,C('正面','上面','右面'))
+ }
+ case 51:return F('底层占 4 格，至少用几块能让中间的一摞高 3 层？',pic(repeatN(4,j=>repeatN(j===1?v:1,k=>boxAt(110+j*40,136-40*k,40,40,k?honey:azure,navy,0)))+txt(190,196,'共 '+(v+3)+' 块',16),210),`底层原来有 4 块，再摞 ${v-1} 块。`,v===3,R('高度',1,4,' 层'),(x,y)=>clamp(Math.ceil((176-y)/40),4,1))
+ case 52:case 54:case 69:{
+  let a=i===52?[37,46,63]:i===54?[25,7,4]:[6.4,2.68,7.32],p=i===54?' × ':' ＋ ',op=(x,y)=>round(i===54?x*y:x+y),d=i===69?10:100
+  let pairs=[[0,1],[0,2],[1,2]].map(([x,y])=>[a[x],a[y],a[3-x-y]]),[x,y,z]=pairs[v],n=op(x,y)
+  return F('试着配对，先凑出 '+d+'。',route(a.join(p),'（'+x+p+y+'）'+p+z,n+p+z+' ＝ '+op(n,z)),`先算出 ${n}，再和剩下的 ${z} 一起算。总结果不变。`,n===d,C(...pairs.map(([x,y])=>x+p+y)))
+ }
+ case 55:{
+  let x=34+24*v
+  return F('拖动分界线，把 6 行 13 列拆成 60 格和 18 格。',pic(scaleGrid(13,6,24,34,36,j=>j<v?azure:honey)+line(x,32,x,184,rust)+handle(x,108)+txt((34+x)/2,24,v+'列',15,ocean)+txt((346+x)/2,24,13-v+'列',15,rust)+txt(190,211,`6 × ${v}  ＋  6 × ${13-v}  ＝  78`,20),221),`蓝色 ${v*6} 格，黄色 ${78-v*6} 格。分界线挪到哪里，总数都是 78 格。`,v===10||v===3,R('蓝色',1,12,' 列'),x=>clamp((x-34)/24,12,1))
+ }
+ case 60:{
+  let a=['0.36','3.6','36','360']
+  return F('让 0.36 扩大到原来的 100 倍。',pic(repeatN(4,j=>chip(6+93*j,80,88,a[j],v===j?honey:azure,23))+arrow(50+93*v,38,50+93*v,73,rust)+txt(190,157,'0.36 × '+10**v+' ＝ '+a[v],20)),`小数点向右移动 ${v} 位，相当于乘 ${10**v}。`,v===2,R('右移',0,3,' 位'),x=>clamp((x-50)/93,3))
+ }
+ case 61:return F('已有 2 千克，再添多少克才是 2.035 千克？',route(v+' 克',v+' ÷ 1000 ＝ '+(v/1000).toFixed(3),'合计 '+(2+v/1000).toFixed(3)+' 千克'),`1 克是 0.001 千克。注意小数点后面 0 的位置。`,v===35,R('添上',0,400,' 克',5))
+ case 62:return F('改变千分位，找到四舍五入后刚好进到 10.00 的最小数。',track(9,v,'9.990','9.999','9.99'+v+' ≈ '+(v<5?'9.99':'10.00')),v<5?'千分位小于 5，舍去。':'千分位满 5，连续进位。保留两位小数，末尾 0 要写出来。',v===5,R('千分位',0,9),x=>pos(x,9))
+ case 64:{
+  let w=35*v,x=190-w/2,y=x+w,a=35*(v*v-7)/(2*v),h=v<7?Math.sqrt(105**2-a*a):0
+  let s=v<7?polygon(`${x},155 ${x+a},${155-h} ${y},155`):''
+  return F('调节第三根木条，找到能和 3、4 厘米围成三角形的最大整厘米数。',pic(s+line(x,155,y,155,leaf)+line(x,155,x+(v<7?a:105),155-h,ocean)+line(y,155,v<7?x+a:y-140,155-h,rust)+handle(y,155)+txt(190,190,v+' 厘米')+txt(190,23,`3 ＋ 4 ${v<7?'＞':v===7?'＝':'＜'} ${v}`)),v<7?'两条短边之和大于最长边，围得起来。':v===7?'恰好拉直，没有围出面积。':'两根木条之间还有空隙。',v===6,R('第三根',4,9,' 厘米'),x=>clamp((x-190)*2/35,9,4))
+ }
+ case 65:{
+  let w=Math.min(140,116/Math.tan(v*Math.PI/180)),h=w*Math.tan(v*Math.PI/180),a=180-2*v
+  return F('让两个底角一起变化，拼出等腰直角三角形。',pic(polygon(`${190-w},151 190,${151-h} ${190+w},151`,honey)+txt(190,141-h,a+'°')+txt(190-w,178,v+'°')+txt(190+w,178,v+'°')),`顶角是 180° − ${v}° − ${v}° ＝ ${a}°。这是${v===60?'等边':v===45?'等腰直角':v<45?'等腰钝角':'等腰锐角'}三角形。`,v===45,R('底角',25,70,'°',5))
+ }
+ case 66:return F('画一条对角线，把四边形分成三角形。',v===0?pic(polygon('35,160 93,28 302,28 347,160')):v===1?lessonPic(66):pic(polygon('35,160 93,28 347,160',mint,leaf)+polygon('93,28 302,28 347,160',honey,rust)+txt(250,75,'180°')+txt(136,125,'180°')),v?'不管连哪条对角线，都分成两个三角形，内角和为 360°。':'找一对不相邻的顶点。',v!==0,C('原图','左下连右上','左上连右下'))
+ case 67:case 68:{
+  let a=i===67,b=a?368:720,k=a?200+v*10:340+v,z=a?b+k:b-k
+  return F(a?'改变第二个加数的十分位，让和变成 6.38。':'调整减数的百分位，让差为 3.74。',stackMath([tenth(b),(a?'＋ ':'− ')+tenth(k),tenth(z)],['小数点对齐',a?'调整十分位':'调整百分位',a?'和':'差'],[2]),a?(v>=4?'十分位满十，要向个位进 1。':'十分位还没满十，不用进位。'):v?'百分位不够减，先借 1。十分位也不够，再向个位借 1。':'百分位都是 0，十分位不够减，向个位借 1。',z===(a?638:374),R(a?'十分位':'百分位',0,9))
+ }
+
+ case 70:{
+  let a=[[190,6,190,194],[92,100,288,100],[101,11,279,189],[101,189,279,11],[150,6,150,194]][v]
+  let path=['109,19 190,19 190,181 109,181','109,19 271,19 271,100 109,100','109,19 109,181 271,181','109,19 109,181 271,19','109,19 150,19 150,181 109,181'][v]
+  return F('试着沿红线对折。找出不能重合的一条。',pic(boxAt(109,19,162,162,azure,ocean,0)+polygon(path,honey,'none')+line(...a,rust,'stroke-dasharray="7 5"')),v===4?'左右两边宽度不同，折不过来。其余四条都是对称轴。':'蓝色和黄色沿红线对折可以完全重合。',v===4,C('竖中线','横中线','对角线 ↘','对角线 ↗','偏左竖线'))
+ }
+ case 73:return F('把黄色小块拖进缺口，拼成一个完整的长方形。',pic(polygon('54,20 334,20 334,77 299,77 299,112 334,112 334,160 54,160',azure)+boxAt(299,77,35,35,'none',rust,0)+boxAt(19+35*v,77,35,35,honey,rust,0)+handle(36+35*v,94)+txt(195,187,'8 米')+txt(354,65,'4 米',13)),v===8?'没有空隙或重叠了！原面积也是 8 × 4 ＝ 32 平方米。':v?'小块还在蓝色区域上面，往右移到缺口。':'移动小块的位置，它的面积不会变。',v===8,R('右移',0,8,' 米'),x=>clamp((x-36)/35,8))
+ case 74:return F('把右筐的梨移到左筐，让两边一样多。',pic([6+v,10-v].map((n,j)=>{
+  let x=39+186*j
+  return boxAt(x,38,117,112,'#fff5cc','#98613e')+repeatN(n,k=>pin(x+20+k%4*25,128-33*Math.floor(k/4),j===0&&k>=6?rust:leaf,10))+txt(x+58,181,n+' 个')
+ }).join('')+arrow(216,89,166,89)),v===2?'两筐各有 8 个。这就是 16 个梨分成两份的平均数。':`两边还差 ${Math.abs(4-2*v)} 个。每移一个，左边多一个，右边少一个。`,v===2,R('移到左边',0,5,' 个'),null,'点右筐，把一个梨送到左边。点左筐可以送回去。')
+ case 76:{
+  let a=32+11*v,b=4+v,exact=Number.isInteger(a*10/b),avg=exact?a/b:(a/b).toFixed(2)
+  return F('甲组 4 人平均跳 8 下。乙组平均跳 11 下，乙组几人时合起来平均跳 9 下？',tabPic([['小组','人数','平均','总数'],['甲',4,8,32],['乙',v,11,11*v],['合计',b,exact?avg:"约 "+avg,a]],3),`总数除以总人数，${a} ÷ ${b} ${(exact?"＝ ":"≈ ")+avg}。`,v===2,R('乙组',1,4,' 人'))
+ }
+ case 77:{
+  let a=[30,35,29][v],b=[12,13,10][v]
+  return F('给探险队选午餐。能量至少 30 点，油脂不超过 12 点。',tabPic([['餐单','能量','油脂'],['甲',30,12],['乙',35,13],['丙',29,10]],v+1),`能量 ${a} 点，油脂 ${b} 点。`+['两个条件都满足，刚好等于界限也可以。','油脂超过上限 1 点。','能量还差 1 点。'][v],v===0,C('甲餐','乙餐','丙餐'),null,'点餐单中的一行，检查它满足哪些条件。')
+ }
+ case 78:case 79:{
+  let bird=i===78,n=bird?6:10,t=bird?16:24,k=bird?2:1,z=n*2+v*k
+  let rows=repeatN(n,j=>{
+   let on=swapped?swapped.includes(j):j<v
+   let glyph=bird?icon(on?'bunny':'bird',45):'<span>'+ (on?'●●●':'●●')+'</span>'
+   return `<div class="swapItem ${on?'second':''}" data-swap="${j}">${glyph}<b>${bird?on?'兔':'鸡':on?'三轮':'两轮'}</b></div>`
+  })
+  return F(bird?'6 只小动物，点一点，让它们一共有 16 条腿。':'10 辆车，换一换，让轮子一共有 24 个。',`<div class="swapSet ${bird?'':'cars'}">${rows}</div><b class="swapEq">${n-v} × 2 ＋ ${v} × ${k+2} ＝ ${z}</b>`,`${bird?'腿':'轮子'}一共有 ${z} ${bird?'条':'个'}。${count(z,t)}每换成一${bird?'只兔':'辆三轮车'}，就多 ${k} ${bird?'条腿':'个轮子'}。`,z===t,R(bird?'兔子':'三轮车',0,n,bird?' 只':' 辆'),null,bird?'点一只鸡变成兔子，再点兔子就能换回来。':'点一辆车，在两轮和三轮之间切换。')
+ }
+ case 80:{
+  let n=490+v,t=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
+  return F('列车从 08:10 出发，拖动黄点到 09:35。',track(20,v/5,'08:10','09:50',t),v<50?`路上过了 ${v} 分钟，还差 ${50-v} 分钟到 09:00。`:`到 09:00 用了 50 分钟，再走 ${v-50} 分钟，共 ${v} 分钟。`,v===85,R('经过',0,100,' 分钟',5),x=>pos(x,20)*5)
+ }
+ case 81:{
+  let a=200+20*v
+  return F('10 人出游，成人 40 元、儿童 20 元。几名成人时总价刚好等于团体票？',tabPic([['方案','费用','300 元剩余'],['按年龄',a,300-a],['团体票',260,40]],a===260?-1:a<260?1:2),`${v} 名成人和 ${10-v} 名儿童。`+(a===260?'两种都花 260 元。':(a<260?'按年龄买':'团体票')+'便宜 '+Math.abs(a-260)+' 元。'),a===260,R('成人',1,5,' 人'))
+ }
+ default:throw Error('没有互动图 '+i)
+ }
+}
+
+function exampleInside(id){
+ let a=knowledge[id]
+ return '<div class="kcIntro">'+icon('book',28)+'<p>'+a.meaning+'</p></div><div class="kcQ"><strong>例题</strong><span>'+a.example+'</span></div><div class="kcMain"><figure class="drawing openLab" tabindex="0" role="button" onclick="enterLab(this)" onkeydown="if(event.key===&quot;Enter&quot;||event.key===&quot; &quot;){event.preventDefault();enterLab(this)}" aria-label="'+skills[id].name+'，动手试一试">'+lessonPic(id)+'<span class="playLab"><span aria-hidden="true">▶ </span><span>动手试一试</span></span></figure>'+stepsHTML(a.steps)+'</div><div class="care"><b>别弄混</b><p>'+a.watch+'</p></div>'
+}
+function card(id){
+ let s=skills[id];chosenBook=+(s.u>=split)
+ panel(s.name,cardInside(id)+'<div class="row wrap cardActions">'+btn('一起练 · 3 题','start('+id+',true)','gold')+btn('单元混合练习','mix(true,'+s.u+')','blue')+'</div>','choose()',btn('全屏','full()'),'knowledge')
+}
+function readCard(specific=false){
+ if(document.querySelector('#readCard'))return
+ if(review&&!solved)clean=false
+ let resumeClock=teacher&&!!tick
+ if(resumeClock)timer()
+ let d=document.createElement('dialog')
+ d.id='readCard';d.className='panel knowledge';d.setAttribute('aria-labelledby','cardHeading')
+ d.innerHTML='<header><h2 id="cardHeading">'+(specific?'本题解析':'知识卡')+' · '+skills[lesson].name+'</h2>'+btn('回到题目',"document.getElementById('readCard').close()")+'</header>'+(specific?detailInside(lesson,q):cardInside(lesson))
+ document.body.appendChild(d)
+ d.onclose=()=>{d.remove();if(resumeClock&&teacher&&$('#clock')&&!tick)timer()}
+ d.onclick=e=>{if(e.target===d){let b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}}
+ d.showModal();d.scrollTop=0
+}
+
+// 解析只使用本题数据。知识卡中的例题和解答分开显示。
+function solvedPicture(t){
+ if(t.kind==='point'||t.kind==='bar'||t.kind==='angle'){
+ let v=document.querySelector('#puzzle svg')?.cloneNode(true)
+ if(v){v.querySelectorAll('.pt').forEach(p=>{p.removeAttribute('onclick');p.style.pointerEvents='none'});return v.outerHTML}
+ }
+ return t.v||''
+}
+function explain(id,t){
+ let p=t.p,a=t.a,w=t.why,nums=s=>(s.match(/\d+(?:\.\d+)?/g)||[]).map(Number),n=nums(p),[x,y,z]=n,picHTML=solvedPicture(t),steps=[skills[id].tip,w],answerText=a
+ let use=(...s)=>steps=s
+ if(t.kind==='choice'&&!picHTML&&[3,59,77].includes(id)){
+ picHTML=tabPic([['选项','内容'],...t.opts.map((o,i)=>['ABC'[i],o])],t.opts.indexOf(a)+1)
+ }
+ if([0,1,2,4,5].includes(id)){
+ let value=id===2?Number(a):id===4&&p.includes('完整')?+a:x
+ if(value>=10000){
+ let s=String(value),g=s.slice(-4),m=s.slice(-8,-4),b=s.slice(0,-8)
+ picHTML=groups(b||'—',m||'—',g,'从右往左，四位一级')
+ }
+ if(id===1)use('先找到亿级、万级和个级。最高级直接读，后面的每一级按四位来读。',w,'从末位往前检查，每级末尾的 0 都不用读出来。')
+ if(id===2)use('找出“亿”和“万”，从最高级依次往下写。',w,'把写出的数读一遍，应该正好是“'+cn(+a)+'”。')
+ if(id===5){
+ let d=p.includes('亿')?1e8:1e4,u=d===1e8?'亿':'万'
+ use('先分出整数部分，'+x+' 里有 '+Math.floor(x/d)+' 个'+u+'，余下 '+(x%d)+'。',w,'所以 '+x+' ≈ '+a+' '+u+'。题目只需填 '+a+'。')
+ }
+ }
+ if(id===3){
+ let b=[...t.opts].sort((u,v)=>+u- +v),other=p.includes('最小')?b[1]:b.at(-2),j=[...a].findIndex((d,k)=>d!==other[k])
+ let why=a.length!==other.length?'位数不同，'+a+' 有 '+a.length+' 位，'+other+' 有 '+other.length+' 位。':'从左往右数，'+a+' 和 '+other+' 在第 '+(j+1)+' 位首次不同，分别是 '+a[j]+' 和 '+other[j]+'。'
+ use(skills[id].tip,why,w)
+ }
+ if(id===7&&p.includes('珠'))use('这一档里，上珠算 5，下珠每颗算 1。','有 '+y+' 颗下珠靠梁，合计 '+y+'。','两部分相加，5＋'+y+'＝'+a+'。')
+ if(id===8&&p.includes('张纸'))use('先求组数，100000000 ÷ 100＝1000000（组）。','一组 1 厘米，总厚度是 1000000 厘米。','厘米换成米要除以 100，所以高 10000 米。')
+ if(id===9)picHTML=lessonPic(9)
+ if(id===10&&!t.v)use('转 1 周是 360°，而 1 个直角是 90°。',w,'4 个 90° 加起来正好是 360°。')
+ if(id===11||id===12){
+ use('顶点对中心，蓝色边指向右边的 0°，从右往左读。',w,Number(a)===180?'两条边正好在同一直线上，方向相反，是平角。':Number(a)<90?'红边还没有转到竖直方向，是锐角。':'红边已越过竖直方向，且不到平角，是钝角。')
+ answerText=a+'°'
+ }
+ if(id===13){let all=p.includes('周')?360:p.includes('平角')?180:90;use('整个角是 '+all+'°。已知的 '+x+'° 是其中一部分。',w,'把两部分相加检查，'+x+'°＋'+a+'°＝'+all+'°。');answerText=a+'°'}
+ if(id===15||id===16){
+ let b=id===15?x:y,d=id===15?y:x,k=d%10,m=d-k
+ picHTML=stackMath([String(b),'× '+d,String(b*k),String(b*m),a],['第一个乘数','拆成 '+m+' 和 '+k,b+' × '+k,b+' × '+m,'相加得积'],[2,4])
+ use('把 '+d+' 按数位拆成 '+m+' 和 '+k+'。','个位这一行是 '+b+' × '+k+'＝'+b*k+'。十位这一行是 '+b+' × '+m+'＝'+b*m+'。','加起来是 '+b*k+'＋'+b*m+'＝'+a+'。'+(id===16?'所以共有 '+a+' 块矿石。':''))
+ }
+ if(id===17)use('对照两道乘法，先比较 '+x+' 和 '+n[3]+'，再比较 '+y+' 和 '+n[4]+'。',w,'原来的积是 '+z+'，现在 '+n[3]+' × '+n[4]+'＝'+a+'。')
+ if(id===18){let less=p.includes('比小兔多');use(less?'松鼠比小兔多，所以小兔的松果数应该小于 '+x+'。':p.includes('用掉')?'原有数量分成用掉和剩下两部分。':'全天数量由上午和下午两部分组成。',w,less?'验证一下，'+a+'＋'+y+'＝'+x+'，正好还原松鼠的数量。':'用总数反查其中一部分，'+a+'－'+y+'＝'+x+'。')}
+ if(id>=19&&id<=22){
+ let [first,second,all]=[['每份数','份数','总数'],['单价','数量','总价'],['速度','时间','路程'],['工作效率','工作时间','工作总量']][id-19]
+ let seekFirst=/每袋几颗|每张几元|平均每小时|平均每天/.test(p),seekSecond=/几倍|能买几件|用几小时|需几小时/.test(p)
+ let which=seekFirst?first:seekSecond?second:all
+ let v1=seekFirst?+a:seekSecond?Math.min(x,y):x,v2=seekFirst?Math.min(x,y):seekSecond?+a:y,whole=seekFirst||seekSecond?Math.max(x,y):+a
+ let noun=id===19&&p.includes('几倍')?'倍数':which
+ picHTML=tabPic([[first,second,all],[v1,v2,whole]],1)
+ if(which===all)use(first+' × '+second+'＝'+all+'。题目要求的是'+all+'。','有 '+v2+' 份一样多，每份是 '+v1+'，合在一起用乘法。',v1+' × '+v2+'＝'+whole+'。验算 '+whole+' ÷ '+v2+'＝'+v1+'。')
+ else{
+ let divisor=seekFirst?v2:v1
+ use('已知'+all+'和'+(seekFirst?second:first)+'，题目要求的是'+noun+'。',seekFirst?'把 '+whole+' 平均分成 '+v2+' 份，求其中一份的量。':'要看 '+whole+' 里面有几个 '+v1+'，用除法来算。',whole+' ÷ '+divisor+'＝'+a+'。验算 '+v1+' × '+v2+'＝'+whole+'。')
+ }
+ }
+ if(t.kind==='point'){answerText='图中绿色标记处';use(skills[id].tip,w,id===71?'两点应当在同一行，到轴的格数相同。':id===24||id===63?'检查新画的线段有没有和底边或直线形成直角。':id===25?'检查新线段是否水平。数格子时不要把起点也算一格。':'从起点沿格线再走一次，数格子的间隔，不数起点。')}
+ if(id===29&&p.includes('38'))picHTML=lessonPic(29)
+ if(id===30){let [d,l,h,v]=nums(w);use('纵轴一格代表 '+d+' 只。',w,p.includes('多几')?h+'－'+l+'＝'+a+'（只）。':p.includes('共有')?l+'＋'+h+'＋'+v+'＝'+a+'（只）。':'松林的直条有 '+l/d+' 格，'+l/d+' × '+d+'＝'+a+'（只）。')}
+ if(id===31){answerText=a+' 格';use('看清每格代表 '+t.data+' 枚贝壳。',w,'从 0 往上数 '+a+' 格，顶端对着 '+x+'，和记录一样。')}
+ if(id===32||id===75){let [l,h,v,L,H,V]=nums(w);use('先用图例区分昨天和今天，再看题目要比较哪个地点。','昨天是 '+[l,h,v].join('、')+' 只，今天是 '+[L,H,V].join('、')+' 只。',p.includes('一共')?'今天共 '+(L+H+V)+' 只，昨天共 '+(l+h+v)+' 只。相减得 '+a+' 只。':p.includes('湖边')?'湖边相差 '+H+'－'+h+'＝'+a+'（只）。':'山谷的橙色条对应 '+V+'，所以是 '+V+' 只。')}
+ if(id===35&&p.includes('长'))use('长方形面积＝长 × 宽。',x+' × '+y+'＝'+x*y+'（平方米）。',x*y+' ÷ 10000＝'+a+'（公顷）。')
+ if(id===37&&!p.includes('估算'))use('把两个数都除以 10，商不变。',x+' ÷ '+y+'＝'+x/10+' ÷ '+y/10+'＝'+a+'。','验算 '+a+' × '+y+'＝'+x+'。')
+ if(id===38&&x===196)picHTML=lessonPic(38)
+ if(id===39){
+ let b=Math.floor(x/10),m=Math.floor(b/y),rest=x-m*y*10
+ if(p.includes('几位'))use('前两位组成的数是 '+b+'。',b+' ＜ '+y+'，前两位不够除，要看到个位。','商的第一位写在个位，所以商只有一位。实际的商是 '+x/y+'。')
+ else use('先看 '+b+' 个十。'+b+' ÷ '+y+' 商 '+m+'，余 '+(b-y*m)+'。','落下个位的 '+x%10+'，得到 '+rest+'。再算 '+rest+' ÷ '+y+'＝'+(rest/y)+'。',w)
+ }
+ if(id===40){
+ let c=Math.floor(x/y),left=x%y
+ use(x+' ÷ '+y+'＝'+c+' 余 '+left+'。','装满 '+c+' 盒用掉 '+y*c+' 枚，还有 '+left+' 枚。',p.includes('至少')?'剩下的也要装走，所以需要 '+c+'＋1＝'+a+'（盒）。':p.includes('还剩')?'问剩下的数量，看余数，剩 '+a+' 枚。':'问装满的盒数，看商，只能装满 '+a+' 盒。')
+ }
+ if(id===42){let prep=n[3]+(p.includes('拿茶叶')?1:0);use('接水、烧水、泡茶这三步必须先后做。','准备工作共需 '+prep+' 分钟，比烧水的 '+y+' 分钟短，可以同时完成。',w)}
+ if(id===43){if(z===3)picHTML=lessonPic(43);use(z+' 张饼共有 '+2*z+' 个面，每轮能烙 2 个面，至少要 '+z+' 轮。',z===2?'每张先烙正面，再一起翻到反面。':z===3?'三轮分别烙甲乙、甲丙、乙丙，保证每张的两面都烙到。':'先把两张一起烙完，用 2 轮。余下三张轮换着烙，用 3 轮。',z+' × '+y+'＝'+a+'（分钟）。')}
+ if(id===44)picHTML=lessonPic(44)
+ if(id===45||id===46)use(skills[id].tip,w,'把 '+a+' 填回方框，得到 '+p.split('，')[0].replace('□',a)+'，等式成立。')
+ if(id===49){let options=Array.from({length:Math.ceil(x/6)+1},(_,j)=>{let small=Math.max(0,Math.ceil((x-6*j)/4));return [j,small,j*6+small*4,j*24+small*18+' 元']});picHTML=tabPic([['大船','小船','座位','费用'],...options],1+options.findIndex(o=>o[3]===a+' 元'));use('从 0 艘大船开始，每次多租一艘大船，再配能坐下剩余乘客的最少小船数。','每个方案都要有至少 '+x+' 个座位。费用按大船每艘 24 元、小船每艘 18 元相加。',w+' 最少花 '+a+' 元。')}
+ if(id===50&&p.includes('正面'))picHTML=lessonPic(50)
+ if(id===51&&p.includes('最少'))picHTML=lessonPic(51)
+ if(id===52&&t.kind==='num')use('把 '+x+' 和 '+z+' 放在一起，先凑成 100。',n.length===4?y+'＋'+n[3]+' 也正好是 100。':'还剩下一个加数 '+y+'。',n.length===4?'100＋100＝200。':'100＋'+y+'＝'+a+'。')
+ if(id===53)use('把连续减去的两个数合在一起。',y+'＋'+z+'＝100。',x+'－100＝'+a+'。')
+ if(id===54)use('找一对乘起来能凑整的数。',x+' × '+z+'＝'+x*z+'。',x*z+' × '+y+'＝'+a+'。')
+ if(id===55){
+ if(y===102)use('把 102 拆成 100＋2。','两部分分别乘 '+x+'，得到 '+x*100+' 和 '+x*2+'。',x*100+'＋'+x*2+'＝'+a+'。')
+ else if(y===99)use('把 99 看成 100－1。','先算 100 份，再去掉多算的 1 份。',x*100+'－'+x+'＝'+a+'。')
+ else use('两个乘积都有相同的乘数 '+x+'。','合起来是 '+x+' ×（37＋63）。',x+' × 100＝'+a+'。')
+ }
+ if(id===56)use('连续除以两个数，可以除以这两个数的积。',y+' × '+z+'＝'+y*z+'。',x+' ÷ '+y*z+'＝'+a+'。')
+ if(id===57)use('一整米平均分成 '+y+' 份，每份是 1 ÷ '+y+'＝'+1/y+' 米。','取 '+z+' 份，就是 '+z+' 个 '+1/y+' 米。','合起来是 '+a+' 米。')
+ if(id===60)use(skills[id].tip,w,'把小数点反方向移动相同位数，应该回到 '+x+'。')
+ if(id===62&&p.includes('9.996'))picHTML=lessonPic(62)
+ if(id===64)use('已知的两条边合计 '+x+'＋'+y+'＝'+(x+y)+'（厘米）。','第三边必须小于 '+(x+y)+' 厘米，也必须大于两边之差 '+(y-x)+' 厘米。',w)
+ if(id===66)use('先看是三角形还是四边形，确定内角和。',p.includes('等腰')?'两个底角相等，要把去掉顶角后的度数平均分成两份。':'从内角和中减去已知角的度数。',w.replace('，就能得到所求角度。','＝'+a+'°。'))
+ if(id===67||id===68){
+ let plus=id===67,b=Math.round(x*100),c=Math.round(y*100),low=b%10,other=c%10,ones=Math.floor(b/10)%10,tens=Math.floor(c/10)%10
+ let v=plus?low+other:low-other,shift=plus?+(v>=10):-Number(v<0),middle=ones+shift+(plus?tens:-tens),sign=plus?'＋':'－'
+ let last=Math.floor(b/100)+(plus?Math.floor(c/100):-Math.floor(c/100))+Math.floor(middle/10)
+ picHTML=stackMath([x.toFixed(2),sign+' '+y.toFixed(2),Number(a).toFixed(2)],['对齐小数点','从右往左算',plus?'和':'差'],[2])
+ use('补齐两位小数。百分位 '+low+sign+other+(v<0?' 不够减，借 1 当 10，得到 '+(10+v):'＝'+v)+(v>=10?'，写 '+v%10+' 进 1。':'。'),
+ '十分位'+(shift===1?'要加上进来的 1，':shift===-1?'刚借出 1，':'')+(middle<0?'还不够减，要再向左借 1，写 '+(middle+10):'算出 '+middle)+(middle>=10?'，写 '+middle%10+' 进 1。':'。'),
+ '整数部分算得 '+last+'。结果是 '+a+'，用'+(plus?'减法':'加法')+'检查，'+a+(plus?'－':'＋')+y+'＝'+x+'。')
+ }
+ if(id===70&&p.startsWith('正方形'))picHTML=lessonPic(70)
+ if(id===68&&x===10){
+ let c=Math.round(y*100),d=c%10,ten=Math.floor(c/10)%10
+ use('10.00 的小数部分有两个 0。先把 1 个十换成 10 个一，再把其中的 1 个一换成 10 个十分之一。现在有 9 个一和 10 个十分之一。',
+ d?'再从十分位借 1 给百分位。百分位 10－'+d+'＝'+(10-d)+'，十分位 9－'+ten+'＝'+(9-ten)+'。':'百分位都是 0，十分位算 10－'+ten+'＝'+(10-ten)+'。',
+ '算完要找回 '+a+' 元。验算 '+a+'＋'+y+'＝10（元）。')
+ if(c%100===0)use('价钱是整元，小数部分都是 0。','从 10 元中减去 '+y+' 元，得到 '+a+' 元。','验算 '+a+'＋'+y+'＝10（元）。')
+ }
+ if(id===74){
+ if(p.includes('两筐'))use('两筐相差 '+y+'－'+x+'＝'+(y-x)+' 个。','每移 1 个，一边少 1 个，另一边多 1 个，相差数减少 2 个。','所以要移 6 ÷ 2＝3 个。移完后两筐各有 '+(x+3)+' 个。')
+ else if(p.includes('平均每天几个'))use('把三天收获的数量合在一起。',x+'＋'+y+'＋'+z+'＝'+(x+y+z)+'（个）。',(x+y+z)+' ÷ 3＝'+a+'（个）。')
+ else use('用平均数乘天数求总数。','4 天共有 '+y+' × 4＝'+4*y+' 个。','最后一天收了 '+4*y+'－'+n[3]+'＝'+a+' 个。')
+ }
+ if(id===76){
+ if(p.includes('蓝队'))use('人数不同，比每人的平均成绩。','蓝队每人 '+y+' ÷ '+x+'＝'+y/x+' 颗。红队每人 '+n[3]+' ÷ '+z+'＝'+n[3]/z+' 颗。',w)
+ else if(p.includes('甲组'))use('先分别算两组的总成绩。','甲组 '+x+' × '+y+'＝'+x*y+' 下，乙组 '+z+' × '+n[3]+'＝'+z*n[3]+' 下。','合计 '+(x*y+z*n[3])+' 下，共 '+(x+z)+' 人，平均每人 '+a+' 下。')
+ else use('先用原来的平均数乘轮数。','原来有 '+x*y+' 颗，再加上 '+n[3]+' 颗。','新总数 '+(x*y+n[3])+' 除以 6，平均每轮 '+a+' 颗。')
+ }
+ if(id===77)use('“至少 '+x+'”表示能量可以是 '+x+' 或更高。','“不超过 '+y+'”表示油脂最多是 '+y+'。','能量 '+x+'、油脂 '+(y-1)+' 这一份同时满足两个条件。')
+ if(id===78){
+ picHTML=animals(x,+a)
+ use('假设 '+x+' 只全是鸡，只有 '+x+' × 2＝'+2*x+' 条腿。','还差 '+y+'－'+2*x+'＝'+(y-2*x)+' 条。每把一只鸡换成兔，多出 4－2＝2 条腿。','兔有 '+(y-2*x)+' ÷ 2＝'+a+' 只，鸡有 '+(x-a)+' 只。检查 '+(x-a)+' × 2＋'+a+' × 4＝'+y+'。')
+ answerText=a+' 只兔'
+ }
+ if(id===79){
+ let b=n[3],k=n[2]
+ use('全按每份 '+x+' 来算，'+k+' 份共 '+x*k+'。','实际比假设多 '+b+'－'+x*k+'＝'+(b-x*k)+'，每次替换增加 '+y+'－'+x+'＝'+(y-x)+'。','所以要替换 '+(b-x*k)+' ÷ '+(y-x)+'＝'+a+' 份。')
+ }
+ if(id===80&&p.includes('星光号'))use(skills[id].tip,p.includes('10:10')?'从 10:10 倒推 20 分钟是 09:50，列车必须在此之前到站。':'在表中找到对应车次，再从较早的时刻数到下一个整点。',w)
+ if(id===81&&y===8)use('先看总人数是否达到 10 人。',x+'＋'+y+'＝'+(x+y)+'（人）。按年龄买票需 '+x+' × 40＋'+y+' × 20＝'+(40*x+20*y)+' 元。',w)
+ if(id===6&&p.includes('再添'))use('相邻计数单位的进率是 10，10 个一千万就是一亿。','已经有 1 个一千万。','还要添 10－1＝9 个一千万。')
+ if(id===7&&p.includes('规律'))use('观察两个积，121 的中间是 2，12321 的中间是 3。','乘数有几个 1，积就从 1 数到几，再倒着数回 1。','这里有 4 个 1。从 1 数到 4 再退回 1，得到 1234321。可以用计算器验证。')
+ if(id===8&&p.includes('米重'))use('1 亿里面有 10000 个 1 万，所以有 10000 组。','每组重 '+a*100+' 克，全部重 '+a*100+' × 10000＝'+a*1000000+' 克。','1000000 克是 1 吨，所以合计 '+a+' 吨。')
+ if(id===8&&p.includes('箱'))use('一亿写作 100000000，一万写作 10000。','每箱装一万，箱数用总数除以每箱的数量。','100000000 ÷ 10000＝10000（箱）。')
+ if(id===14&&p.includes('估'))use('298 接近整百数 300，21 接近整十数 20。','3 × 2＝6，两个乘数末尾一共 3 个 0。','300 × 20＝6000，所以原来的积约是 6000。')
+ if(id===35&&p.includes('果园'))use('1 公顷＝10000 平方米。',x+' 公顷就是 '+x+' 个 10000 平方米。',x+' × 10000＝'+a+'（平方米）。')
+ if(id===36&&p.includes('多少平方千米'))use('1 平方千米＝1000000 平方米。','从平方米换成平方千米，要看有几个 1000000。',x+' ÷ 1000000＝'+a+'（平方千米）。')
+ if(id===41&&p.includes('余'))picHTML=lessonPic(41)
+ if(id===48){
+ if(!p.includes('（'))use('乘除同级，没有括号时从左往右算。','先算 72 ÷ 8＝9。','再算 9 × '+z+'＝'+a+'。')
+ else if(x===72)use('先算括号里的 8＋'+z+'＝'+(8+z)+'。','接着算乘法，'+(8+z)+' × 3＝'+(8+z)*3+'。','最后做减法，72－'+(8+z)*3+'＝'+a+'。')
+ else use('小括号里先算 '+y+'－'+z+'＝12。','再算中括号里的 12 × 2＝24。','最后算 144 ÷ 24＝6。')
+ }
+ if(id===58&&p.includes('共有'))use('把这个小数读到千分位，最右边的 5 表示 5 个千分之一。','从各位合起来看，十分位代表 300 个千分之一，百分位代表 '+(+a-305)+' 个千分之一。','300＋'+(+a-305)+'＋5＝'+a+'，一共有 '+a+' 个 0.001。')
+ if(id===61){
+ if(p.includes('平方'))use('1 米＝10 分米。边长同时乘 10，面积就乘 100。','1 平方米＝100 平方分米。',x+' × 100＝'+a+'（平方分米）。')
+ else if(p.includes('克'))use('1 千克＝1000 克，先把 '+y+' 克换成千克。',y+' ÷ 1000＝'+y/1000+'（千克）。','再加上 2 千克，2＋'+y/1000+'＝'+a+'（千克）。')
+ else use('1 米＝100 厘米。','从厘米换成米要除以 100，小数点向左移动两位。',x+' ÷ 100＝'+a+'（米）。')
+ }
+ if(id===69){
+ if(p.includes('2.68'))use('用加法结合律，先让后两个小数凑整。','2.68＋7.32＝10。','再算 '+x+'＋10＝'+a+'。')
+ else if(x===20)use('连续减两个数，可以一次减去它们的和。','3.75＋6.25＝10。','20－10＝10。')
+ else use('减号后面有括号，先算括号内的加法。',y+'＋1.5＝'+round(y+1.5)+'。','最后算 15－'+round(y+1.5)+'＝'+a+'。')
+ }
+ if(id===80){
+ if(p.includes('全程'))use('松果号在 08:10 发车，09:35 到站。','从 08:10 到 09:00 有 50 分钟，到 09:35 又过了 35 分钟。','全程用了 50＋35＝85（分钟）。')
+ if(p.includes('10:10'))use('到站后还需要步行 20 分钟。','从 10:10 倒推 20 分钟，要在 09:50 前到站。','松果号 09:35 到，步行后是 09:55。另外两班到站都晚于 09:50。')
+ }
+ if(id===81&&x===5)use('共 10 人，满足团体票的条件。','按年龄买票，5 × 40＋5 × 20＝300（元）。团体票需 10 × 26＝260（元）。','比较两种价格，300－260＝40，团体票省 40 元。')
+ if(id===81&&y===3)use('一共 2＋3＝5 人，不够买团体票。','成人票要 40 × 2＝80 元，儿童票要 20 × 3＝60 元。','合计 80＋60＝140（元）。')
+ if(t.kind==='num'&&answerText===a){
+ let suffix=({
+ 8:p.includes('箱')?'箱':p.includes('张纸')?'米':'吨',
+ 10:'个直角',16:'块',18:p.includes('金币')?'枚':p.includes('松果')?'颗':'张',
+ 19:p.includes('几倍')?'倍':p.includes('糖')?'颗':'枚',20:p.includes('几件')?'件':'元',
+ 21:p.includes('用几小时')?'小时':p.includes('平均每小时')?'千米/时':'千米',22:p.includes('几小时')?'小时':p.includes('平均每天')?'件/天':'袋',
+ 24:'厘米',26:'厘米',27:'个',29:'票',30:'只',32:'只',35:p.includes('多少平方米')?'平方米':'公顷',36:p.includes('多少平方千米')?'平方千米':'公顷',39:p.includes('几位')?'位':'',40:p.includes('剩')?'枚':'盒',42:'分钟',43:'分钟',49:'元',50:'格',51:'块',57:'米',60:p.includes('克')?'克':'',61:p.includes('平方')?'平方分米':p.includes('克')?'千克':'米',62:p.includes('亿')?'亿':'',63:'条',64:'厘米',65:'°',66:'°',67:p.includes('克')?'克':'',68:p.includes('元')?'元':'',70:'条',73:'平方米',74:'个',75:'只',76:p.includes('跳')?'下':'颗',79:p.includes('轮')?'辆':'张',80:'分钟',81:'元'
+ })[id]
+ if(suffix)answerText+=suffix==='°'?'°':' '+suffix
+ }
+ return {steps,answerText,picHTML}
+}
+function detailInside(id,t){
+ const d=explain(id,t)
+ return '<div class="kcQ"><strong>原题</strong><span>'+t.p+'</span></div><div class="'+(d.picHTML?'kcMain':'detailText')+'">'+(d.picHTML?'<figure class="drawing">'+d.picHTML+'</figure>':'')+stepsHTML(d.steps)+'</div><div class="proof">答案　'+d.answerText+'</div>'
+}
+
+function start(id,t=false){
+ let s=skills[id]
+ if(!t){save.last=id;book=save.book=+(s.u>=split);persist()}
+ begin([0,1,2].map(i=>({id,q:s.make(i)})),t?'class':'single',t?'card('+id+')':'unitView('+s.u+')')
+}
+function mix(t,u){
+ let b=t?chosenBook:book,ss=u==null?skills.filter(s=>+(s.u>=split)===b):units[u].list
+ let a=shuffle(ss),n=Math.min(6,a.length*3)
+ begin(Array.from({length:n},(_,i)=>({id:a[i%a.length].id,q:a[i%a.length].make((Math.floor(i/a.length)+i%a.length)%3)})),t?'classmix':'mix',t?'choose()':u==null?'mapView()':'unitView('+u+')')
+}
+function begin(d,m,back){
+ mode=m;teacher=m.startsWith('class');review=m==='wrong'||m==='plan';practice=m==='mix'||m==='classmix';returnTo=back;deck=d;earned=index=0;question()
+}
+const missions=['破译草原路标','修好风车指针','把矿石装上车','帮小店算清账','修好木桥','记录沿岸发现','规划新农场','分装备用齿轮','赶上茶会','启动魔法列车','看清水晶塔','打开城堡大门','测量露珠','搭一座帐篷','帮糖果店找零','走出镜像森林','比一比大丰收','清点小动物','和星兔去旅行']
+function track(){
+ let dx=74/(deck.length+1)
+ return '<div class="track trip'+skills[lesson].u%4+'">'+Array.from({length:deck.length},(_,i)=>'<img alt="" width="26" class="prize '+(i<earned?'picked':'')+'" style="left:'+(10+(i+1)*dx)+'%" src="'+art.star.toDataURL()+'">').join('')+(save.pal==null?'':'<img alt="" class="buddy" width="27" style="left:'+Math.max(5,10+earned*dx-6)+'%" src="'+art[PALS[save.pal]].toDataURL()+'">')+'<img class="player" width="44" style="left:'+(10+earned*dx)+'%" src="'+art.bunny.toDataURL()+'" alt=""><img width="49" style="left:89%" src="'+art.chest.toDataURL()+'" alt=""></div>'
+}
+function familyBar(){
+ return '<div class="row familyBar">'+btn('<span class="timer" id="clock">60 秒 ▶</span>','timer()','small')+btn('重置计时','resetClock()','small')+'<span class="penBar row">'+btn('画笔','drawToggle()','small','id="pen"')+btn('擦除','erase()','small')+'</span></div>'
+}
+
+function resetClock(){clearInterval(tick);tick=null;seconds=60;$('#clock').textContent='60 秒 ▶'}
+function timer(){
+ if(tick){clearInterval(tick);tick=null;$('#clock').textContent=seconds+' 秒 ▶';return}
+ if(!seconds)resetClock()
+ $('#clock').textContent=seconds+' 秒 Ⅱ'
+ tick=setInterval(()=>{seconds--;$('#clock').textContent=seconds?seconds+' 秒 Ⅱ':'时间到';if(!seconds){clearInterval(tick);tick=null;tone(false)}},1000)
+}
+function erase(){let c=$('.ink');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+function drawToggle(){
+ pen=!pen;let c=$('.ink');c.classList.toggle('on',pen);$('#pen').textContent=pen?'停笔':'画笔';$('#pen').classList.toggle('gold',pen)
+ if(!pen)return
+ let box=c.getBoundingClientRect();if(c.width!==Math.round(box.width*2)||c.height!==Math.round(box.height*2)){c.width=Math.round(box.width*2);c.height=Math.round(box.height*2)}
+ let g=c.getContext('2d'),drawing=false;g.strokeStyle='#da3030';g.lineWidth=6;g.lineCap='round'
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);drawing=true;g.beginPath();g.moveTo(e.offsetX*2,e.offsetY*2)}
+ c.onpointermove=e=>{if(drawing){g.lineTo(e.offsetX*2,e.offsetY*2);g.stroke()}}
+ c.onpointerup=c.onpointercancel=()=>drawing=false
+}
+function question(){
+ flagged=false;lesson=deck[index].id;q=deck[index].q;clean=true;revealed=solved=pen=false;miss=0;selected=null;let s=skills[lesson]
+ let field=''
+ if(q.kind==='choice')field='<div class="answers">'+q.opts.map((o,j)=>btn('<b>'+'ABC'[j]+'</b> '+o,'answer('+j+')','','data-index="'+j+'"')).join('')+'</div>'
+ if(q.kind==='num')field='<div class="row controls"><input inputmode="decimal" autocomplete="off" class="number" id="number" placeholder="输入答案" aria-label="输入答案" maxlength="16" onkeydown="if(event.key===\'Enter\')answer()"></div>'
+ if(['angle','farm','bar'].includes(q.kind))field='<div class="deck"><div id="display"></div><input type="range" id="slider" min="0" max="'+(q.kind==='angle'?180:q.kind==='bar'?8:q.data)+'" step="'+(q.kind==='angle'?5:1)+'" value="0" oninput="adjust()" aria-label="调整数值"><div class="row wrap">'+btn('－','slide(-1)','small')+'<b id="readout"></b>'+btn('＋','slide(1)','small')+'</div></div>'
+ panel(s.name,(teacher?familyBar():'')+(!teacher?track():'')+'<div class="row spread"><span class="tag">'+(teacher?'亲子共学':mode==='plan'?'错题复习':review?'错题重练':practice?'混合挑战':units[s.u].title+' · '+missions[s.u])+'</span><span>第 '+(index+1)+' / '+deck.length+' 题</span></div><div class="sketch"><h1>'+q.p+'</h1><div id="puzzle">'+q.v+field+'</div>'+(teacher?'<canvas class="ink"></canvas>':'')+'</div><div id="hintBox"></div><div id="notice" aria-live="polite"></div><div class="controls row" id="buttons"></div>',returnTo,teacher?btn('全屏','full()'):btn('地图','mapView()'),'quiz'+(teacher?' teach':''))
+ if($('#slider'))adjust()
+ if(q.kind==='angle'){
+ let d=$('#display')
+ d.style.touchAction='none';d.style.cursor='crosshair'
+ function aim(e){
+ if(solved)return
+ let b=$('#display svg').getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=b.top+b.height*148/161-e.clientY
+ if(Math.abs(x)+Math.abs(y)<7)return
+ $('#slider').value=5*Math.round(Math.atan2(Math.max(0,y),x)*36/Math.PI)
+ adjust()
+ }
+ d.onpointerdown=e=>{d.setPointerCapture(e.pointerId);aim(e)}
+ d.onpointermove=e=>{if(d.hasPointerCapture(e.pointerId))aim(e)}
+ }
+ if(teacher)resetClock()
+ controls()
+}
+function controls(){
+ let show=teacher||miss>0||$('#hintBox').innerHTML
+ $('#buttons').innerHTML=solved?btn('详细解析','readCard(true)','small')+btn('知识卡','readCard()','small')+btn(index===deck.length-1?(teacher?'练习小结':mode==='plan'?'复习小结':'查看收获'):'下一题 ▶','next()','gold'):(teacher?'':btn('提示','hint()','small'))+btn('知识卡','readCard()','small')+(q.kind==='choice'?'':btn('提交答案','answer()','gold'))+(show?btn('看解法','reveal()','small'):'')+(teacher?btn('跳过','next()','small'):'')
+}
+function adjust(){
+ let n=+$('#slider').value
+ $('#display').innerHTML=q.kind==='angle'?angle(n,true):q.kind==='bar'?'':'<div class="farm">'+'🐇'.repeat(n)+'🐥'.repeat(q.data-n)+'</div>'
+ if(q.kind==='bar'){$('#display').innerHTML=chart([3*q.data,5*q.data,n*q.data],null,q.data);$('#display svg rect:last-of-type').setAttribute('fill','#ff9438')}
+ $('#readout').textContent=q.kind==='angle'?n+'°':q.kind==='bar'?n+' 格':'兔 '+n+' 只 · 鸡 '+(q.data-n)+' 只 · '+(2*q.data+2*n)+' 条腿'
+}
+function slide(d){if(solved)return;let e=$('#slider');e.value=+e.value+d*+e.step;adjust()}
+function point(e,x,y){if(solved)return;selected=x+','+y;document.querySelectorAll('.pt').forEach(n=>n.classList.remove('selected'));e.classList.add('selected')}
+function hint(){if(review&&!solved)clean=false;$('#hintBox').innerHTML=$('#hintBox').innerHTML?'':'<div class="hint">'+skills[lesson].tip+'</div>';controls();if($('#buttons').getBoundingClientRect().bottom>innerHeight)$('#buttons').scrollIntoView({block:'end'})}
+
+// 错题复习沿用原题的 key，旧存档没有时间与次数时仍能排入队列。
+let reviewList=[],flagged=false
+function prioritySet(now=Date.now()){
+ const ranked=save.wrong.map((e,pos)=>{
+ let days=e.lastTry?Math.max(0,(now-e.lastTry)/86400000):1
+ let errors=e.errors??1
+ let wait=!!e.reviewedAt&&now-e.reviewedAt<10*60000
+ return {e,pos,days,errors,wait,weight:days+Math.min(5,errors)*1.5}
+ }).sort((a,b)=>Number(a.wait)-Number(b.wait)||b.weight-a.weight||b.pos-a.pos)
+ const chosen=[],seen=new Set()
+ for(let wait of [false,true])for(let repeat of [false,true])for(let row of ranked){
+ if(row.wait!==wait||chosen.includes(row)||(!repeat&&seen.has(row.e.id)))continue
+ chosen.push(row);seen.add(row.e.id)
+ if(chosen.length===5)return chosen
+ }
+ return chosen
+}
+function reasonFor({e,days,errors,wait}){
+ if(wait)return '刚练过'
+ if(e.errors>1)return '答错 '+errors+' 次'
+ if(!e.lastTry)return '以前的错题'
+ if(days>=1)return Math.floor(days)+' 天没练'
+ return errors?'再试一次':'看过解法'
+}
+function reviewHub(){
+ let rows=prioritySet(),n=save.wrong.length
+ reviewList=rows.map(row=>row.e)
+ let content=n?`<div class="reviewIntro">${icon('bunny',62)}<div><h2>这轮复习 ${rows.length} 题</h2><p class="sub">共 ${n} 题待练，优先练常错和久没练的题。</p></div></div>
+ <div class="revList">${rows.map((row,i)=>'<div><b>'+(i+1)+'</b><span>'+skills[row.e.id].name+'</span><small>'+reasonFor(row)+'</small></div>').join('')}</div>
+ <div class="center sub pad">第一次独立答对就移出错题本。用过知识卡、提示或解法的题，下次再试。</div><div class="row wrap">${btn(icon('play',17)+'开始复习','playReview()','gold')}</div>`:
+ '<div class="center space">'+icon('bunny',84)+'<h2 class="pad">没有待复习的错题</h2><p class="sub">闯关时做错或看过解法的题，会自动排到这里。</p><div class="row wrap space">'+btn('继续冒险','resume()','gold')+btn('本册总复习','mix(false)','blue')+'</div></div>'
+ panel('错题复习',content,'home()',btn('错题本','mistakes()'),'reviewPanel')
+}
+function playReview(){
+ if(!reviewList.length)return reviewHub()
+ begin(reviewList.slice(),'plan','reviewHub()')
+}
+function reviewEnd(){
+ let kept=deck.filter(item=>save.wrong.some(e=>e.key===item.key)),passed=deck.length-kept.length
+ let tips=[...new Set(kept.map(item=>skills[item.id].name))]
+ let txt=kept.length?'下次再练「'+tips.join('」「')+'」':save.wrong.length?'这一轮的题都过关啦！':'错题本清空啦！'
+ panel('复习小结','<div class="center space">'+icon(kept.length?'bunny':'cup',68)+'<h2 class="pad">独立答对 '+passed+' / '+deck.length+' 题</h2><p>'+txt+'</p><p class="sub pad">本轮移出 '+passed+' 题，错题本还剩 '+save.wrong.length+' 题。</p><div class="row wrap space">'+(save.wrong.length?btn('下一轮复习','reviewHub()','gold'):btn('继续冒险','resume()','gold'))+btn('同类练习','morePractice()','blue')+'</div></div>','home()',btn('错题本','mistakes()'),'reviewPanel')
+ if(!kept.length)tone(true,true)
+}
+function morePractice(){
+ const ids=[...new Set(deck.map(o=>o.id))]
+ let list=Array.from({length:Math.max(3,ids.length)},(_,i)=>{
+ let id=ids[i%ids.length],s=skills[id],k=Math.floor(i/ids.length)%3,a=s.make(k)
+ for(let j=1;j<=4&&deck.some(e=>e.id===id&&e.q.p===a.p&&e.q.v===a.v);j++)a=s.make(k)
+ return {id,q:a}
+ })
+ begin(list,'mix','reviewHub()')
+}
+function remember(){
+ if(teacher||flagged)return
+ flagged=true
+ const key=JSON.stringify([lesson,q.p,q.a,q.v])
+ let e=save.wrong.find(o=>o.key===key)
+ if(!e){e={id:lesson,q,key,errors:0};save.wrong.unshift(e)}
+ e.errors=(e.errors??0)+(miss>0?1:0)
+ e.lastTry=Date.now()
+ if(review)e.reviewedAt=e.lastTry
+ persist()
+}
+
+function note(title,txt='',cls=''){let e=$('#notice');e.innerHTML='<div class="response '+cls+'"><strong>'+title+'</strong><p>'+txt+'</p></div>';requestAnimationFrame(()=>{let x=$('#buttons');if(x&&x.getBoundingClientRect().bottom>innerHeight-5)x.scrollIntoView({block:'end'})})}
+function answer(i){
+ if(solved)return
+ let a=q.kind==='choice'?q.opts[i]:q.kind==='num'?$('#number').value.trim().replace(/。|．/g,'.'):q.kind==='point'?selected:$('#slider').value
+ if(a==null||a===''||q.kind==='num'&&!/^\d+(\.\d+)?$/.test(a))return note(q.kind==='point'?'先点一个格点吧！':'请填入数字，单位不用写。')
+ let ok=q.kind==='num'?Number(a)===Number(q.a):String(a)===q.a
+ if(!ok){
+ clean=false;miss++;remember();tone(false)
+ if(q.kind==='choice'){let b=document.querySelectorAll('.answers button')[i];b.classList.add('pink');b.disabled=true}
+ note('再试一次！',skills[lesson].tip,'bad');controls();return
+ }
+ earned++
+ if(review&&!clean&&!flagged){deck[index].reviewedAt=deck[index].lastTry=Date.now();persist()}
+ if(review&&clean){save.wrong=save.wrong.filter(e=>e.key!==deck[index].key);persist()}
+ if(mode==='single'){save.scores[lesson]=Math.max(score(lesson),earned);persist()}
+ if(!teacher){let actor=$('.player');if($('.buddy'))$('.buddy').style.left=(earned===deck.length?79:4+earned*74/(deck.length+1))+'%';actor.style.left=(earned===deck.length?86:10+earned*74/(deck.length+1))+'%';document.querySelectorAll('.prize')[earned-1].classList.add('picked')}
+ tone();finishQ()
+}
+function reveal(){if(solved)return;revealed=true;remember();finishQ()}
+function finishQ(){
+ solved=true;if(teacher)resetClock()
+ if($('#slider')){$('#slider').value=q.a;adjust();$('#slider').disabled=true}
+ if($('#number')){$('#number').value=q.a;$('#number').disabled=true}
+ if(q.kind==='point'){let pts=document.querySelectorAll('.pt');pts.forEach(e=>e.classList.remove('selected'));pts[q.data[1]*11+q.data[0]].classList.add('selected');if(q.data.length>2){let [x,y,a,b,k]=q.data;let v=$('#puzzle svg');v.insertAdjacentHTML('beforeend',line(20+a*30,10+b*30,20+x*30,10+y*30,'#18845f',k===0?'stroke-dasharray="5 5"':''))}}
+ document.querySelectorAll('.answers button').forEach((b,i)=>{if(q.opts[i]===q.a)b.classList.add('green');b.disabled=true})
+ note(revealed?'一起看解法':teacher?'回答正确！':review?(clean?'已从错题本移出！':'答对啦，下次再独立试试！'):'答对啦！收获一颗星',(!['point','bar'].includes(q.kind)?'答案是 '+q.a+(q.kind==='angle'?'°':'')+'。':'')+q.why,revealed?'':'correct')
+ controls()
+}
+function next(){
+ if(++index<deck.length)return question()
+ if(mode==='plan')return reviewEnd()
+ clearInterval(tick)
+ let s=skills[lesson],unit=units[s.u],ns=skills[lesson+1],fullMark=earned===deck.length
+ if(teacher)return panel('练习小结','<div class="center space">'+icon('board',76)+'<p>共 '+deck.length+' 题，作答正确 '+earned+' 题</p><div class="row wrap space">'+btn('换个知识点','choose()','blue')+btn('重新练习','replay()','gold')+'</div></div>','choose()',btn('回到首页','home()'),'result')
+ let label=review?'复习结束':fullMark?'宝箱打开啦！':earned?'带着星星回营地':'学会了新方法！'
+ panel(label,'<div class="center space">'+icon(fullMark?'chest':'bunny',90)+'<div class="award">'+(deck.length===3?stars(earned,55):icon('star',46))+'</div><h2>本次收获 '+earned+' / '+deck.length+' 颗星</h2><p class="pad">'+(review?'错题本还有 '+save.wrong.length+' 道题。':practice?'混合练习不重复计星。':count(unit)===unit.list.length*3?'已点亮「'+unit.title+'」勋章！':fullMark?'星兔找到了新的路标！':'再挑战一次，试试集齐三颗星。')+'</p><div class="row wrap space">'+(review?btn('返回错题本','mistakes()','gold'):btn('再玩一次','replay()')+(practice?'':ns?btn('下一关 ▶','start('+(lesson+1)+')','gold'):btn('勋章册','album()','gold')))+btn(icon('pad',26)+'游戏乐园','park(false)','green')+btn('关卡地图','mapView()','blue')+(fullMark&&!review?btn(icon('chest',29)+' 数字迷宫','maze(0,returnTo)','green'):'')+'</div></div>',returnTo,'','result')
+ if(fullMark){tone(true,true);for(let i=0;i<24;i++){let e=document.createElement('i');e.className='celebrate';e.innerHTML=icon('star',r(13,36));e.style.left=r(2,96)+'%';e.style.animationDelay=Math.random()*.6+'s';app.appendChild(e);setTimeout(()=>e.remove(),2600)}}
+}
+function replay(){if(practice)begin(deck,mode,returnTo);else start(lesson,teacher)}
+const styles=[['蓝天','#327ad5','#69dcff','#354882'],['草莓','#e43c4b','#ff9b78','#8c2650'],['薄荷','#1ca575','#8dffab','#0c5863'],['葡萄','#905ae7','#d5a4ff','#4e3095'],['蜂蜜','#f1931c','#ffde4e','#a34d22']]
+const original=art.bunny
+function dress(i){
+ let c=canvas(original.width,original.height),g=c.getContext('2d')
+ g.drawImage(original,0,0)
+ let im=g.getImageData(0,0,c.width,c.height),a=im.data
+ for(let j=0;j<a.length;j+=4){
+ let k=styles[0].indexOf('#'+((a[j]<<16)+(a[j+1]<<8)+a[j+2]).toString(16).padStart(6,'0'))
+ if(k>0){let n=parseInt(styles[i][k].slice(1),16);a[j]=n>>16;a[j+1]=(n>>8)&255;a[j+2]=n&255}
+ }
+ g.putImageData(im,0,0);art.bunny=c;save.scarf=i
+}
+let path=[],cells=[],target=0,route=[],won=false,mazeType=0,bonusBack='home()',showStep=false
+function maze(type=0,back='home()'){
+ bonusBack=back;mazeType=type;won=false;showStep=false
+ let moves=shuffle([1,1,1,4,4,4]);route=[0]
+ for(let m of moves)route.push(route.at(-1)+m)
+ cells=Array.from({length:16},(_,i)=>i===0||i===15?0:type===0?r(1,9):type===1?pick([-4,-3,-2,2,5,6,8]):type===2?r(1,15)/10:r(2,6))
+ if(type===3)cells=cells.map(n=>n?pick([2,2,3,4]):0)
+ target=energy(route);path=[0]
+ panel('数字迷宫','<div class="row wrap">'+['加法','加减','小数','连乘'].map((n,i)=>btn(n,'maze('+i+',bonusBack)','small '+(i===type?'gold':''))).join('')+'</div><p class="center sub pad">向右或向下跳到宝箱，能量刚好等于目标就能解锁围巾。</p><div class="row spread mazeScore"><span id="energy"></span><strong>目标 '+target+'</strong></div><div id="board"></div><div class="center" id="mazeInfo"></div><div class="row wrap pad" id="mazeBtns"></div>',back,btn('围巾柜','wardrobe()'),'maze')
+ paintMaze()
+}
+function energy(a){return round(a.slice(1).filter(i=>i!==15).reduce((n,k)=>mazeType===3?n*cells[k]:n+cells[k],mazeType===3?1:mazeType===1?20:0))}
+function paintMaze(){
+ let j=path.at(-1),e=energy(path)
+ won=j===15&&e===target
+ $('#energy').textContent='能量 '+e
+ $('#board').innerHTML=cells.map((n,i)=>{
+ let ok=(i===j+1&&j%4!==3)||i===j+4,body=i===j?icon('bunny',38):i===15?icon('chest',44):!i?'起点':(mazeType===3?'×':n>0?'＋':'')+n
+ return '<button class="cell '+(i===j?'here':path.includes(i)?'was':ok?'can':'')+(showStep&&route[path.length]===i?' suggest':'')+'" onclick="jump('+i+')" '+(ok?'':'disabled')+'>'+body+'</button>'
+ }).join('')
+ let info=showStep?'沿着金色格子走一步。':j===15?'差了 '+round(Math.abs(e-target))+' 点。退几步，试试另一条路。':'点击亮起的格子，或者按方向键。'
+ if(won){
+ let fresh=!save.relics.includes(mazeType)
+ if(fresh){save.relics.push(mazeType);dress(mazeType+1);persist()}
+ info=fresh?'解锁了'+styles[mazeType+1][0]+'围巾，星兔已经戴上啦！':'宝箱打开了！来试试另一种算法吧。'
+ tone(true,true)
+ }
+ $('#mazeInfo').textContent=info
+ $('#mazeBtns').innerHTML=won?btn('换个迷宫','maze((mazeType+1)%4,bonusBack)','gold')+btn('围巾柜','wardrobe()'):btn('退一步','undoJump()','small')+btn('指路','mazeHint()','small')+btn('换一张','maze(mazeType,bonusBack)','small')
+}
+function jump(i){
+ let j=path.at(-1);if(won||i>15||!(i===j+4||i===j+1&&j%4!==3))return
+ showStep=false;path.push(i);paintMaze();if(i!==15)tone()
+}
+function undoJump(){if(path.length>1)path.pop();showStep=false;paintMaze()}
+function mazeHint(){while(path.some((v,i)=>v!==route[i]))path.pop();showStep=true;paintMaze()}
+window.addEventListener('keydown',e=>{if(!$('#board')||won)return
+ if(['ArrowDown','ArrowRight','ArrowLeft','ArrowUp'].includes(e.key)){
+ e.preventDefault();if(['ArrowUp','ArrowLeft'].includes(e.key))undoJump();else jump(path.at(-1)+(e.key==='ArrowDown'?4:1))
+ }})
+function wardrobe(){
+ let old=save.scarf||0
+ let content=styles.map(([name],i)=>{let open=i===0||save.relics.includes(i-1);dress(i);return btn(icon('bunny',42)+name+(i===old?' · 已穿戴':open?'':' · '+['加法','加减','小数','连乘'][i-1]+'迷宫'),open?'wear('+i+')':'maze('+(i-1)+')',i===old?'gold':'')}).join('')
+ dress(old)
+ panel('星兔的围巾柜','<p class="center pad">通过数字迷宫，给星兔换一条新围巾。</p><div class="tiles">'+content+'</div><div class="row wrap space">'+btn('前往数字迷宫','maze()','blue')+'</div>','home()')
+}
+function wear(i){dress(i);persist();tone();home()}
+
+// 星兔游乐园
+sprite('pad','...xxxx......xxxx/..xwwwwxxxxxxwwwwx/.xwwwwwwwwwwwwwwwwx/.xwwwxwwwwwwwwwrwwx/xwwwxxxwwwwwwbwwwvwx/xwwwwxwwnnnnwwwvvvwx/xwwvvvvvxxxxvvvvvvwx/xwvvxxxx....xxxxvvwx/xvvx............xvvx/.xx..............xx')
+sprite('flame','.......x/......xrx/.....xyrx..x/...x.xyyoxxrx/..xrxlyyyryyx/.xryyyllyyyyrx/.xyyyylllyyyox/xoylwllllllyyox/xylwxwlllxwlyox/xylwxwlllxwlyox/.xylwwwwwwwlyx/..xoylllllyox/...xxoooooxx/.....xxxxx')
+sprite('bird','.......xx/......xlx/.....xlyxxxx/...xxlllllyyx/..xlllllllllyx/.xlyllllxllllx/.xlyllllxllxoxx/xlyyllyllllooox/xlyyyllpppllyx/.xoyyylllllyx/..xxooyyyoxx/....xxxxxx')
+sprite('cat','..xx.......xx/..xox.....xox/..xloxxxxxyox/.xlyyyoooyyyox/.xyyyyoyoyyyox/xlyyywyyywyyyox/xyyxxwwwwwxxyox/xyyxxwwwwwxxyox/xowppwwxwwppwwx/.xowwwwwwwwwvx/..xxvvvvvvvxx/....xxxxxxx')
+sprite('whale','.......a.a/......a...a/........a/....xxxxxxx/...xaaaabbxx/..xaawaaaaabx...xx/.xwaaaaaaaaabx.xax/xwaaaaaaxaaaabxax/xaabaaaaxaaaabbbx/xabbvaapppaaabbx/.xwwwvvvaaaaabx/..xxwwwwwwwvxx/....xxxxxxxx')
+sprite('fruit','......xxx..xx/.......xtxxgx/....xxxxxhhx/..xxrpppxxrrxx/.xrrwwrrrrrrrdx/xrrwwrrrrrrrrddx/xrrrrrrrrrrrrddx/xrrrrrrrrrrrdddx/xrrrrrrrrrrrdddx/.xrrrrrrrrrdddx/.xdrrrrrrrddddx/..xddrrrrddddx/...xxddxxddxx/.....xx..xx')
+const PALS=['bird','flame','cat','whale'],PN=['啾啾','小火苗','奶糖猫','泡泡鲸']
+const rides=[
+ ['云朵跳跳岛','跳上浮岛，采满一篮数字果。',['凑总数','算乘积','加小数']],
+ ['星光发射台','调角度和力度，点亮夜空。',['学瞄准','越山丘','穿星环']],
+ ['积木造桥师','旋转拼块，铺好过河的桥。',['12 格','16 格','20 格']],
+ ['魔法像素画','给对称图案补上丢失的颜色。',['小爱心','蝴蝶结','小狐狸']]
+]
+save.rides=save.rides||[0,0,0,0]
+let demoMode=false,ride=0,stage=0,playing=false,anim=0,fxTimer,keys={},canvasGame,ctx,wonRide=false
+function stopRide(){playing=false;cancelAnimationFrame(anim);clearTimeout(fxTimer);keys={};window.onblur=null}
+function spriteDraw(g,name,x,y,w,h=w){g.drawImage(art[name],Math.round(x-w/2),Math.round(y-h/2),Math.round(w),Math.round(h))}
+function rabbitPic(){return save.pal!=null?'<span class="friend">'+icon(PALS[save.pal],42)+'</span>':''}
+function park(demo=demoMode){
+ demoMode=demo;
+ let amount=save.rides.reduce((n,x)=>n+[1,2,4].filter(i=>i&x).length,0)
+ panel('星兔游乐园','<div class="row spread pad"><span class="sub">'+(demoMode?'亲子试玩，不记录星星和伙伴。':'每个游戏过一关，就能带走一位伙伴。')+'</span><span class="parkcount">'+icon('star',21)+' '+amount+' / 12</span></div><div class="rides">'+rides.map(([title,desc,levels],i)=>`<section class="ride"><button onclick="playRide(${i},${Math.max(0,[1,2,4].findIndex(b=>!(save.rides[i]&b)))})" class="preview" aria-label="进入${title}"><canvas width="192" height="78" id="prev${i}"></canvas></button><div class="rideText"><h3>${title}</h3><p class="sub">${desc}</p></div><div class="row stages">${levels.map((n,j)=>btn((save.rides[i]&(1<<j)?icon('star',17):'')+n,'playRide('+i+','+j+')','small '+(j===0?'gold':''))).join('')}</div></section>`).join('')+'</div><div class="row wrap space">'+(demoMode?btn('回到共学','choose()','small')+btn('全屏','full()','small'):btn(icon('chest',31)+'数字迷宫','maze(0,\'park()\')','small'))+(demoMode||save.rides.every(Boolean)?btn(icon('star',21)+'星光庆典','festival()','small gold'):'<small class="sub">集齐 4 位伙伴，开启星光庆典</small>')+'</div>',demoMode?'choose()':'home()',demoMode?btn('首页','home()'):btn('伙伴屋','pets()'),'park')
+ for(let i=0;i<4;i++)preview(i)
+}
+function pets(){
+ panel('星兔伙伴屋','<p class="center sub pad">通关任意难度即可结识这座岛上的伙伴。选一位陪你探险吧！</p><div class="tiles">'+PALS.map((n,i)=>btn(icon(n,52)+'<span>'+PN[i]+'<small>'+(save.rides[i]?save.pal===i?'正在同行 · 点击休息':'邀请同行':'前往'+rides[i][0])+'</small></span>',save.rides[i]?'takePet('+i+')':'playRide('+i+',0)','tile '+(save.pal===i?'current':''))).join('')+'</div><div class="row wrap space">'+btn('围巾柜','wardrobe()')+btn('继续游戏','park()','gold')+'</div>','park()')
+}
+function takePet(i){save.pal=save.pal===i?null:i;persist();tone();pets()}
+function backdrop(g,i){
+ let c=g.canvas,w=c.width,h=c.height
+ g.imageSmoothingEnabled=false
+ let top=['#479fe7','#24205c','#6ad6e4','#aa81de'][i],bot=['#ddfaff','#8260ac','#dffff0','#ffdabf'][i]
+ let grad=g.createLinearGradient(0,0,0,h);grad.addColorStop(0,top);grad.addColorStop(1,bot);g.fillStyle=grad;g.fillRect(0,0,w,h)
+ const rect=(x,y,a,b,col)=>{g.fillStyle=String(col);g.fillRect(Math.floor(x),Math.floor(y),Math.ceil(a),Math.ceil(b))}
+ let s=w/220
+ if(i===1||i===3){
+ for(let j=0;j<63;j++){let x=((j*j*153+57*j)%277)*w/277,y=((j*j*19+j*64)%151)*h/151;rect(x,y,s,s,'#ffece0');if(j%6===0){rect(x-s,y,s*3,s,'#ffffb5');rect(x,y-2*s,s,5*s,'#ffffb5')}}
+ }else{
+ for(let j=0;j<7;j++){let x=j*w/6-10*s,y=(.08+(j*47%23)/70)*h;for(let [dx,dy,dw] of [[0,0,28],[3,-3,20],[7,-6,10],[11,-8,5]])rect(x+dx*s,y+dy*s,dw*s,3*s,'#ffffffaa')}
+ }
+ for(let j=0;j<2;j++)for(let x=0;x<w;x+=s){let y=h*(.75+j*.12+.13*Math.sin(5*x/w+j*2)+.08*Math.sin(16*x/w+j*7)+.02*Math.sin(40*x/w));rect(x,y,s,h,[[['#7acbcd','#53b795'],['#524788','#373361'],['#74cbb2','#32ad94'],['#bd89c3','#935eac']][i][j]])}
+}
+function ground(g,x,y,w,floor=false){
+ const rect=(a,b,c,d,col)=>{g.fillStyle=col;g.fillRect(a,b,c,d)}
+ rect(x,y,w,floor?34:19,'#273353');rect(x+3,y+3,w-6,floor?31:14,'#965234')
+ rect(x+2,y+2,w-4,7,'#b7eb4d');rect(x+2,y+7,w-4,5,'#42b148')
+ for(let j=8;j<w-8;j+=16){rect(x+j,y+9,6,6,'#42b148');if(floor)rect(x+j,y+18,7,4,'#c07d44')}
+}
+function preview(i){
+ let g=$('#prev'+i).getContext('2d');backdrop(g,i)
+ if(i===0){ground(g,0,60,73);ground(g,100,38,61);spriteDraw(g,'bunny',43,39,34,43);spriteDraw(g,'fruit',130,21,27)}
+ if(i===1){spriteDraw(g,'bunny',32,55,30,37);for(let j=0;j<12;j++){g.fillStyle='#fff8ab';g.fillRect(53+j*7,45-7*j+.45*j*j,3,3)}spriteDraw(g,'star',143,23,32)}
+ if(i===2){for(let j=0;j<6;j++)for(let k=0;k<3;k++){let x=26+j*15,y=17+k*15;g.fillStyle=paintCols[+['001122','031422','334411'][k][j]];g.fillRect(x,y,14,14);g.fillStyle='#ffffff66';g.fillRect(x+1,y+1,12,3)}spriteDraw(g,'bunny',143,43,36,43)}
+ if(i===3){let a=paintArt[0];a.forEach((row,y)=>[...row].forEach((v,x)=>{if(+v){g.fillStyle=inks[+v];g.fillRect(32+x*7,11+y*7,7,7)}}));spriteDraw(g,'bunny',135,40,39,47)}
+ spriteDraw(g,PALS[i],173,61,24)
+}
+function playRide(i,j){
+ ride=i;stage=j;wonRide=false
+ let body='<div id="quest"></div><div id="playfield"></div><div id="rideTools"></div><div id="rideNotice" aria-live="polite"></div>'
+ panel(rides[i][0]+' · '+rides[i][2][j],body,'park()',btn('重新玩','playRide(ride,stage)'),'rideGame')
+ playing=true;window.onblur=()=>keys={}
+ ;[platform,shooting,blocks,mirror][i]()
+}
+function msg(t){let e=$('#rideNotice');if(e)e.textContent=t}
+function gameCanvas(i){
+ $('#playfield').innerHTML='<canvas id="run" width="640" height="300"></canvas>'
+ canvasGame=$('#run');ctx=canvasGame.getContext('2d');ctx.imageSmoothingEnabled=false
+ let bg=canvas(640,300);backdrop(bg.getContext('2d'),i)
+ return bg
+}
+function loop(fn){
+ let last=performance.now()
+ function frame(t){if(!playing||wonRide)return
+ let dt=Math.min(.04,(t-last)/1000);last=t;fn(dt,t/1000)
+ if(!wonRide)anim=requestAnimationFrame(frame)}
+ anim=requestAnimationFrame(frame)
+}
+function victory(line){
+ if(wonRide||!playing)return
+ wonRide=true;keys={}
+ let first=!demoMode&&!save.rides[ride]
+ if(!demoMode){
+ save.rides[ride]|=1<<stage
+ if(first)save.pal=ride
+ persist()}
+ tone(true,true)
+ fxTimer=setTimeout(()=>{
+ if(!playing)return
+ let nextRide=stage===2?(ride+1)%4:ride,nextLevel=(stage+1)%3
+ let box=document.createElement('div');box.className='wonBox'
+ box.innerHTML='<div class="winCard center">'+stars(3,32)+'<h2 class="pad">'+(first?'新伙伴加入！':'挑战成功！')+'</h2>'+icon(PALS[ride],78)+'<p class="pad">'+line+'</p><p class="sub">'+(demoMode?'亲子试玩完成。':first?PN[ride]+(save.rides.every(Boolean)?' 加入了队伍，星光庆典已开启！':' 会陪星兔一起出发。'):'已点亮「'+rides[ride][2][stage]+'」的星星。')+'</p><div class="row wrap space">'+(first&&save.rides.every(Boolean)?btn('星光庆典','festival()','gold small'):btn('游乐园','park()','small'))+btn('再玩一次','playRide(ride,stage)','small')+btn('下一关 ▶','playRide('+nextRide+','+nextLevel+')','gold small')+'</div></div>'
+ app.appendChild(box);box.querySelector('button:last-child').focus()
+ },ride===2?1280:820)
+}
+function hudPic(g,name,x,y,w,h=w){spriteDraw(g,name,x,y,w,h)}
+function bubble(g,x,y,text){
+ g.font='bold 18px Microsoft YaHei, sans-serif';let w=Math.ceil(g.measureText(text).width)+16
+ g.fillStyle=ink;g.fillRect(x-w/2-2,y-14,w+4,28);g.fillStyle='#fffceb';g.fillRect(x-w/2,y-12,w,24);g.fillStyle=ink;g.textAlign='center';g.fillText(text,x,y+6)
+}
+let hero,fruit,bag,goal,platforms,nearFruit
+function fval(a){return stage===2?round(a/10):a}
+function fruitSum(ids){return ids.reduce((a,id)=>stage===1?a*fruit[id].n:a+fruit[id].n,stage===1?1:0)}
+function platform(){
+ nearFruit=-1
+ let bg=gameCanvas(0)
+ platforms=[[0,269,640],[55,181,152],[246,181,148],[442,181,149],[152,95,144],[351,95,140]]
+ let nums=shuffle([...(stage===1?[2,3,4,5,6,7,8,9]:stage===2?[3,6,8,12,17,23,26,31]:[3,5,6,7,8,9,11,13])])
+ fruit=[[182,269],[360,269],[552,269],[123,181],[318,181],[527,181],[222,95],[422,95]].map(([x,y],i)=>({x,y,n:nums[i]}))
+ bag=[];goal=fruitSum(shuffle([0,1,2,3,4,5,6,7]).slice(0,3))
+ hero={x:55,y:269,vy:0,face:1,land:true}
+ $('#rideTools').innerHTML='<div class="row wrap pilot">'+btn('◀','','blue','id="goL" aria-label="向左"')+btn('▶','','blue','id="goR" aria-label="向右"')+btn('跳跃','hop()','gold')+btn('采摘','grab()','green','id="pick"')+btn('撤回','unpick()','small')+btn('线索','fruitHint()','small')+'</div>'
+ for(let [id,k] of [['goL','left'],['goR','right']]){
+ let el=$('#'+id);el.onpointerdown=e=>{el.setPointerCapture(e.pointerId);keys[k]=true}
+ el.onlostpointercapture=el.onpointercancel=el.onpointerup=()=>keys[k]=false
+ }
+ fruitHUD()
+ msg('按住左右键移动，空格跳跃，靠近果子按 E 采摘。也能点下方按钮。')
+ loop((dt,t)=>{
+ let h=hero,d=Number(!!keys.right)-Number(!!keys.left)
+ if(d)h.face=d
+ h.x=Math.max(17,Math.min(623,h.x+d*219*dt))
+ let old=h.y
+ h.vy+=1000*dt;h.y+=h.vy*dt;if(h.y<50){h.y=50;h.vy=0}h.land=false
+ for(let [x,y,w] of platforms)if(h.vy>=0&&old<=y+.1&&h.y>=y&&h.x>=x-5&&h.x<=x+w+5){h.y=y;h.vy=0;h.land=true}
+ nearFruit=fruit.findIndex((o,j)=>!bag.includes(j)&&Math.abs(o.y-h.y)<17&&Math.abs(o.x-h.x)<43)
+ ctx.drawImage(bg,0,0)
+ for(let [x,y,w] of platforms)ground(ctx,x,y,w,y===269)
+ fruit.forEach((o,j)=>{if(bag.includes(j))return
+ let f=o.y-24+Math.cos(t*3+j)*2
+ if(j===nearFruit){ctx.fillStyle='#fff291';ctx.beginPath();ctx.arc(o.x,f,24,0,Math.PI*2);ctx.fill()}
+ hudPic(ctx,'fruit',o.x,f,33,31);bubble(ctx,o.x,o.y-56,String(fval(o.n)))})
+ ctx.save();ctx.translate(Math.round(h.x),Math.round(h.y));ctx.scale(h.face,1)
+ hudPic(ctx,'bunny',0,-24,40,49);ctx.restore()
+ hudPic(ctx,'bird',h.x-h.face*29,h.y-43+Math.sin(t*6)*3,21,19)
+ $('#pick').classList.toggle('ready',nearFruit>=0)
+ })
+}
+function hop(){if(!hero.land||wonRide)return;hero.land=false;hero.vy=hero.y<110?-282:-490;tone()}
+function fruitHUD(){
+ let vals=bag.map(j=>fval(fruit[j].n))
+ $('#quest').innerHTML='<b>采 3 颗 · '+(stage===1?'乘积':'总和')+'要等于 '+fval(goal)+'</b><span>'+[0,1,2].map(i=>vals[i]??'□').join(stage===1?' × ':' ＋ ')+(bag.length?' ＝ '+fval(fruitSum(bag)):'')+'</span>'
+}
+function grab(){
+ if(wonRide)return
+ if(bag.length===3)return msg('篮子满了。先撤回一颗，再换个数字！')
+ if(nearFruit<0||bag.includes(nearFruit))return msg('让星兔靠近果子，出现黄光就能采摘。')
+ bag.push(nearFruit);nearFruit=-1;fruitHUD();tone()
+ if(bag.length===3){
+ if(fruitSum(bag)===goal)victory('三颗果子正好凑出 '+fval(goal)+'！')
+ else msg('现在的'+(stage===1?'积':'和')+'比目标'+(fruitSum(bag)>goal?'大':'小')+'，撤回一颗再试试。')
+ }else msg('还要采 '+(3-bag.length)+' 颗，想想剩下的数字怎么搭配。')
+}
+function unpick(){if(wonRide)return;bag.pop();fruitHUD();msg('果子回到了原来的地方。')}
+function fruitHint(){
+ for(let a=0;a<6;a++)for(let b=a+1;b<7;b++)for(let c=b+1;c<8;c++){
+ let way=[a,b,c]
+ if(fruitSum(way)===goal&&bag.every(i=>way.includes(i))){
+ let id=way.find(i=>!bag.includes(i));if(id!=null)return msg('试试去采 '+fval(fruit[id].n)+'，还能凑出目标。')
+ }}
+ msg('这组数字凑不出目标，先撤回一颗吧。')
+}
+window.addEventListener('keydown',e=>{
+ if(!playing||wonRide||e.ctrlKey||e.altKey||e.metaKey)return
+ let k=e.key.toLowerCase()
+ if(ride===0&&['arrowleft','arrowright','arrowup',' ','a','d','w','e','z'].includes(k)){
+ e.preventDefault()
+ if(k==='arrowleft'||k==='a')keys.left=true
+ else if(k==='arrowright'||k==='d')keys.right=true
+ else if(!e.repeat){if(k==='e')grab();else if(k==='z')unpick();else hop()}
+ }
+ if(ride===2&&k==='r'&&!e.repeat)turnPiece()
+})
+window.addEventListener('keyup',e=>{if(['ArrowLeft','a','A'].includes(e.key))keys.left=false;if(['ArrowRight','d','D'].includes(e.key))keys.right=false})
+let aim,power,rock,targets,hitCount,ring,shootTrail,pulse
+function ballistic(a,p,t){
+ let rad=a*Math.PI/180
+ return {x:59+5*p*Math.cos(rad)*t,y:254-5*p*Math.sin(rad)*t+200*t*t}
+}
+function shooting(){
+ let bg=gameCanvas(1)
+ targets=[
+ [[30,78,.79],[50,80,1.38],[65,84,1.27]],
+ [[45,86,1.46],[55,83,1.21],[60,88,1.65]],
+ [[50,88,1.54],[65,91,1.67],[40,87,1.28]]
+ ][stage].map(([a,p,t])=>({...ballistic(a,p,t),a,p}))
+ aim=20;power=65;rock=null;hitCount=0;pulse=null;shootTrail=[]
+ $('#rideTools').innerHTML='<div class="cannonTools"><label>角度 <b id="degrees"></b><input aria-label="角度" id="ang" type="range" min="5" max="85" value="20" step="5" oninput="setAim()"></label><label>力度 <b id="powerValue"></b><input aria-label="力度" id="pow" type="range" min="40" max="95" value="65" step="1" oninput="setAim()"></label>'+btn('发射！','launch()','gold','id="launch"')+btn('线索','sHint()','small')+'</div>'
+ setAim();targetHUD()
+ canvasGame.style.touchAction='none'
+ function move(e){
+ let b=canvasGame.getBoundingClientRect(),x=(e.clientX-b.left)*640/b.width-59,y=254-(e.clientY-b.top)*300/b.height
+ $('#ang').value=Math.round(Math.atan2(y,x)*36/Math.PI)*5;setAim()
+ }
+ canvasGame.onpointerdown=e=>{canvasGame.setPointerCapture(e.pointerId);move(e)}
+ canvasGame.onpointermove=e=>{if(canvasGame.hasPointerCapture(e.pointerId))move(e)}
+ loop((dt,time)=>{
+ let dest=targets[hitCount]
+ ctx.drawImage(bg,0,0)
+ let g=ctx
+ g.fillStyle='#e9e2ff';g.beginPath();g.arc(553,60,25,0,Math.PI*2);g.fill()
+ g.fillStyle='#d0c6e8';g.fillRect(543,60,7,7);g.fillRect(558,44,5,5)
+ ground(g,0,279,640,true)
+ if(stage===1){let y=ring.y+24;g.fillStyle='#181b46';g.fillRect(214,y,34,280-y);g.fillStyle='#9b81f1';g.fillRect(216,y+2,30,276-y);g.fillStyle='#59449c';g.fillRect(235,y+4,10,274-y);g.fillStyle='#e4d8ff';g.fillRect(209,y,44,8)}
+ if(stage===2){g.strokeStyle=rock?.pass?'#88ff8c':'#77ecff';g.lineWidth=4;g.beginPath();g.ellipse(230,ring.y,12,31,0,0,Math.PI*2);g.stroke()}
+ for(let i=0;i<=(stage===0?2:stage===1?1.18:.66);i+=.06){
+ let o=ballistic(aim,power,i);if(o.y>275)break;g.fillStyle='#fff4bcaa';g.fillRect(o.x-2,o.y-2,4,4)}
+ if(shootTrail.length){g.fillStyle='#fbb3c299';for(let o of shootTrail)g.fillRect(o.x,o.y,3,3)}
+ g.save();g.translate(59,254);g.rotate(-aim*Math.PI/180);g.fillStyle=ink;g.fillRect(0,-13,56,26);g.fillStyle='#4284eb';g.fillRect(4,-10,49,20);g.fillStyle='#8eeafa';g.fillRect(6,-9,47,5);g.fillStyle='#ffae22';g.fillRect(46,-12,8,24);g.restore()
+ g.fillStyle=ink;g.beginPath();g.arc(59,261,18,0,Math.PI*2);g.fill();g.fillStyle='#ffba31';g.beginPath();g.arc(59,261,11,0,Math.PI*2);g.fill()
+ hudPic(g,'bunny',22,255,34,45)
+ g.beginPath();g.strokeStyle='#ffd857';g.lineWidth=3;g.arc(59,254,78,-aim*Math.PI/180,0);g.stroke();g.fillStyle='#ffe87a';g.fillRect(82,253,66,2);bubble(g,158,226,aim+'°')
+ if(dest){
+ g.beginPath();g.fillStyle='#fff79133';g.arc(dest.x,dest.y,28+Math.sin(time*6)*3,0,Math.PI*2);g.fill()
+ hudPic(g,'star',dest.x,dest.y,44,40)
+ }
+ if(rock){
+ let p=rock,old=p.x
+ p.t+=dt;p.x=ballistic(p.a,p.p,p.t).x;p.y=ballistic(p.a,p.p,p.t).y
+ shootTrail.push({x:p.x,y:p.y})
+ if(old<230&&p.x>=230){
+ let y=ballistic(p.a,p.p,171/(p.p*5*Math.cos(p.a*Math.PI/180))).y
+ if(stage===1&&y>=ring.y+24)failShot('碰到石柱了，试着抬高角度或加大力度。')
+ if(stage===2){p.pass=Math.abs(y-ring.y)<=30;if(!p.pass)failShot(y<ring.y?'飞过了星环上方，试试降低角度。':'太低了，试试让轨迹升高。')}
+ }
+ if(rock){
+ hudPic(g,'flame',p.x,p.y,24)
+ if(Math.hypot(p.x-dest.x,p.y-dest.y)<24){
+ pulse={...dest,age:0};hitCount++;rock=null;$('#launch').disabled=false;tone()
+ if(hitCount===3){$('#quest').innerHTML='<b>三颗星都亮了！</b>'+stars(3);victory('成功点亮三颗星，夜空恢复了光芒。')}
+ else targetHUD()
+ }else if(p.x>655||p.y>280)failShot(p.x<dest.x?'落点偏近，试试加大力度。':'观察粉色轨迹，调整角度再来一次。')
+ }
+ }
+ if(pulse){pulse.age+=dt;for(let i=0;i<10;i++){let a=i*Math.PI/5;hudPic(g,'star',pulse.x+Math.cos(a)*pulse.age*160,pulse.y+Math.sin(a)*pulse.age*160,12)}if(pulse.age>.5)pulse=null}
+ })
+}
+function targetHUD(){
+ let d=targets[hitCount]
+ ring=ballistic(d.a,d.p,171/(d.p*5*Math.cos(d.a*Math.PI/180)))
+ $('#quest').innerHTML='<b>'+['击中金星','越过石柱，击中金星','穿过蓝环，击中金星'][stage]+'</b><span>'+stars(hitCount,24)+'</span>'
+ msg('拖动滑块，或者在天空中拖动瞄准。白点是预计轨迹，粉点是上次轨迹。')
+}
+function setAim(){aim=+$('#ang').value;power=+$('#pow').value;$('#degrees').textContent=aim+'°';$('#powerValue').textContent=power}
+function launch(){if(rock||wonRide)return;shootTrail=[];rock={t:0,x:59,y:254,a:aim,p:power};$('#launch').disabled=true;msg('发射！观察小火苗的轨迹。')}
+function sHint(){if(wonRide)return;let d=targets[hitCount];msg('试一试 '+d.a+'° 的'+(d.a<90?'锐角':'角')+'，把力度调到 '+d.p+'。')}
+function failShot(s){rock=null;tone(false);$('#launch').disabled=false;msg(s)}
+const blueprints=[['AABB','ACCB','ACCB'],['AAAB','ACCB','DCCB','DDDB'],['AAABB','ACCCB','DDCEB','DDEEE']]
+const paintCols=['#ff8b4a','#3898f5','#f4bf28','#3ac990','#c578f3']
+let pieces,placed,picked,cols,rows,dragging,hintCells,blockHistory
+function norm(cells){
+ let left=Math.min(...cells.map(c=>c[0])),top=Math.min(...cells.map(c=>c[1]))
+ return cells.map(([x,y])=>[x-left,y-top]).sort(([x,y],[u,v])=>y-v||x-u)
+}
+function spin(shape){return norm(shape.map(([x,y])=>[-y,x]))}
+function blocks(){
+ let scheme=blueprints[stage];cols=scheme[0].length;rows=scheme.length;pieces=[];placed={};picked=0;dragging=null;hintCells=[];blockHistory=[]
+ for(let i=0;i<stage+3;i++){
+ let cells=[];scheme.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch.charCodeAt(0)===65+i)cells.push([x,y])}))
+ let shape=norm(cells)
+ for(let j=0;j<(i+stage)%4;j++)shape=spin(shape)
+ pieces.push({shape,cells})
+ }
+ $('#playfield').innerHTML='<div class="blockyard"><div id="bridge" style="--cols:'+cols+'"></div><div id="tray"></div></div>'
+ $('#rideTools').innerHTML='<div class="row wrap pilot">'+btn('↻ 转 90°','turnPiece()','gold')+btn('撤回','backBlock()','small')+btn('线索','blockHint()','small')+'</div>'
+ paintBlocks();msg('把拼块的白点拖到目标格，或先选拼块再点格子。点已铺的块可以取回。')
+}
+function tileCell(i,j){
+ return '<span style="--tile:'+paintCols[i]+'" class="tet'+(!j?' dot':'')+'"></span>'
+}
+function miniPiece(i){
+ let s=pieces[i].shape,w=1+Math.max(...s.map(p=>p[0])),h=1+Math.max(...s.map(p=>p[1]))
+ return '<span class="mini" style="grid-template-columns:repeat('+w+',1fr);width:'+(w*15)+'px;height:'+(h*15)+'px">'+Array.from({length:w*h},(_,n)=>{
+ let j=s.findIndex(([x,y])=>n===x+y*w);return j<0?'<i></i>':tileCell(i,j)
+ }).join('')+'</span>'
+}
+function owner(x,y){return pieces.findIndex((p,i)=>placed[i]?.some(([a,b])=>a===x&&b===y))}
+function paintBlocks(){
+ let n=Object.keys(placed).length
+ $('#quest').innerHTML='<b>把桥面恰好铺满</b><span>已铺 '+n*4+' / '+cols*rows+' 格</span>'
+ $('#bridge').innerHTML=Array.from({length:cols*rows},(_,j)=>{
+ let x=j%cols,y=Math.floor(j/cols),id=owner(x,y),hi=hintCells.findIndex(([a,b])=>a===x&&b===y)
+ return '<button data-b="'+j+'" class="stone '+(hi>=0?'suggested':'')+'" aria-label="第'+(y+1)+'行第'+(x+1)+'列" onclick="putBlock('+j+')">'+(id>=0?tileCell(id,1):hi===0?'●':'')+'</button>'
+ }).join('')
+ $('#tray').innerHTML=pieces.map((p,i)=>'<button class="piece '+(picked===i?'chosen':'')+'" data-piece="'+i+'" aria-label="拼块 '+(i+1)+'" '+(placed[i]?'disabled':'')+'>'+miniPiece(i)+'</button>').join('')
+ document.querySelectorAll('.piece:not(:disabled)').forEach(b=>{
+ b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();picked=+b.dataset.piece;hintCells=[];paintBlocks()}}
+ b.onpointerdown=e=>{
+ if(wonRide)return
+ e.preventDefault()
+ picked=+b.dataset.piece;hintCells=[]
+ document.querySelectorAll('.piece').forEach(el=>el.classList.toggle('chosen',el===b))
+ b.setPointerCapture(e.pointerId)
+ dragging={x:e.clientX,y:e.clientY,moved:false,j:-1}
+ }
+ b.onpointermove=e=>{
+ if(!dragging||wonRide)return
+ if(Math.hypot(e.clientX-dragging.x,e.clientY-dragging.y)<6&&!dragging.moved)return
+ dragging.moved=true
+ let stone=document.elementFromPoint(e.clientX,e.clientY)?.closest('.stone')
+ dragging.j=stone?+stone.dataset.b:-1
+ document.querySelectorAll('.stone').forEach(el=>el.classList.remove('ghost','illegal'))
+ if(stone){
+ let a=coords(dragging.j),ok=fits(a)
+ a.forEach(([x,y])=>{if(x>=0&&x<cols)document.querySelector('[data-b="'+(y*cols+x)+'"]')?.classList.add(ok?'ghost':'illegal')})
+ }
+ }
+ b.onpointerup=()=>{if(!dragging)return;let j=dragging.j;dragging=null;if(j>=0)putBlock(j,true);else paintBlocks()}
+ b.onpointercancel=()=>{dragging=null;paintBlocks()}
+ })
+}
+function coords(j){
+ let s=pieces[picked].shape
+ return s.map(([x,y])=>[x+j%cols-s[0][0],y+Math.floor(j/cols)])
+}
+function fits(a){return a.every(([x,y])=>x>=0&&x<cols&&y>=0&&y<rows&&owner(x,y)<0)}
+function checkpoint(){blockHistory.push(JSON.stringify([pieces,placed,picked]))}
+function backBlock(){if(wonRide||!blockHistory.length)return;[pieces,placed,picked]=JSON.parse(blockHistory.pop());hintCells=[];paintBlocks();msg('已回到上一步。')}
+function putBlock(j,drag=false){
+ if(wonRide)return
+ let id=owner(j%cols,Math.floor(j/cols))
+ if(id>=0&&!drag){checkpoint();picked=id;delete placed[id];hintCells=[];paintBlocks();msg('取回了一块。转一转再试试。');return}
+ let a=coords(j)
+ if(!fits(a)){tone(false);paintBlocks();msg('拼块不能重叠或超出桥面。换个位置，或者转 90° 试试。');return}
+ checkpoint();placed[picked]=a;hintCells=[];picked=pieces.findIndex((p,i)=>!placed[i]);tone();paintBlocks()
+ if(picked<0){$('#bridge').insertAdjacentHTML('beforeend','<div class="crossing">'+icon('bunny',48)+'</div>');victory('每块占 4 格，'+pieces.length+' 块铺满 '+cols*rows+' 格。');return}
+ msg('每个拼块占 4 格。还剩 '+(cols*rows-Object.keys(placed).length*4)+' 格。')
+}
+function turnPiece(){if(wonRide||picked<0)return;checkpoint();pieces[picked].shape=spin(pieces[picked].shape);hintCells=[];paintBlocks();msg('顺时针旋转了 90°，形状和面积都没有变。')}
+function blockHint(){
+ if(wonRide)return
+ let bad=pieces.findIndex((p,i)=>placed[i]&&!p.cells.every(([x,y])=>owner(x,y)===i))
+ checkpoint()
+ if(bad>=0){delete placed[bad];picked=bad}
+ let p=pieces[picked];p.shape=norm(p.cells);hintCells=p.cells;paintBlocks()
+ msg((bad>=0?'为了演示一种拼法，暂时取回一块。':'')+'按亮点对准虚线区。若有重叠，再点线索调整。可以撤回。')
+}
+const inks=['#cde3ef','#382951','#ff6069','#ffad37','#fff07f','#ff95c4','#48c7ff','#fffcff']
+const paintArt=[
+ ['001110','012221','127222','122222','012222','001222','000122','000012','000001'],
+ ['0110000','1521000','1522100','1522211','0122152','1522211','1522100','1521000','0110000'],
+ ['1100000','1310000','1371111','1377333','1333333','1333133','0733137','0177771','0017777','0001111']
+].map(half=>half.map(s=>s+[...s].reverse().join('')))
+let pixels,picture,penColor,paintStack,painting,paintFocus
+function mirror(){
+ picture=paintArt[stage];cols=picture[0].length;rows=picture.length;paintStack=[];penColor=stage===2?3:2;painting=false;paintFocus=-1
+ pixels=picture.map(s=>[...s].map((v,i)=>i<cols/2?+v:0))
+ $('#playfield').innerHTML='<div class="easel"><div id="mosaic" style="--cols:'+cols+';--rows:'+rows+'"></div><div class="swatches"></div></div>'
+ $('#rideTools').innerHTML='<div class="row wrap pilot">'+btn('撤回','undoPaint()','small')+btn('线索','mirrorHint()','small')+btn('检查画作','inspectPic()','gold')+'</div>'
+ let m=$('#mosaic')
+ m.innerHTML=Array.from({length:cols*rows},(_,i)=>'<button class="dotcell" data-dot="'+i+'" aria-label="第'+(Math.floor(i/cols)+1)+'行第'+(i%cols+1)+'列" '+(i%cols<cols/2?'disabled':'')+'></button>').join('')
+ m.onpointerdown=e=>{if(wonRide||!e.target.matches('.dotcell'))return;painting=true;m.setPointerCapture(e.pointerId);dab(+e.target.dataset.dot)}
+ m.onpointermove=e=>{if(!painting)return;let el=document.elementFromPoint(e.clientX,e.clientY);if(el?.matches('.dotcell'))dab(+el.dataset.dot)}
+ m.onpointercancel=m.onpointerup=m.onlostpointercapture=()=>painting=false
+ m.onclick=e=>{if(e.detail===0&&e.target.matches('.dotcell'))dab(+e.target.dataset.dot)}
+ redraw();msg('沿中线画出右半边。点选颜色，再点击或拖动涂色，橡皮可以擦掉多余的格子。')
+}
+function redraw(){
+ let diff=0
+ document.querySelectorAll('.dotcell').forEach((b,i)=>{
+ let x=i%cols,y=Math.floor(i/cols),v=pixels[y][x]
+ if(v!==+picture[y][x])diff++
+ b.style.backgroundColor=inks[v]
+ b.classList.toggle('lit',paintFocus===i||paintFocus===y*cols+cols-1-x)
+ })
+ $('#quest').innerHTML='<b>补全对称图案</b><span>还有 '+diff+' 格不同</span>'
+ $('#playfield .swatches').innerHTML=[...new Set(picture.join(''))].sort().map(Number).map(c=>'<button aria-label="'+['橡皮','深紫','红色','橙色','黄色','粉色','蓝色','白色'][c]+'" onclick="penColor='+c+';redraw()" class="swatch '+(penColor===c?'active':'')+'" style="background:'+inks[c]+';color:'+(c===1?'white':ink)+'">'+(c===0?'擦':penColor===c?'✓':'')+'</button>').join('')
+ if(!diff)victory('对应点到中线的距离相等，你画出了完整的'+rides[3][2][stage]+'！')
+}
+function dab(i){
+ let x=i%cols,y=Math.floor(i/cols)
+ if(wonRide||x<cols/2||pixels[y][x]===penColor)return
+ paintStack.push([x,y,pixels[y][x]]);pixels[y][x]=penColor;paintFocus=-1;redraw()
+}
+function undoPaint(){if(!paintStack.length||wonRide)return;let [x,y,v]=paintStack.pop();pixels[y][x]=v;paintFocus=-1;redraw()}
+function mirrorHint(){
+ for(let y=0;y<rows;y++)for(let x=cols/2;x<cols;x++)if(pixels[y][x]!==+picture[y][x]){
+ paintFocus=y*cols+x;penColor=+picture[y][x];redraw()
+ msg('这一对都在离中线第 '+(x-cols/2+1)+' 列。已选好颜色，点右边亮框内的格子。');return
+ }}
+function inspectPic(){
+ let n=0
+ pixels.forEach((row,y)=>row.forEach((v,x)=>{if(v!==+picture[y][x]){n++;document.querySelector('[data-dot="'+(y*cols+x)+'"]').classList.add('lit')}}))
+ msg('蓝框标出的 '+n+' 格还需要调整。从中线往外数一数。')
+}
+
+
+function festival(){
+ panel('星光庆典','<div id="quest"><b>四位伙伴都到齐啦！</b><span id="showCount">烟花 0 朵</span></div><div id="playfield"></div><div id="rideTools" class="row wrap">'+btn('对称烟花','twinBurst()','gold')+(demoMode?btn('回到共学','choose()'):btn('伙伴屋','pets()'))+'</div><div id="rideNotice">点一点夜空，和星兔一起放烟花。每次都有两朵关于中线对称的烟花。</div>','park()',btn('首页','home()'),'rideGame')
+ let bg=gameCanvas(1);playing=true;burstList=[];showCount=0
+ canvasGame.style.cursor='crosshair';canvasGame.style.touchAction='none'
+ canvasGame.onpointerdown=e=>{
+ let b=canvasGame.getBoundingClientRect(),x=(e.clientX-b.left)*640/b.width,y=(e.clientY-b.top)*300/b.height
+ twinBurst(x,y)}
+ twinBurst()
+ loop((dt,time)=>{
+ let g=ctx;g.drawImage(bg,0,0)
+ g.fillStyle='#c2d9ff66';for(let j=10;j<253;j+=12)g.fillRect(319,j,2,6)
+ for(let e of burstList){
+ e.age+=dt
+ let d=e.age
+ for(let j=0;j<22;j++){
+ let a=j*Math.PI/11,v=(j%2?57:89)*(1-Math.exp(-2*d)),u=e.x+Math.cos(a)*v,b=e.y+Math.sin(a)*v+34*d*d
+ g.fillStyle=d<.2||j%4===0?'#ffffcc':e.c;g.globalAlpha=Math.max(0,1-d*.85)
+ g.fillRect(Math.round(u),Math.round(b),6,6);g.fillRect(Math.round(634-u),Math.round(b),6,6)
+ }
+ g.globalAlpha=1
+ }
+ burstList=burstList.filter(e=>e.age<1.2)
+ ground(g,0,268,640,true)
+ ;['bird','flame','bunny','cat','whale'].forEach((n,j)=>{
+ let v=Math.max(0,Math.sin(time*5+j*1.2))
+ let h=j===2?61:39;hudPic(g,n,120+j*100,267-h/2-v*17,h*art[n].width/art[n].height,h)
+ })
+ })
+}
+let burstList=[],showCount=0
+function twinBurst(x=r(84,269),y=r(60,151)){
+ let dx=Math.min(290,Math.max(18,Math.min(x,640-x)))
+ burstList.push({x:dx,y:Math.min(210,Math.max(35,y)),age:0,c:pick(['#ff9287','#91fbfc','#ffe36c','#ff9cd9','#a5ff82'])})
+ showCount+=2;$('#showCount').textContent='烟花 '+showCount+' 朵';tone()
+}
+
+dress(save.scarf||0)
+home()
+</script></body></html>
